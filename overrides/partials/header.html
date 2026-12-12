@@ -1,18 +1,22 @@
-<header class="md-header paper-header{% if page and page.is_homepage %} paper-header--home{% endif %}" data-md-component="header">
+<header class="md-header paper-header{% if page and page.is_homepage %} paper-header--home{% elif blog_post %} paper-header--reading{% endif %}" data-md-component="header">
   <div class="md-header__inner">
     <a class="paper-wordmark" href="{{ '' | url }}" aria-label="shoper 首页">
       <img src="{{ 'assets/shoper.svg' | url }}" width="305" height="130" alt="shoper">
     </a>
     <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">{{ config.site_name }}</span></div></div>
-    <nav class="paper-nav" aria-label="主导航">
-      <a href="{{ 'archive/' | url }}"{% if page and page.url == 'archive/' %} aria-current="page"{% endif %}>归档</a>
-      <a href="{{ 'about/' | url }}"{% if page and page.url == 'about/' %} aria-current="page"{% endif %}>关于</a>
-      {% if 'material/search' in config.plugins %}
-        <button class="paper-search-button" type="button" aria-label="搜索文章" data-paper-search>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
-        </button>
-      {% endif %}
-    </nav>
+    {% if blog_post %}
+      {% include "partials/reading-tools.html" %}
+    {% else %}
+      <nav class="paper-nav" aria-label="主导航">
+        <a href="{{ 'archive/' | url }}"{% if page and page.url == 'archive/' %} aria-current="page"{% endif %}>归档</a>
+        <a href="{{ 'about/' | url }}"{% if page and page.url == 'about/' %} aria-current="page"{% endif %}>关于</a>
+        {% if 'material/search' in config.plugins %}
+          <button class="paper-search-button" type="button" aria-label="搜索文章" data-paper-search>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+          </button>
+        {% endif %}
+      </nav>
+    {% endif %}
     {% if config.theme.palette and not config.theme.palette is mapping %}
       {% include "partials/palette.html" %}
       {% include "partials/javascripts/palette.html" %}

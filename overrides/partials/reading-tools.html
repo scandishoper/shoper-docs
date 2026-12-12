@@ -1,0 +1,50 @@
+{% from "partials/paper-toc.html" import contents %}
+{% set toc = page.toc | list %}
+{% if toc | length == 1 and toc[0].level == 1 %}{% set toc = toc[0].children %}{% endif %}
+<div class="paper-tools">
+  {% if toc or blog_series_posts %}
+  <details class="paper-toc" name="reader-tool">
+    <summary aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
+      <span>目录</span>
+    </summary>
+    <div class="paper-menu">
+      {% if toc %}
+      <nav aria-label="本文目录">
+        <strong>本文目录</strong>
+        {{ contents(toc) }}
+      </nav>
+      {% endif %}
+      {% if blog_series_posts %}
+      <nav class="paper-series" aria-label="系列文章">
+        <strong>{{ blog_post.series | e }}
+          {% for post in blog_series_posts %}{% if post.url == blog_post.url %}<small>第 {{ loop.index }} / {{ loop.length }} 篇</small>{% endif %}{% endfor %}
+        </strong>
+        <ol class="paper-series__list">
+          {% for post in blog_series_posts %}
+          <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.title | e }}</a></li>
+          {% endfor %}
+        </ol>
+        <a href="{{ blog_post.category_url | url }}">全部{{ blog_post.category | e }}文章 →</a>
+      </nav>
+      {% endif %}
+    </div>
+  </details>
+  {% endif %}
+  <details class="paper-font" name="reader-tool" hidden>
+    <summary aria-label="阅读设置">Aa</summary>
+    <div class="paper-menu">
+      <fieldset>
+        <legend>字号</legend>
+        {% for value, label in [('small', '小'), ('normal', '标准'), ('large', '大')] %}
+        <label><input type="radio" name="size" value="{{ value }}"{% if value == 'normal' %} checked{% endif %}>{{ label }}</label>
+        {% endfor %}
+      </fieldset>
+      <fieldset>
+        <legend>字体</legend>
+        <label><input type="radio" name="face" value="serif" checked>宋体</label>
+        <label><input type="radio" name="face" value="sans">黑体</label>
+      </fieldset>
+    </div>
+  </details>
+</div>

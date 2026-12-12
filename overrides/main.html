@@ -1,45 +1,42 @@
 {% extends "base.html" %}
 {% from "partials/paper-list.html" import post_list, year_list with context %}
-{% from "partials/paper-toc.html" import contents with context %}
 {% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block tabs %}{% endblock %}
 {% block site_nav %}{% endblock %}
 {% block container %}
 <div class="md-content paper-shell" data-md-component="content">
   {% block paper_content %}
-    {% set toc = page.toc | list %}
-    {% if toc | length == 1 and toc[0].level == 1 %}{% set toc = toc[0].children %}{% endif %}
-    {% set has_toc = blog_post and toc | length > 0 %}
-    <div class="paper-reading{% if has_toc %} paper-reading--with-toc{% endif %}">
-      <article class="paper-article md-typeset" id="paper-content">
+    <div class="paper-reading">
+      <article class="paper-article md-typeset{% if blog_post and blog_post.topic_id == 'life' %} paper-article--essay{% endif %}" id="paper-content">
         {% if blog_post %}
           {% set starts_with_title = page.content.lstrip().startswith('<h1') %}
+          {% set original = (page.toc | first) if starts_with_title and page.toc else none %}
+          {% set title = blog_post.title %}
           <header class="paper-article-header">
-            <a class="paper-eyebrow" href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
-            {% if blog_post.series %}<span class="paper-breadcrumb"> / {{ blog_post.series | e }}</span>{% endif %}
-            <h1{% if starts_with_title and page.toc %} id="{{ (page.toc | first).id | e }}"{% endif %}>{{ blog_post.title | e }}</h1>
-            <div class="paper-meta"><time datetime="{{ blog_post.date | e }}">{{ blog_post.date_display | e }}</time><span aria-hidden="true">·</span><a href="{{ blog_post.category_url | url }}">{{ blog_post.category | e }}</a><span aria-hidden="true">·</span><span>约 {{ blog_post.reading_minutes }} 分钟</span></div>
+            {# A course H1 may extend the short index title with a lesson title. #}
+            {% if blog_post.series and original and original.title.startswith(title + '：') %}
+              <div class="paper-course">
+                <a href="{{ blog_post.category_url | url }}">{{ blog_post.series | e }}</a>
+                <span aria-hidden="true">/</span>
+                {{ title.removeprefix(blog_post.series).strip() | e }}
+              </div>
+              {% set title = original.title.split('：', 1)[1] | striptags %}
+            {% endif %}
+            <h1{% if original %} id="{{ original.id | e }}"{% endif %}>{% for part in title.split(' | ') %}{% if not loop.first %} <span class="paper-divider">|</span> {% endif %}{{ part | e }}{% endfor %}</h1>
+            <div class="paper-meta">
+              <time datetime="{{ blog_post.date }}">{{ blog_post.date.replace('-', '.') }}</time>
+              <span aria-hidden="true">·</span>
+              <span>{{ blog_post.reading_minutes }} 分钟</span>
+            </div>
             {% if blog_post.summary %}<p class="paper-lead">{{ blog_post.summary | e }}</p>{% endif %}
           </header>
-          {% if blog_series_posts or has_toc %}
-          <div class="paper-reading-tools">
-            {% if blog_series_posts %}
-            <details class="paper-series">
-              <summary>
-                <span class="paper-series__label">系列 · {{ blog_post.series | e }}</span>
-                {% for post in blog_series_posts %}{% if post.url == blog_post.url %}<span class="paper-series__position">第 {{ loop.index }} / {{ blog_series_posts | length }} 篇</span>{% endif %}{% endfor %}
-                <span class="paper-series__action" aria-hidden="true">目录</span>
-              </summary>
-              <ol class="paper-series__list">{% for post in blog_series_posts %}<li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.title | e }}</a></li>{% endfor %}</ol>
-              <a class="paper-series__all" href="{{ blog_post.category_url | url }}">浏览{{ blog_post.category | e }}全部文章 <span aria-hidden="true">→</span></a>
-            </details>
-            {% endif %}
-            {% if has_toc %}<details class="paper-mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录">{{ contents(toc) }}</nav></details>{% endif %}
-          </div>
-          {% endif %}
           <div class="paper-body">
             {% if starts_with_title %}{{ page.content.split('</h1>', 1)[-1] }}{% else %}{{ page.content }}{% endif %}
           </div>
+          <nav class="paper-post-links" aria-label="文章分类">
+            <a href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
+            {% if blog_post.category != blog_post.topic %}<a href="{{ blog_post.category_url | url }}">{{ blog_post.category | e }}</a>{% endif %}
+          </nav>
           {% if blog_prev or blog_next %}
           <nav class="paper-pagination" aria-label="继续阅读">
             {% if blog_prev %}<a href="{{ blog_prev.url | url }}"><span>上一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_prev.title | e }}</a>{% endif %}
@@ -53,7 +50,6 @@
           {% if legacy_comment_count or page.meta.get('comments', false) == true %}{% include "partials/comments.html" %}{% endif %}
         {% endif %}
       </article>
-      {% if has_toc %}<aside class="paper-toc" aria-label="本文目录"><div class="paper-toc__inner"><span class="paper-toc__label">本文目录</span>{{ contents(toc) }}</div></aside>{% endif %}
     </div>
   {% endblock %}
 </div>
@@ -64,6 +60,7 @@
     <a href="{{ '' | url }}">首页</a>
     <a href="{{ 'archive/' | url }}">归档</a>
     <a href="{{ 'topics/' | url }}">专题</a>
+    {% if blog_post and 'material/search' in config.plugins %}<button type="button" data-paper-search>搜索</button>{% endif %}
     <a href="{{ 'link/' | url }}">友链</a>
     <a href="{{ 'comments/' | url }}">留言</a>
     <a href="https://github.com/scandishoper">GitHub</a>

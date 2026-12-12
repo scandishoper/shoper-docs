@@ -31,11 +31,7 @@ class PostLinks(HTMLParser):
     def __init__(self, html: str, page_url: str, container_class="paper-post-row"):
         super().__init__()
         self.page_url = page_url
-        # The latest homepage article is featured separately from the list.
-        self.container_classes = (
-            {"paper-post-row", "paper-feature"}
-            if container_class == "paper-post-row" else {container_class}
-        )
+        self.container_class = container_class
         self.links: list[str] = []
         self.fragments: list[str] = []
         self.titles: dict[str, str] = {}
@@ -46,7 +42,7 @@ class PostLinks(HTMLParser):
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
         in_row = any(is_row for _, is_row in self.stack)
-        is_row = bool(self.container_classes.intersection(attrs.get("class", "").split()))
+        is_row = self.container_class in attrs.get("class", "").split()
         if tag == "a" and in_row and "href" in attrs:
             target = urlsplit(urljoin(self.page_url, attrs["href"]))
             path = target.path
@@ -170,6 +166,21 @@ class AutomaticPublishingTests(unittest.TestCase):
         # The existing path, including the old pN slug, remains the published URL.
         self.assertTrue((self.site / "algo/p1/index.html").is_file())
 
+    def test_short_home_index_keeps_both_editions_and_full_archive(self):
+        for folder in ("blog", "views"):
+            self.write(f"{folder}/essay.md", "---\ntitle: Two views\ndate: 2026-04-10\n---\n")
+        for day in range(1, 13):
+            self.write(f"algo/{day}.md", f"---\ntitle: Post {day}\ndate: 2025-10-{day:02}\n---\n")
+        self.build()
+        home = self.html("")
+        self.assertEqual(home.count('class="paper-post-row"'), 12)
+        self.assertEqual(home.count('class="paper-latest"'), 1)
+        self.assertLess(home.index('id="year-2026"'), home.index('id="year-2025"'))
+        self.assertEqual(self.links("", "paper-editions"), ["blog/essay/", "views/essay/"])
+        self.assertNotIn("algo/1/", self.links(""))
+        self.assertEqual(len(self.links("archive/")), 14)
+        self.assertIn("algo/1/", self.links("archive/"))
+
     def test_dates_sort_chronologically_and_plain_markdown_has_fallbacks(self):
         self.write("algo/dotted-date.md", "---\ntitle: Dotted date\ndate: 2026.10.2\n---\nBody.\n")
         self.write("algo/iso-date.md", "---\ntitle: ISO date\ndate: 2026-09-30\n---\nBody.\n")
@@ -283,13 +294,15 @@ class AutomaticPublishingTests(unittest.TestCase):
         self.build()
         html = self.html("csdiy/course/outline/")
         expected = ["only-section", long_heading.lower().replace(" ", "-"), "deep-detail"]
-        # Both the mobile and desktop outlines cover the complete hierarchy,
-        # including articles with just one top-level section.
+        # One native disclosure serves all screen sizes, including articles
+        # with just one top-level section. Each anchor occurs exactly once.
+        self.assertIn('<details class="paper-toc"', html)
+        self.assertIn('<summary aria-label="目录">', html)
         outlines = PostLinks(html, "https://example.test/csdiy/course/outline/", "paper-toc-list")
-        self.assertEqual(outlines.fragments, expected * 2)
+        self.assertEqual(outlines.fragments, expected)
         for anchor in ["original-heading", *expected]:
             self.assertEqual(html.count(f'id="{anchor}"'), 1)
-        self.assertEqual(html.count(f'>{long_heading}</a>'), 2)
+        self.assertEqual(html.count(f'>{long_heading}</a>'), 1)
         self.assertIn("第 1 / 1 篇", html)
         self.assertEqual(self.links("csdiy/course/outline/", "paper-series__list"), ["csdiy/course/outline/"])
 
