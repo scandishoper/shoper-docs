@@ -1,8 +1,14 @@
 {% extends "main.html" %}
 {% block paper_content %}
-<div class="paper-list-page" id="paper-content">
-  <header class="paper-page-heading md-typeset"><span class="paper-eyebrow">ARCHIVE / 归档</span><h1>写过的，都在这里。</h1><p>{{ blog_posts | length }} 篇文章，沿着时间慢慢积累。</p></header>
-  <nav class="paper-topic-line" aria-label="按年份浏览">{% for archive in blog_archives %}<a href="#year-{{ archive.year }}">{{ archive.year }}</a>{% endfor %}</nav>
-  {% for archive in blog_archives %}<section class="paper-archive-year" id="year-{{ archive.year }}"><div class="paper-section-label"><h2>{{ archive.year }}</h2><span>{{ archive.posts | length }} 篇</span></div>{{ post_list(archive.posts, heading_level=3, show_summary=false) }}</section>{% endfor %}
+<div class="paper-index" id="paper-content">
+  <header class="paper-page-heading">
+    <h1>归档</h1>
+    <nav class="paper-links" aria-label="按年份或专题浏览">
+      {% for archive in blog_archives %}<a href="#year-{{ archive.year }}">{{ archive.year }}</a>{% endfor %}
+      <a href="{{ 'topics/' | url }}">专题</a>
+      <span>共 {{ posts_count }} 篇</span>
+    </nav>
+  </header>
+  {% for archive in blog_archives %}{{ year_list(archive.year, archive.posts) }}{% endfor %}
 </div>
 {% endblock %}

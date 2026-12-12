@@ -1,13 +1,29 @@
-{% macro post_list(posts, show_year=false, heading_level=2, show_summary=true) %}
-<div class="paper-posts">
+{% macro post_list(posts, show_year=false, latest=false) %}
+<ul class="paper-posts" role="list">
 {% for post in posts %}
-  <article class="paper-post-row">
-    <time datetime="{{ post.date | e }}">{% if show_year %}{{ post.date | e }}{% else %}{{ post.date_short | e }}{% endif %}</time>
-    <div><h{{ heading_level }}><a href="{{ post.url | url }}">{{ post.title | e }}</a></h{{ heading_level }}>
-      {% if show_summary and post.summary %}<p class="paper-post-summary">{{ post.summary | e }}</p>{% endif %}
-      <div class="paper-post-meta"><a href="{{ post.category_url | url }}">{{ post.category | e }}</a>{% if post.series %}<span aria-hidden="true">·</span><span>{{ post.series | e }}</span>{% endif %}</div>
+  <li class="paper-post-row">
+    <div class="paper-post-title">
+      <a href="{{ post.url | url }}">{{ post.title | e }}</a>
+      {%- if latest and loop.first %}<span class="paper-latest" role="img" aria-label="最新文章"></span>{% endif %}
+      {% if post.alternatives %}
+        <span class="paper-editions">
+          {% for entry in [post] + post.alternatives %}
+          <a href="{{ entry.url | url }}">{{ entry.category | e }}</a>
+          {% endfor %}
+        </span>
+      {% elif (loop.previtem and loop.previtem.title == post.title) or (loop.nextitem and loop.nextitem.title == post.title) %}
+        <small>{{ post.category | e }}</small>
+      {% endif %}
     </div>
-  </article>
-{% else %}<p class="paper-empty">还没有文章，慢慢写。</p>{% endfor %}
-</div>
+    <time datetime="{{ post.date | e }}">{{ post.date.replace('-', '.') if show_year else post.date_short }}</time>
+  </li>
+{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro year_list(year, posts, latest=false) %}
+<section class="paper-year" id="year-{{ year }}" aria-labelledby="year-title-{{ year }}">
+  <h2 id="year-title-{{ year }}">{{ year }}</h2>
+  {{ post_list(posts, latest=latest) }}
+</section>
 {% endmacro %}

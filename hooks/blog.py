@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from collections import OrderedDict
 from datetime import date, datetime
+from itertools import groupby, islice
 import math
 from pathlib import Path, PurePosixPath
 import re
@@ -353,6 +354,14 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
 
 def on_page_context(context: dict, *, page, config, nav) -> dict:
     post = _post_by_source.get(page.file.src_uri)
+    if page.is_homepage:
+        # Two posts can share both a headline and a publication date. Keep
+        # their distinct links together on the short home index only.
+        rows = groupby(_posts, key=lambda item: (item["date"], item["title"]))
+        context["home_posts"] = [
+            dict(next(items), alternatives=list(items))
+            for _, items in islice(rows, 12)
+        ]
     series_posts: list[dict] = []
     previous = following = None
     if post:

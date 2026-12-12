@@ -13,11 +13,11 @@ theme:
   palette:
     - scheme: default
       toggle:
-        icon: material/weather-night
+        icon: paper/moon
         name: 切换深色阅读
     - scheme: slate
       toggle:
-        icon: material/weather-sunny
+        icon: paper/sun
         name: 切换浅色阅读
   features:
     - search.suggest
