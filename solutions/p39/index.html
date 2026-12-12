@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.5e7a6df368ea.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -99,89 +99,28 @@
     </div>
     
     
-      <header class="md-header paper-header" data-md-component="header">
-  <div class="md-header__inner md-grid">
-    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">shoper<span aria-hidden="true">.</span></a>
+      <header class="md-header paper-header paper-header--reading" data-md-component="header">
+  <div class="md-header__inner">
+    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
+      <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
+    </a>
     <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
-    <nav class="paper-nav" aria-label="主导航">
-      <a href="../..">文章</a>
-      <a href="../../topics/">专题</a>
-      <a href="../../about/">关于</a>
-    </nav>
-    <div class="paper-header-tools">
+    
       
-        <form class="md-header__option" data-md-component="palette">
+
+
+<div class="paper-tools">
   
-    
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-        <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+  <details class="paper-toc" name="reader-tool">
+    <summary aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
+      <span>目录</span>
+    </summary>
+    <div class="paper-menu">
       
-      
-        <button class="md-header__button md-icon paper-search-button" type="button" aria-label="搜索文章" data-paper-search><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></button>
-        <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
-      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
-      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <div class="md-search__suggest" data-md-component="search-suggest"></div>
-    </form>
-    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
-  </div>
-</div>
-      
-    </div>
-  </div>
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-          
-<div class="md-content paper-shell" data-md-component="content">
-  
-    
-    
-    
-    <div class="paper-reading paper-reading--with-toc">
-      <article class="paper-article md-typeset" id="paper-content">
+      <nav aria-label="本文目录">
+        <strong>本文目录</strong>
         
-          
-          <header class="paper-article-header">
-            <a class="paper-eyebrow" href="../../topics/algorithms/">算法与题解</a>
-            
-            <h1 id="codeforces-round-1076-div-3">Codeforces Round 1076 (Div. 3) 题解</h1>
-            <div class="paper-meta"><time datetime="2026-01-26">2026年1月26日</time><span aria-hidden="true">·</span><a href="../">题解</a><span aria-hidden="true">·</span><span>约 3 分钟</span></div>
-            
-          </header>
-          
-          <div class="paper-reading-tools">
-            
-            <details class="paper-mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录">
 <ul class="paper-toc-list">
 
   <li><a href="#a-dbmb-and-the-array">A. DBMB and the Array</a>
@@ -277,9 +216,103 @@
   </li>
 
 </ul>
-</nav></details>
-          </div>
+
+      </nav>
+      
+      
+    </div>
+  </details>
+  
+  <details class="paper-font" name="reader-tool" hidden>
+    <summary aria-label="阅读设置">Aa</summary>
+    <div class="paper-menu">
+      <fieldset>
+        <legend>字号</legend>
+        
+        <label><input type="radio" name="size" value="small">小</label>
+        
+        <label><input type="radio" name="size" value="normal" checked>标准</label>
+        
+        <label><input type="radio" name="size" value="large">大</label>
+        
+      </fieldset>
+      <fieldset>
+        <legend>字体</legend>
+        <label><input type="radio" name="face" value="serif" checked>宋体</label>
+        <label><input type="radio" name="face" value="sans">黑体</label>
+      </fieldset>
+    </div>
+  </details>
+</div>
+    
+    
+      <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M20.7 14.3A9.12 9.12 0 0 1 9.8 3.4a9.05 9.05 0 1 0 10.9 10.9Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l.7.7m12.6 12.6.7.7M5 19l.7-.7M18.3 5.7 19 5"/></svg>
+      </label>
+    
+  
+</form>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
+      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
+      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      <div class="md-search__suggest" data-md-component="search-suggest"></div>
+    </form>
+    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+  </div>
+</div>
+  </div>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
           
+          
+<div class="md-content paper-shell" data-md-component="content">
+  
+    <div class="paper-reading">
+      <article class="paper-article md-typeset" id="paper-content">
+        
+          
+          
+          
+          <header class="paper-article-header">
+            
+            
+            <h1 id="codeforces-round-1076-div-3">Codeforces Round 1076 (Div. 3) 题解</h1>
+            <div class="paper-meta">
+              <time datetime="2026-01-26">2026.01.26</time>
+              <span aria-hidden="true">·</span>
+              <span>3 分钟</span>
+            </div>
+            
+          </header>
           <div class="paper-body">
             
 <h2 id="a-dbmb-and-the-array">A. DBMB and the Array<a class="headerlink" href="#a-dbmb-and-the-array" title="此章节的链接">&para;</a></h2>
@@ -741,6 +774,10 @@
 </span><span id="__span-5-159"><a id="__codelineno-5-159" name="__codelineno-5-159" href="#__codelineno-5-159"></a><span class="p">}</span>
 </span></code></pre></div>
           </div>
+          <nav class="paper-post-links" aria-label="文章分类">
+            <a href="../../topics/algorithms/">算法与题解</a>
+            <a href="../">题解</a>
+          </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
             <a href="../p40/"><span>上一篇</span>Codeforces Round 1077 (Div. 2)题解</a>
@@ -800,103 +837,6 @@
 
         
       </article>
-      <aside class="paper-toc" aria-label="本文目录"><div class="paper-toc__inner"><span class="paper-toc__label">本文目录</span>
-<ul class="paper-toc-list">
-
-  <li><a href="#a-dbmb-and-the-array">A. DBMB and the Array</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_1">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#b-reverse-a-permutation">B. Reverse a Permutation</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_2">题意：</a>
-    
-  </li>
-
-  <li><a href="#_3">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#c-replace-and-sum">C. Replace and Sum</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_4">题意：</a>
-    
-  </li>
-
-  <li><a href="#_5">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#d-monster-game">D. Monster Game</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_6">题意：</a>
-    
-  </li>
-
-  <li><a href="#_7">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#e-product-queries">E. Product Queries</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_8">题意：</a>
-    
-  </li>
-
-  <li><a href="#_9">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#f-pizza-delivery">F. Pizza Delivery</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_10">题意：</a>
-    
-  </li>
-
-  <li><a href="#_11">分析：</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-</ul>
-</div></aside>
     </div>
   
 </div>
@@ -913,10 +853,18 @@
         
       </main>
       
-<footer class="paper-footer md-grid">
-  <a href="../..">shoper<span aria-hidden="true">.</span></a>
-  <nav aria-label="页脚"><a href="../../archive/">归档</a><a href="../../link/">友链</a><a href="../../comments/">留言</a><a href="https://github.com/scandishoper">GitHub</a><a href="../../feed_rss_created.xml">RSS</a><a href="#__consent">隐私偏好</a></nav>
-  <span class="paper-footer-note">学习 / 记录 / 思考</span>
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <a href="../..">首页</a>
+    <a href="../../archive/">归档</a>
+    <a href="../../topics/">专题</a>
+    <button type="button" data-paper-search>搜索</button>
+    <a href="../../link/">友链</a>
+    <a href="../../comments/">留言</a>
+    <a href="https://github.com/scandishoper">GitHub</a>
+    <a href="../../feed_rss_created.xml">RSS</a>
+    <a href="#__consent">隐私偏好</a>
+  </nav>
 </footer>
 
     </div>
@@ -1016,7 +964,7 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.9c3e839ed41a.js"></script>
+        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
       
     
   </body>

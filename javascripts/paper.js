@@ -7,7 +7,7 @@
     const close = () => {
       searchToggle.checked = false;
       searchToggle.dispatchEvent(new Event("change", { bubbles: true }));
-      searchButton.focus();
+      searchButton.focus({ preventScroll: true });
     };
     searchButton.addEventListener("click", () => {
       searchToggle.checked = true;
@@ -43,6 +43,21 @@
     block.prepend(label);
   });
 
+  // Keep long lines scrollable without sliding text under the copy button.
+  if ("ResizeObserver" in window) {
+    const blockObserver = new ResizeObserver(entries => {
+      for (const { target: code } of entries) {
+        const pre = code.closest("pre");
+        const label = pre.parentElement.querySelector(".paper-code-label");
+        const range = document.createRange();
+        range.selectNodeContents(code.querySelector(':scope > [id^="__span"]') || code);
+        const room = code.clientWidth - (label?.offsetWidth || 0) - 76;
+        pre.classList.toggle("paper-code-wide", range.getBoundingClientRect().width > room);
+      }
+    });
+    document.querySelectorAll(".paper-body pre > code").forEach(code => blockObserver.observe(code));
+  }
+
   // Material derives code IDs from the nearest ancestor ID. Our article anchor
   // is shared by every block, so repair only collisions after the theme mounts.
   function repairCodeCopyTargets() {
@@ -63,17 +78,49 @@
     requestAnimationFrame(repairCodeCopyTargets);
   }
 
-  const tocs = Array.from(document.querySelectorAll(".paper-toc, .paper-mobile-toc"));
+  // The same native disclosure holds the outline on desktop and mobile.
+  const tools = document.querySelector(".paper-tools");
   const article = document.querySelector(".paper-article");
-  if (tocs.length && article) {
-    const links = tocs.flatMap(toc => Array.from(toc.querySelectorAll('a[href^="#"]')));
+  if (tools && article) {
+    const settings = tools.querySelector(".paper-font");
+    const controls = settings.querySelectorAll("input[type=radio]");
+    const apply = input => { article.dataset[input.name] = input.value; };
+    for (const input of controls) {
+      try {
+        if (localStorage.getItem("paper:" + input.name) === input.value) input.checked = true;
+      } catch { /* The current tab still works without storage. */ }
+      if (input.checked) apply(input);
+      input.addEventListener("change", () => {
+        apply(input);
+        try { localStorage.setItem("paper:" + input.name, input.value); } catch {}
+      });
+    }
+    settings.hidden = false;
+
+    function closeTools(restoreFocus) {
+      for (const panel of tools.querySelectorAll("details[open]")) {
+        panel.open = false;
+        if (restoreFocus) panel.querySelector("summary").focus({ preventScroll: true });
+      }
+    }
+    document.addEventListener("click", event => {
+      if (!tools.contains(event.target) || event.target.closest("a")) closeTools(false);
+    });
+    document.addEventListener("focusin", event => {
+      if (!tools.contains(event.target)) closeTools(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeTools(true);
+    });
+  }
+
+  const toc = document.querySelector(".paper-toc");
+  if (toc && article) {
+    const links = Array.from(toc.querySelectorAll('.paper-toc-list a[href^="#"]'));
     const targets = new Map();
     for (const link of links) {
       const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      if (!heading) continue;
-      if (!targets.has(heading)) targets.set(heading, []);
-      targets.get(heading).push(link);
-      link.addEventListener("click", () => select(heading));
+      if (heading) targets.set(heading, link);
     }
     let current;
     let positions = [];
@@ -81,19 +128,16 @@
     let measurePending = false;
     function select(heading) {
       if (current === heading) return;
+      targets.get(current)?.removeAttribute("aria-current");
       current = heading;
-      links.forEach(link => link.removeAttribute("aria-current"));
-      tocs.forEach(toc => toc.querySelectorAll(".is-current").forEach(item => item.classList.remove("is-current")));
-      for (const link of targets.get(heading) || []) {
-        link.setAttribute("aria-current", "location");
-        const toc = link.closest(".paper-toc, .paper-mobile-toc");
-        let item = link.closest("li");
-        while (item && toc.contains(item)) {
-          item.classList.add("is-current");
-          item = item.parentElement.closest("li");
-        }
-      }
+      targets.get(heading)?.setAttribute("aria-current", "location");
     }
+    toc.addEventListener("toggle", () => {
+      if (!toc.open) return;
+      const link = targets.get(current);
+      const menu = toc.querySelector(".paper-menu");
+      if (link && menu) menu.scrollTop = link.offsetTop - menu.clientHeight / 3;
+    });
     function update() {
       scrollPending = false;
       // Keep the current section selected through long paragraphs and when

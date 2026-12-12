@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.5e7a6df368ea.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -99,99 +99,28 @@
     </div>
     
     
-      <header class="md-header paper-header" data-md-component="header">
-  <div class="md-header__inner md-grid">
-    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">shoper<span aria-hidden="true">.</span></a>
+      <header class="md-header paper-header paper-header--reading" data-md-component="header">
+  <div class="md-header__inner">
+    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
+      <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
+    </a>
     <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
-    <nav class="paper-nav" aria-label="主导航">
-      <a href="../..">文章</a>
-      <a href="../../topics/">专题</a>
-      <a href="../../about/">关于</a>
-    </nav>
-    <div class="paper-header-tools">
+    
       
-        <form class="md-header__option" data-md-component="palette">
+
+
+<div class="paper-tools">
   
-    
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
-    
-      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
-      </label>
-    
-  
-    
-    
-    
-    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
-    
-      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
-      </label>
-    
-  
-</form>
-        <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+  <details class="paper-toc" name="reader-tool">
+    <summary aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
+      <span>目录</span>
+    </summary>
+    <div class="paper-menu">
       
-      
-        <button class="md-header__button md-icon paper-search-button" type="button" aria-label="搜索文章" data-paper-search><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></button>
-        <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
-      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
-      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <div class="md-search__suggest" data-md-component="search-suggest"></div>
-    </form>
-    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
-  </div>
-</div>
-      
-    </div>
-  </div>
-</header>
-    
-    <div class="md-container" data-md-component="container">
-      
-      
-      <main class="md-main" data-md-component="main">
-        <div class="md-main__inner md-grid">
-          
-          
-<div class="md-content paper-shell" data-md-component="content">
-  
-    
-    
-    
-    <div class="paper-reading paper-reading--with-toc">
-      <article class="paper-article md-typeset" id="paper-content">
+      <nav aria-label="本文目录">
+        <strong>本文目录</strong>
         
-          
-          <header class="paper-article-header">
-            <a class="paper-eyebrow" href="../../topics/cs/">CS 自学</a>
-            <span class="paper-breadcrumb"> / CSAPP</span>
-            <h1 id="csapp-x86-64">CSAPP第三章</h1>
-            <div class="paper-meta"><time datetime="2026-02-17">2026年2月17日</time><span aria-hidden="true">·</span><a href="../">CS 自学</a><span aria-hidden="true">·</span><span>约 8 分钟</span></div>
-            
-          </header>
-          
-          <div class="paper-reading-tools">
-            
-            <details class="paper-series">
-              <summary>
-                <span class="paper-series__label">系列 · CSAPP</span>
-                <span class="paper-series__position">第 2 / 3 篇</span>
-                <span class="paper-series__action" aria-hidden="true">目录</span>
-              </summary>
-              <ol class="paper-series__list"><li><a href="../p34/">CSAPP第二章</a></li><li><a href="./" aria-current="page">CSAPP第三章</a></li><li><a href="../p66/">CSAPP第四章</a></li></ol>
-              <a class="paper-series__all" href="../">浏览CS 自学全部文章 <span aria-hidden="true">→</span></a>
-            </details>
-            
-            <details class="paper-mobile-toc"><summary>本文目录</summary><nav aria-label="本文目录">
 <ul class="paper-toc-list">
 
   <li><a href="#1-c">1. 从 C 到可执行文件：编译过程</a>
@@ -871,9 +800,119 @@
   </li>
 
 </ul>
-</nav></details>
-          </div>
+
+      </nav>
+      
+      
+      <nav class="paper-series" aria-label="系列文章">
+        <strong>CSAPP
+          <small>第 2 / 3 篇</small>
+        </strong>
+        <ol class="paper-series__list">
           
+          <li><a href="../p34/">CSAPP第二章</a></li>
+          
+          <li><a href="./" aria-current="page">CSAPP第三章</a></li>
+          
+          <li><a href="../p66/">CSAPP第四章</a></li>
+          
+        </ol>
+        <a href="../">全部CS 自学文章 →</a>
+      </nav>
+      
+    </div>
+  </details>
+  
+  <details class="paper-font" name="reader-tool" hidden>
+    <summary aria-label="阅读设置">Aa</summary>
+    <div class="paper-menu">
+      <fieldset>
+        <legend>字号</legend>
+        
+        <label><input type="radio" name="size" value="small">小</label>
+        
+        <label><input type="radio" name="size" value="normal" checked>标准</label>
+        
+        <label><input type="radio" name="size" value="large">大</label>
+        
+      </fieldset>
+      <fieldset>
+        <legend>字体</legend>
+        <label><input type="radio" name="face" value="serif" checked>宋体</label>
+        <label><input type="radio" name="face" value="sans">黑体</label>
+      </fieldset>
+    </div>
+  </details>
+</div>
+    
+    
+      <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M20.7 14.3A9.12 9.12 0 0 1 9.8 3.4a9.05 9.05 0 1 0 10.9 10.9Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l.7.7m12.6 12.6.7.7M5 19l.7-.7M18.3 5.7 19 5"/></svg>
+      </label>
+    
+  
+</form>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
+      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
+      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      <div class="md-search__suggest" data-md-component="search-suggest"></div>
+    </form>
+    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+  </div>
+</div>
+  </div>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+<div class="md-content paper-shell" data-md-component="content">
+  
+    <div class="paper-reading">
+      <article class="paper-article md-typeset" id="paper-content">
+        
+          
+          
+          
+          <header class="paper-article-header">
+            
+            
+            <h1 id="csapp-x86-64">CSAPP第三章</h1>
+            <div class="paper-meta">
+              <time datetime="2026-02-17">2026.02.17</time>
+              <span aria-hidden="true">·</span>
+              <span>8 分钟</span>
+            </div>
+            
+          </header>
           <div class="paper-body">
             
 <h2 id="1-c">1. 从 C 到可执行文件：编译过程<a class="headerlink" href="#1-c" title="此章节的链接">&para;</a></h2>
@@ -1942,6 +1981,10 @@
 <li>取对象 <code>x</code> 的地址</li>
 </ul>
           </div>
+          <nav class="paper-post-links" aria-label="文章分类">
+            <a href="../../topics/cs/">CS 自学</a>
+            
+          </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
             <a href="../p34/"><span>上一篇 · CSAPP</span>CSAPP第二章</a>
@@ -1961,687 +2004,6 @@
 
         
       </article>
-      <aside class="paper-toc" aria-label="本文目录"><div class="paper-toc__inner"><span class="paper-toc__label">本文目录</span>
-<ul class="paper-toc-list">
-
-  <li><a href="#1-c">1. 从 C 到可执行文件：编译过程</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#11-preprocessing">1.1 预处理（Preprocessing）</a>
-    
-  </li>
-
-  <li><a href="#12-compilation">1.2 编译（Compilation）</a>
-    
-  </li>
-
-  <li><a href="#13-assembly">1.3 汇编（Assembly）</a>
-    
-  </li>
-
-  <li><a href="#14-linking">1.4 链接（Linking）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#2-cpu">2. 机器级程序视角：CPU 到底在干什么</a>
-    
-  </li>
-
-  <li><a href="#3">3. 信息存储基础</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#31-endian">3.1 字节序（Endian）</a>
-    
-  </li>
-
-  <li><a href="#32-lp64">3.2 基本数据大小（典型 LP64 模型）</a>
-    
-  </li>
-
-  <li><a href="#33-word">3.3 机器字（word）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#4-x86-64">4. x86-64 寄存器</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#41-16">4.1 16 个通用寄存器</a>
-    
-  </li>
-
-  <li><a href="#42-system-v-amd64-abi">4.2 常见用途（System V AMD64 ABI）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#6">参数传递寄存器（前 6 个整数 / 指针参数）</a>
-    
-  </li>
-
-  <li><a href="#_1">返回值</a>
-    
-  </li>
-
-  <li><a href="#_2">栈指针</a>
-    
-  </li>
-
-  <li><a href="#callee-saved">被调用者保存（callee-saved）</a>
-    
-  </li>
-
-  <li><a href="#caller-saved">调用者保存（caller-saved）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#43-caller-saved-callee-saved">4.3 caller-saved / callee-saved 的含义</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#caller-saved_1">caller-saved</a>
-    
-  </li>
-
-  <li><a href="#callee-saved_1">callee-saved</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#5-att-gcc">5. AT&amp;T 汇编语法（gcc 生成的汇编默认这种）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#51">5.1 基本规则</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_3">寄存器</a>
-    
-  </li>
-
-  <li><a href="#_4">立即数</a>
-    
-  </li>
-
-  <li><a href="#_5">内存地址</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#52">5.2 操作数顺序</a>
-    
-  </li>
-
-  <li><a href="#53">5.3 指令后缀表示操作数大小</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#6_1">6. 操作数类型与寻址方式</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#61">6.1 三类操作数</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#1immediate">1）Immediate（立即数）</a>
-    
-  </li>
-
-  <li><a href="#2register">2）Register（寄存器）</a>
-    
-  </li>
-
-  <li><a href="#3memory-reference">3）Memory Reference（内存引用）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#62">6.2 通用地址公式</a>
-    
-  </li>
-
-  <li><a href="#63">6.3 常见例子</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#ai">数组 a[i]</a>
-    
-  </li>
-
-  <li><a href="#p-y">结构体字段 p-&gt;y</a>
-    
-  </li>
-
-  <li><a href="#_6">栈上局部变量</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#7">7. 数据传送指令</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#71-mov">7.1 mov 系列</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_7">基本形式</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#72-mov">7.2 限制：普通 mov 不能内存到内存</a>
-    
-  </li>
-
-  <li><a href="#73">7.3 扩展传送</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#unsigned">零扩展（unsigned）</a>
-    
-  </li>
-
-  <li><a href="#signed">符号扩展（signed）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#74-movl">7.4 movl 的特殊性</a>
-    
-  </li>
-
-  <li><a href="#75-cltq">7.5 cltq</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#8">8. 算术与逻辑指令</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#81">8.1 加减</a>
-    
-  </li>
-
-  <li><a href="#82">8.2 乘法</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_8">无符号/普通低位乘法</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#83">8.3 除法（相对难记）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#idiv">idiv</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#84">8.4 逻辑运算</a>
-    
-  </li>
-
-  <li><a href="#85">8.5 求负</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#9">9. 移位指令</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#91">9.1 左移 / 右移</a>
-    
-  </li>
-
-  <li><a href="#92-sar-vs-shr">9.2 区别：sar vs shr</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#sar">sar</a>
-    
-  </li>
-
-  <li><a href="#shr">shr</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#93">9.3 移位量来源</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#10-leaq">10. leaq：超高频指令</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#101">10.1 本质</a>
-    
-  </li>
-
-  <li><a href="#102">10.2 例子</a>
-    
-  </li>
-
-  <li><a href="#103">10.3 为什么它常被拿来做普通算术</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#11-condition-codes">11. 条件码（Condition Codes）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#111">11.1 主要标志位</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#zfzero-flag">ZF（Zero Flag）</a>
-    
-  </li>
-
-  <li><a href="#sfsign-flag">SF（Sign Flag）</a>
-    
-  </li>
-
-  <li><a href="#cfcarry-flag">CF（Carry Flag）</a>
-    
-  </li>
-
-  <li><a href="#ofoverflow-flag">OF（Overflow Flag）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#112">11.2 哪些指令会设置条件码</a>
-    
-  </li>
-
-  <li><a href="#113-cmp">11.3 cmp</a>
-    
-  </li>
-
-  <li><a href="#114-test">11.4 test</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#12-jump">12. 条件跳转（Jump）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#121">12.1 无条件跳转</a>
-    
-  </li>
-
-  <li><a href="#122">12.2 条件跳转</a>
-    
-  </li>
-
-  <li><a href="#123">12.3 有符号比较条件</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_9">相等</a>
-    
-  </li>
-
-  <li><a href="#_10">不等</a>
-    
-  </li>
-
-  <li><a href="#signed_1">小于（signed）</a>
-    
-  </li>
-
-  <li><a href="#signed_2">小于等于（signed）</a>
-    
-  </li>
-
-  <li><a href="#signed_3">大于（signed）</a>
-    
-  </li>
-
-  <li><a href="#signed_4">大于等于（signed）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#124">12.4 无符号比较条件</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#unsigned_1">小于（unsigned）</a>
-    
-  </li>
-
-  <li><a href="#unsigned_2">小于等于（unsigned）</a>
-    
-  </li>
-
-  <li><a href="#unsigned_3">大于（unsigned）</a>
-    
-  </li>
-
-  <li><a href="#unsigned_4">大于等于（unsigned）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#125-signed-unsigned">12.5 signed / unsigned 千万别混</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#13-set-01">13. set 指令：把条件变成 0/1</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#131">13.1 形式</a>
-    
-  </li>
-
-  <li><a href="#132">13.2 例子</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#14-conditional-move">14. 条件传送（Conditional Move）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#141">14.1 形式</a>
-    
-  </li>
-
-  <li><a href="#142">14.2 常见种类</a>
-    
-  </li>
-
-  <li><a href="#143">14.3 用途</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#15-if-while-for">15. 用跳转实现 if / while / for</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#151-if">15.1 if 语句</a>
-    
-  </li>
-
-  <li><a href="#152-if-else">15.2 if-else</a>
-    
-  </li>
-
-  <li><a href="#153-while">15.3 while 循环</a>
-    
-  </li>
-
-  <li><a href="#154-do-while">15.4 do-while</a>
-    
-  </li>
-
-  <li><a href="#155-for">15.5 for</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#16-switch-jump-table">16. switch 与跳转表（Jump Table）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#161">16.1 思想</a>
-    
-  </li>
-
-  <li><a href="#162">16.2 伪代码</a>
-    
-  </li>
-
-  <li><a href="#163">16.3 什么时候不会用跳转表</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#17">17. 过程（函数）调用机制</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#171-call">17.1 call</a>
-    
-  </li>
-
-  <li><a href="#172-ret">17.2 ret</a>
-    
-  </li>
-
-  <li><a href="#173">17.3 参数传递规则（整数/指针）</a>
-    
-  </li>
-
-  <li><a href="#174">17.4 返回值</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#18-stack-frame">18. 栈帧（Stack Frame）</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#181">18.1 栈的方向</a>
-    
-  </li>
-
-  <li><a href="#182-push-pop">18.2 push / pop</a>
-    
-  </li>
-
-  <li><a href="#183">18.3 典型函数序言 / 结语</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#prologue">序言（prologue）</a>
-    
-  </li>
-
-  <li><a href="#epilogue">结语（epilogue）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#184-rbp">18.4 现代编译器可能省略 %rbp</a>
-    
-  </li>
-
-  <li><a href="#185">18.5 栈对齐</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#19">19. 递归为什么可行</a>
-    
-  </li>
-
-  <li><a href="#20">20. 数组的机器级表示</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#201">20.1 一维数组</a>
-    
-  </li>
-
-  <li><a href="#202">20.2 二维数组</a>
-    
-  </li>
-
-  <li><a href="#203">20.3 多维数组本质</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#21">21. 结构体与联合体</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#211">21.1 结构体字段偏移</a>
-    
-  </li>
-
-  <li><a href="#212">21.2 对齐规则</a>
-    
-  </li>
-
-  <li><a href="#213">21.3 例子分析</a>
-    
-  </li>
-
-  <li><a href="#214">21.4 访问结构体字段</a>
-    
-  </li>
-
-  <li><a href="#215-union">21.5 联合体（union）</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#22">22. 指针、数组、地址运算</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#221">22.1 指针加法</a>
-    
-  </li>
-
-  <li><a href="#222-p">22.2 *p</a>
-    
-  </li>
-
-  <li><a href="#223-x">22.3 &amp;x</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-</ul>
-</div></aside>
     </div>
   
 </div>
@@ -2658,10 +2020,18 @@
         
       </main>
       
-<footer class="paper-footer md-grid">
-  <a href="../..">shoper<span aria-hidden="true">.</span></a>
-  <nav aria-label="页脚"><a href="../../archive/">归档</a><a href="../../link/">友链</a><a href="../../comments/">留言</a><a href="https://github.com/scandishoper">GitHub</a><a href="../../feed_rss_created.xml">RSS</a><a href="#__consent">隐私偏好</a></nav>
-  <span class="paper-footer-note">学习 / 记录 / 思考</span>
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <a href="../..">首页</a>
+    <a href="../../archive/">归档</a>
+    <a href="../../topics/">专题</a>
+    <button type="button" data-paper-search>搜索</button>
+    <a href="../../link/">友链</a>
+    <a href="../../comments/">留言</a>
+    <a href="https://github.com/scandishoper">GitHub</a>
+    <a href="../../feed_rss_created.xml">RSS</a>
+    <a href="#__consent">隐私偏好</a>
+  </nav>
 </footer>
 
     </div>
@@ -2761,7 +2131,7 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.9c3e839ed41a.js"></script>
+        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
       
     
   </body>
