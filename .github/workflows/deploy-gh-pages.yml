@@ -12,7 +12,7 @@ jobs:
     env:
       CI: "true"
       # 与现有 CNAME 一致，保证 canonical 和 RSS 使用实际博客网址。
-      SITE_URL: "https://docs.scandidreams.top/"
+      SITE_URL: "https://blog.shoper.work/"
 
       # ✅ 默认不启用私密加密（需要时改 true，或在 Actions env/secret 控制）
       ENABLE_PRIVATE: "false"

@@ -1,7 +1,7 @@
 site_name: shoper
 site_description: 记录计算机学习，也记录生活中的想法。
 site_author: shoper
-site_url: !ENV [SITE_URL, "https://docs.scandidreams.top/"]
+site_url: !ENV [SITE_URL, "https://blog.shoper.work/"]
 repo_url: https://github.com/scandishoper/shoper-docs
 
 theme:
