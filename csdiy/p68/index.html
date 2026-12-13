@@ -18,7 +18,7 @@
         <link rel="prev" href="../">
       
       
-        <link rel="next" href="../p66/">
+        <link rel="next" href="../p69/">
       
       
         
@@ -258,9 +258,11 @@
       
       <nav class="paper-series" aria-label="系列文章">
         <strong>CS 168
-          <small>第 1 / 1 篇</small>
+          <small>第 2 / 2 篇</small>
         </strong>
         <ol class="paper-series__list">
+          
+          <li><a href="../p69/">一张转发表是怎么来的？重读 CS 168 的路由课</a></li>
           
           <li><a href="./" aria-current="page">CS 168 路由详解｜校内断了一条链路，为什么连上网出口也换了？</a></li>
           
@@ -363,7 +365,7 @@
           </header>
           <div class="paper-body">
             
-<p>上一篇《一张转发表是怎么来的？》里，我给校园网画了一个出口 E。校内一条链路断掉以后，路由器 R 绕了个道，最后还是把包送到了 E。</p>
+<p>上一篇《<a href="../p69/">一张转发表是怎么来的？</a>》里，我给校园网画了一个出口 E。校内一条链路断掉以后，路由器 R 绕了个道，最后还是把包送到了 E。</p>
 <p>这次给校园网再接一个出口 F。还是那台服务器，还是同一条校内链路发生故障。等路由稳定下来，R 发出的包却从 F 离开了校园。整个过程中，两条对外线路都好好的，运营商也一直在通告原来的路由。</p>
 <p><strong>如果校外什么都没变，R 为什么会换出口？</strong></p>
 <p>这次重读 UC Berkeley CS 168 的路由课，我把讲次按这个问题重新排了一遍。先用第 4–7 讲算 R 到两个出口有多远，再用第 9–10 讲判断去服务器网段时 R 会选哪个出口。等路由选好，回到第 7–8 讲的前缀与转发表，拿第 10 讲的 IP 首部逐字节读一次，看看包最终从哪个端口出去。<a href="https://sp25.cs168.io/">2025 春季课程表与课件</a></p>
@@ -858,6 +860,11 @@
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/cs/">CS 自学</a>
+            
+          </nav>
+          
+          <nav class="paper-pagination" aria-label="继续阅读">
+            <a href="../p69/"><span>上一篇 · CS 168</span>一张转发表是怎么来的？重读 CS 168 的路由课</a>
             
           </nav>
           
