@@ -1,0 +1,1061 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+      
+      
+        <meta name="author" content="shoper">
+      
+      
+        <link rel="canonical" href="https://blog.shoper.work/csdiy/p70/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../p68/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>从 p[5000] 到 free(buf)，重读虚拟内存七讲 - shoper</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-8JQ8PJF435"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-8JQ8PJF435",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-8JQ8PJF435",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#p5000-freebuf" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <header class="md-header paper-header paper-header--reading" data-md-component="header">
+  <div class="md-header__inner">
+    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
+      <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
+    </a>
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    
+      
+
+
+<div class="paper-tools">
+  
+  <details class="paper-toc" name="reader-tool">
+    <summary aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
+      <span>目录</span>
+    </summary>
+    <div class="paper-menu">
+      
+      <nav aria-label="本文目录">
+        <strong>本文目录</strong>
+        
+<ul class="paper-toc-list">
+
+  <li><a href="#_1">七讲的复习路线</a>
+    
+  </li>
+
+  <li><a href="#91">9.1 虚拟内存｜同一个地址，为什么能有不同的内容？</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_2">地址要放在进程的上下文里看</a>
+    
+  </li>
+
+  <li><a href="#_3">主存有限，哪些页值得留下？</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#92-0x00401388">9.2 地址翻译｜把 0x00401388 拆开</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_4">只翻译页号，页内偏移直接沿用</a>
+    
+  </li>
+
+  <li><a href="#_5">页表项里还要记什么？</a>
+    
+  </li>
+
+  <li><a href="#_6">多级页表怎样省下空间？</a>
+    
+  </li>
+
+  <li><a href="#tlb">TLB 未命中、缺页、数据缓存未命中</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#93-intel-core-i7-l1">9.3 Intel Core i7｜四级页表和 L1 缓存如何配合？</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#9">四个 9 从哪里来？</a>
+    
+  </li>
+
+  <li><a href="#tlb_1">TLB 和数据缓存各查哪一组？</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#94">9.4 内存映射｜页表里还没有，内核怎么知道去哪里找？</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_7">同一段地址，内核和硬件各记了什么？</a>
+    
+  </li>
+
+  <li><a href="#_8">把一次缺页处理完整走完</a>
+    
+  </li>
+
+  <li><a href="#mmap">把 mmap 的参数读成两个问题</a>
+    
+  </li>
+
+  <li><a href="#fork-exec">fork、写时复制与 exec</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#95-16">9.5 动态内存分配器｜申请 16 字节，谁来管余下的空间？</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_9">从调用者的角度看四个接口</a>
+    
+  </li>
+
+  <li><a href="#_10">为什么有空闲空间还会分配失败？</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#96-64">9.6 一个简单的分配器｜手算 64 字节堆空间的变化</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#freebuf">free(buf) 怎么知道大小？</a>
+    
+  </li>
+
+  <li><a href="#_11">分割与合并，逐步在纸上画一遍</a>
+    
+  </li>
+
+  <li><a href="#_12">堆里有很多块，怎么找到合适的那个？</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#97">9.7 垃圾回收与常见错误｜谁决定一个对象可以消失？</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_13">从根出发，沿着引用走</a>
+    
+  </li>
+
+  <li><a href="#_14">页表为什么抓不住每一个内存错误？</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#_15">回到开头｜先关文件，再撤销映射，最后释放堆块</a>
+    
+  </li>
+
+  <li><a href="#_16">合上笔记，改动几个数字</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_17">参考答案</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+</ul>
+
+      </nav>
+      
+      
+      <nav class="paper-series" aria-label="系列文章">
+        <strong>CSAPP
+          <small>第 4 / 4 篇</small>
+        </strong>
+        <ol class="paper-series__list">
+          
+          <li><a href="../p34/">CSAPP第二章</a></li>
+          
+          <li><a href="../p55/">CSAPP第三章</a></li>
+          
+          <li><a href="../p66/">CSAPP第四章</a></li>
+          
+          <li><a href="./" aria-current="page">从 p[5000] 到 free(buf)，重读虚拟内存七讲</a></li>
+          
+        </ol>
+        <a href="../">全部CS 自学文章 →</a>
+      </nav>
+      
+    </div>
+  </details>
+  
+  <details class="paper-font" name="reader-tool" hidden>
+    <summary aria-label="阅读设置">Aa</summary>
+    <div class="paper-menu">
+      <fieldset>
+        <legend>字号</legend>
+        
+        <label><input type="radio" name="size" value="small">小</label>
+        
+        <label><input type="radio" name="size" value="normal" checked>标准</label>
+        
+        <label><input type="radio" name="size" value="large">大</label>
+        
+      </fieldset>
+      <fieldset>
+        <legend>字体</legend>
+        <label><input type="radio" name="face" value="serif" checked>宋体</label>
+        <label><input type="radio" name="face" value="sans">黑体</label>
+      </fieldset>
+    </div>
+  </details>
+</div>
+    
+    
+      <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M20.7 14.3A9.12 9.12 0 0 1 9.8 3.4a9.05 9.05 0 1 0 10.9 10.9Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l.7.7m12.6 12.6.7.7M5 19l.7-.7M18.3 5.7 19 5"/></svg>
+      </label>
+    
+  
+</form>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
+      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
+      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      <div class="md-search__suggest" data-md-component="search-suggest"></div>
+    </form>
+    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+  </div>
+</div>
+  </div>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+<div class="md-content paper-shell" data-md-component="content">
+  
+    <div class="paper-reading">
+      <article class="paper-article md-typeset" id="paper-content">
+        
+          
+          
+          
+          <header class="paper-article-header">
+            
+            
+            <h1 id="p5000-freebuf">从 p[5000] 到 free(buf)，重读虚拟内存七讲</h1>
+            <div class="paper-meta">
+              <time datetime="2026-12-14">2026.12.14</time>
+              <span aria-hidden="true">·</span>
+              <span>23 分钟</span>
+            </div>
+            
+          </header>
+          <div class="paper-body">
+            
+<p>有个小程序，先把文件映射进内存，接着从文件偏移 5000 的地方复制 16 个字节。它做了一件看起来顺序有点奇怪的事，<strong>先撤销文件映射，再打印这 16 个字节</strong>。</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mmap</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="mi">8192</span><span class="p">,</span><span class="w"> </span><span class="n">PROT_READ</span><span class="p">,</span><span class="w"> </span><span class="n">MAP_PRIVATE</span><span class="p">,</span><span class="w"> </span><span class="n">fd</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">munmap</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="mi">8192</span><span class="p">);</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">fwrite</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="p">);</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">free</span><span class="p">(</span><span class="n">buf</span><span class="p">);</span>
+</span></code></pre></div>
+<p>先假设文件足够长，各次调用都成功。把 <code>memcpy</code> 的第一步想成 <code>buf[0] = p[5000]</code>。这行赋值有两个地址。右边的地址指向文件中的一个字节，左边的地址指向程序自己申请的一块空间。</p>
+<p>两边存过相同的值，却有各自的生命周期。<code>munmap</code> 撤销了从 <code>p</code> 开始的映射，<code>buf</code> 里的副本仍然可以读。要是省掉复制，只用 <code>unsigned char *view = p + 5000;</code> 记住位置，撤销映射后再去读 <code>view[0]</code> 就出了问题。</p>
+<p>我复习《深入理解计算机系统》第九章时，喜欢把这行赋值从右往左读。<strong>右边追问一个地址怎样找到数据，左边追问一块空间由谁分配、能用到什么时候。</strong> 七讲正好在这里接上了。</p>
+<h2 id="_1">七讲的复习路线<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>讲次</th>
+<th>合上书，能回答这个问题吗？</th>
+<th>回忆线索</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9.1 虚拟内存</td>
+<td>两个进程都读地址 <code>0x401388</code>，为什么能读到不同的值？</td>
+<td>地址空间、分页、隔离与共享、局部性</td>
+</tr>
+<tr>
+<td>9.2 地址翻译</td>
+<td>CPU 怎样从这个地址算出数据的位置？</td>
+<td>页号与偏移、页表、TLB、缺页</td>
+</tr>
+<tr>
+<td>9.3 Intel Core i7</td>
+<td>四级页表意味着每次都要读四次主存吗？</td>
+<td>CR3、四段索引、缓存行、并行查找</td>
+</tr>
+<tr>
+<td>9.4 内存映射</td>
+<td>页表里还没有可用的翻译，内核怎么知道该读哪个文件？</td>
+<td>虚拟内存区域、按需调页、写时复制</td>
+</tr>
+<tr>
+<td>9.5 动态内存分配器</td>
+<td>一页有 4096 字节，为什么只申请 16 字节也可以？</td>
+<td>堆、块、对齐、吞吐量与利用率</td>
+</tr>
+<tr>
+<td>9.6 一个简单的分配器</td>
+<td><code>free</code> 只收到一个指针，怎么知道该收回多大一块？</td>
+<td>块头、边界标记、查找、分割与合并</td>
+</tr>
+<tr>
+<td>9.7 垃圾回收与常见错误</td>
+<td>页面还可以读，为什么程序已经不能读这个对象了？</td>
+<td>对象生命周期、可达性、越界与悬空指针</td>
+</tr>
+</tbody>
+</table>
+<p>下文用 Linux 上的普通文件和 4 KiB 页面举例。为方便手算，假设 <code>mmap</code> 返回 <code>0x00400000</code>，文件从偏移 0 开始映射。实际运行时由内核选址。文末有完整程序，可以先猜输出再验证。</p>
+<h2 id="91">9.1 虚拟内存｜同一个地址，为什么能有不同的内容？<a class="headerlink" href="#91" title="此章节的链接">&para;</a></h2>
+<h3 id="_2">地址要放在进程的上下文里看<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
+<p>把同一个程序启动两次。进程 A 映射照片，进程 B 映射音乐，假设两次恰好都拿到 <code>0x00400000</code>。当它们读 <code>p[5000]</code> 时，CPU 算出的地址都是 <code>0x00401388</code>。如果只给出这串数字，连读的是照片还是音乐都无法确定。</p>
+<p>在采用分页的系统上，程序使用<strong>虚拟地址</strong>（VA），处理器根据当前地址空间中的翻译信息得到<strong>物理地址</strong>（PA）。每个进程通常拥有自己的虚拟地址空间，同一进程里的线程通常共享它。虚拟地址空间里有代码、全局数据、堆、映射区和栈，各区域之间还可以留有大片空洞。</p>
+<p>把虚拟地址空间按固定大小切成<strong>虚拟页</strong>，把物理内存按同样大小切成<strong>物理页框</strong>。若每页 4 KiB，开头的 8192 字节恰好占两页。下面是一种可能的分配结果。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>进程 A 的虚拟页 0x400  →  物理页框 0x91  （照片的第一页）
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>进程 A 的虚拟页 0x401  →  物理页框 0x2A  （照片的第二页）
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>进程 B 的虚拟页 0x401  →  物理页框 0x73  （音乐的第二页）
+</span></code></pre></div>
+<p>进程 A 从 <code>p[4095]</code> 走到 <code>p[4096]</code>，指针只增加 1，物理位置却从页框 <code>0x91</code> 的末尾跳到了页框 <code>0x2A</code> 的开头。这个小跳跃解释了虚拟内存的三种用途。</p>
+<ul>
+<li><strong>管理空间。</strong> 内核可以用分散的空闲页框，给程序组成一段连续的虚拟地址。装载程序、扩展堆时，寻找大段连续物理内存的压力就小了。</li>
+<li><strong>保护和共享。</strong> 各进程有各自的映射和访问权限。若它们使用同一份只读库代码，内核还可以让各自的虚拟页指向同一个物理页框。</li>
+<li><strong>按需使用主存。</strong> 一个进程可以先拥有一段合法的虚拟地址，等真正访问某页时，再让它占用相应的物理资源。教材从缓存的角度，把主存看作保存活跃页面的一层存储。<a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/17-vm-concepts.pdf">CMU 虚拟内存概念讲义</a></li>
+</ul>
+<h3 id="_3">主存有限，哪些页值得留下？<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h3>
+<p>假设把一个很大的文件映射进来，只反复读开头几页。最近用过的内容很可能再次用到，叫<strong>时间局部性</strong>。刚读了 <code>p[5000]</code>，接下来很可能读 <code>p[5001]</code>，叫<strong>空间局部性</strong>。进程在一段时间里频繁访问的页面集合叫<strong>工作集</strong>。</p>
+<p>内存紧张时，内核会回收一些页面。仍有文件副本、内容干净的文件页可以丢弃，以后再读。修改过的共享文件页通常需要先写回。要保留内容的匿名页在启用交换空间时可以换出。这里的差别取决于一个问题，<strong>如果现在拿走页框，下次靠什么恢复这些字节？</strong> <a href="https://docs.kernel.org/admin-guide/mm/concepts.html">Linux 内核的内存管理概念</a></p>
+<p>若活跃进程的工作集长期挤不进可用内存，刚换出的页很快又要调回，系统可能把大量时间花在调页上。这就是<strong>抖动</strong>（thrashing）。一个映射了 10 GiB 文件、反复读取头几页的程序，给内存带来的压力，可能远小于一个在 1 GiB 范围内频繁随机访问的程序。</p>
+<h2 id="92-0x00401388">9.2 地址翻译｜把 <code>0x00401388</code> 拆开<a class="headerlink" href="#92-0x00401388" title="此章节的链接">&para;</a></h2>
+<h3 id="_4">只翻译页号，页内偏移直接沿用<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h3>
+<p><code>p</code> 是字节指针，<code>p + 5000</code> 表示向后移动 5000 字节。页大小为 <code>4096 = 2¹²</code> 字节，低 12 位刚好能够表示页内的 0 到 4095 号位置。一个十六进制数位对应 4 个二进制位，所以这里可以直接从右边切下三位。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>5000        = 0x1388 = 4096 + 904
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>虚拟地址 VA  = 0x00400000 + 0x1388 = 0x00401388
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>                 页号      页内偏移
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>虚拟地址         0x401   |   0x388
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>                   ↓           │
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>物理地址          0x2A   |   0x388    → 0x2A388
+</span></code></pre></div>
+<p><code>1</code>、<code>0x401</code> 和 <code>0x2A</code> 看起来都像页号，各自的起点却不同。文件从第 0 页开始数，目标在<strong>文件的第 1 号页</strong>。这次映射从虚拟页 <code>0x400</code> 开始，所以目标位于<strong>虚拟页 <code>0x401</code></strong>。假设内核用<strong>物理页框 <code>0x2A</code></strong> 装它，目标字节在这个页框里也排在偏移 904 的位置。</p>
+<p>遇到页面大小变化的题，可以直接用下面的式子。设一页有 <code>P = 2ᵏ</code> 字节，地址以字节为单位。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>虚拟页号 VPN        = floor(VA / P)       = VA &gt;&gt; k
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>页内偏移 VPO = PPO  = VA mod P            = VA &amp; (P - 1)
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>物理地址 PA         = 物理页框号 PPN × P + 页内偏移
+</span></code></pre></div>
+<h3 id="_5">页表项里还要记什么？<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
+<p>操作系统维护页表，处理器里的<strong>内存管理单元</strong>（MMU）负责地址翻译和权限检查。先按最简单的单级页表理解，把虚拟页号当成数组下标，<code>页表基址 + VPN × 表项大小</code> 就是要读的页表项（PTE）的位置。读出表项后，才知道目标数据在哪里。</p>
+<table>
+<thead>
+<tr>
+<th>表项信息</th>
+<th>它影响哪个决定？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>存在位（Present）</td>
+<td>硬件能否沿该表项继续翻译？若该位为 0，内核还需判断原因。</td>
+</tr>
+<tr>
+<td>页框号或下一级页表基址</td>
+<td>当前表项指向目标数据页，还是需要继续往下查？</td>
+</tr>
+<tr>
+<td>用户态、读写和执行权限</td>
+<td>当前特权级下，能否做这次读、写或取指？</td>
+</tr>
+<tr>
+<td>访问位（Accessed）</td>
+<td>从上次清除该位以来，这项翻译是否被使用过？可辅助判断页面活跃程度。</td>
+</tr>
+<tr>
+<td>脏位（Dirty）</td>
+<td>对应页面是否发生过写入？回收时还要结合页面来源决定如何保存修改。</td>
+</tr>
+</tbody>
+</table>
+<p>例如，一个尚未访问的合法文件页和一个落在地址空间空洞里的地址，都可能找不到存在的页表项。硬件可以报告翻译失败，内核要靠其他记录区分两种情形。这个问题会在 9.4 接着讲。</p>
+<h3 id="_6">多级页表怎样省下空间？<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h3>
+<p>先用 32 位地址做一道容易手算的题。4 KiB 页面占去 12 位偏移，剩下 20 位是虚拟页号。每项 4 字节，完整单级页表需要 <code>2²⁰ × 4 B = 4 MiB</code>。哪怕只用了两个相距很远的虚拟页，大表也要给中间所有页号留位置。</p>
+<p>把这 20 位切成 <code>10 + 10</code>。一张表能放 <code>2¹⁰ = 1024</code> 项，刚好占 4 KiB。一级表项选中一张二级表，二级表项再选中目标页框。每张二级表能覆盖 <code>1024 × 4 KiB = 4 MiB</code> 的虚拟地址范围。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>一级表
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  [0]    ──→ 二级表 A ──→ 低地址附近的页面
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  [1]    空
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>   …          中间这些范围可以省掉整张二级表
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>  [1022] 空
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>  [1023] ──→ 二级表 B ──→ 高地址附近的页面
+</span></code></pre></div>
+<p>只计算页表自身，如果两个虚拟页共用一张二级表，开销为 <code>4 + 4 = 8 KiB</code>。若一个在最低端、一个在最高端，就像图中那样需要 <code>4 + 4 + 4 = 12 KiB</code>。如果所有二级表都建全，开销反而比单级页表多一张根表。<strong>多级页表节省了空白地址范围本来要占的表项，收益取决于地址分布。</strong> <a href="https://docs.kernel.org/mm/page_tables.html">Linux 内核页表文档</a></p>
+<h3 id="tlb">TLB 未命中、缺页、数据缓存未命中<a class="headerlink" href="#tlb" title="此章节的链接">&para;</a></h3>
+<p>多级页表增加了查表的步骤。处理器用<strong>快表</strong>（TLB）缓存近期的页号翻译和权限。同一页里的几千个字节可以共用一条翻译。用开头那次读取来区分三种容易混在一起的事件。</p>
+<table>
+<thead>
+<tr>
+<th>事件</th>
+<th>缺少什么，或者哪一步受阻？</th>
+<th>接下来通常怎么做？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TLB 未命中</td>
+<td>快表里没找到当前地址空间所需的翻译</td>
+<td>在 x86 上由硬件遍历页表，成功后缓存翻译</td>
+</tr>
+<tr>
+<td>缺页异常（page fault）</td>
+<td>页表路径不完整、页面未就绪，或当前权限挡住了访问</td>
+<td>CPU 进入内核。内核可能补页、处理写时复制，也可能向进程发信号</td>
+</tr>
+<tr>
+<td>L1 数据缓存未命中</td>
+<td>目标数据所在的缓存行没有命中</td>
+<td>向下级缓存或主存请求数据</td>
+</tr>
+</tbody>
+</table>
+<p>一次访问完全可以 <strong>TLB 命中，同时 L1 数据缓存未命中</strong>。例如程序刚读过同一页的开头，页号翻译还在，但它现在想读的另一条缓存行还没进 L1。</p>
+<h2 id="93-intel-core-i7-l1">9.3 Intel Core i7｜四级页表和 L1 缓存如何配合？<a class="headerlink" href="#93-intel-core-i7-l1" title="此章节的链接">&para;</a></h2>
+<h3 id="9">四个 9 从哪里来？<a class="headerlink" href="#9" title="此章节的链接">&para;</a></h3>
+<p>切换到教材里的 x86-64 四级分页案例。普通页为 4 KiB，每个表项占 8 字节，一张表能放下 <code>4096 ÷ 8 = 512 = 2⁹</code> 个表项，所以每级索引占 9 位。四段索引加上 12 位页内偏移，共用到 48 位。这里的位宽和缓存参数取自教学案例，具体处理器和分页模式会有差异。<a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/18-vm-systems.pdf#page=14">CMU Core i7 案例，第 14–17 页</a></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>位号      47…39     38…30     29…21     20…12     11…0
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>含义       PML4      PDPT       PD        PT       页内偏移
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>位数         9         9         9         9          12
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>本例         0         0         2         1         0x388
+</span></code></pre></div>
+<p>根表从哪里找？<code>CR3</code> 寄存器给出当前根页表的物理基址信息。若各级翻译缓存都帮不上忙，硬件从根开始，在每一级做一次“本级表基址 + 索引 × 8”。以前三级表项给出的下一级物理基址继续查，最后一级才取到数据页框。</p>
+<p>不用写出 48 位二进制，也能验证这串 <code>0 → 0 → 2 → 1</code>。最末一级页表能覆盖 <code>512 × 4 KiB = 2 MiB</code>。把虚拟地址空间按 2 MiB 分段，<code>0x00400000</code> 恰好等于 4 MiB，落在编号为 2 的区间起点。再向后走 5000 字节，就落在区间内的第 1 号页，余下 904 字节。更高两级的索引都是 0。</p>
+<p><strong>如果题目问“一次读数据要访存几次”，要看它数的是哪件事。</strong> 在忽略各类缓存、没有缺页、访问没有跨页的简化模型里，四次读取表项，再读一次目标数据，共五次。真实处理器可以缓存中间层的页表信息，表项和数据也可能命中缓存。单凭“四级”推不出访问 DRAM 的次数或时延。</p>
+<h3 id="tlb_1">TLB 和数据缓存各查哪一组？<a class="headerlink" href="#tlb_1" title="此章节的链接">&para;</a></h3>
+<p>教材把一级数据 TLB 画成 16 组，每组 4 路。简化到同一地址空间和同一页大小时，取虚拟页号的低 4 位选组，用剩余高位作标记。虚拟页号 <code>0x401</code> 的末位恰好是一个十六进制数位，所以 <strong>TLB 组索引为 <code>1</code>，标记为 <code>0x40</code></strong>。在第 1 组的四个候选表项里找到有效且标记匹配的项，就能取出页框号和权限。</p>
+<p>为什么要从虚拟页号开始切？如果拿虚拟地址末尾的 <code>8</code> 去选 TLB 组，读同一页的下一个字节就会换组。TLB 希望一页里的所有字节都能查到同一条翻译。</p>
+<p>教材案例的 L1 数据缓存有 64 组，每组 8 路，每条缓存行 64 字节，总容量是 <code>64 × 8 × 64 B = 32 KiB</code>。把物理地址 <code>0x2A388</code> 再拆一次。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>物理标记             组索引           行内偏移
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>高于第 11 位         第 11…6 位        第 5…0 位
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>    0x2A                14                8
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>页内偏移 904 = 14 × 64 + 8
+</span></code></pre></div>
+<p>CPU 要找的是第 14 组里的某一条缓存行，目标字节在行内偏移 8 的位置。第 14 组有 8 个候选位置，还需要比较物理标记才能确认哪一路命中。</p>
+<p>有意思的是，<strong>选组和定位行内字节用到的 12 位，全落在页内偏移里。</strong> 虚拟地址一算出来，处理器就可以用这 12 位选中缓存组，同时让 TLB 翻译页号。取得物理标记后再确认命中和权限。这种组织方式叫虚拟索引、物理标记（VIPT）。</p>
+<p>现在把读取位置换两次，就能看见两种缓存的粒度差异。</p>
+<ul>
+<li>从 <code>p[5000]</code> 读到 <code>p[5015]</code>，16 个字节都在覆盖 <code>p[4992]</code> 到 <code>p[5055]</code> 的那条缓存行里。</li>
+<li>走到 <code>p[5056]</code>，跨过一条缓存行，仍在同一虚拟页内。可以沿用页号翻译，数据缓存则要查下一行。</li>
+</ul>
+<p>这一级 TLB 有 <code>16 × 4 = 64</code> 条记录，每条覆盖 4 KiB，合计最多覆盖 256 KiB 的不同页面。每隔 4 KiB 读一个字节，读 65 个字节就能涉及 65 页，超过这一级 TLB 的容量。增大页大小能让一条翻译覆盖更多字节，代价可能是分配粒度变粗、页内浪费增加。</p>
+<h2 id="94">9.4 内存映射｜页表里还没有，内核怎么知道去哪里找？<a class="headerlink" href="#94" title="此章节的链接">&para;</a></h2>
+<p>前面为了手算，直接假定页框号是 <code>0x2A</code>。现在把时间倒回第一次读取之前。文件刚映射成功，第二页的页表项还没建好。<strong>单看一个缺失的表项，既推不出文件名，也算不出文件偏移。</strong> 内核从哪里补齐这些信息？</p>
+<h3 id="_7">同一段地址，内核和硬件各记了什么？<a class="headerlink" href="#_7" title="此章节的链接">&para;</a></h3>
+<p>Linux 用<strong>虚拟内存区域</strong>（Virtual Memory Area，VMA）描述一段属性相同的连续虚拟地址。对普通文件映射，内核知道这段范围、允许的访问方式、关联的文件和起始文件偏移。把开头那次 <code>mmap</code> 的结果写在纸上，大致是这样。<a href="https://docs.kernel.org/mm/process_addrs.html">Linux 内核的进程地址空间文档</a></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>这次映射的范围    [0x00400000, 0x00402000)    左闭右开
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>允许的操作        读
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>映射方式          私有
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>内容来源          fd 所指文件，从文件偏移 0 开始
+</span></code></pre></div>
+<p>对文件映射内的任意字节，有一个很朴素的关系。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>文件偏移 = 映射起始文件偏移 + (目标虚拟地址 - 映射起始虚拟地址)
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>         = 0 + (0x00401388 - 0x00400000)
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>         = 5000
+</span></code></pre></div>
+<p>这解释了两个容易混用的“映射”。<strong>区域记录描述这段地址应该提供什么内容、允许怎么用。页表记录此刻硬件怎样访问具体的页。</strong> 同一段文件可以一直对应同一段虚拟地址，背后的物理页框却可能随着回收和重新调入而改变。</p>
+<h3 id="_8">把一次缺页处理完整走完<a class="headerlink" href="#_8" title="此章节的链接">&para;</a></h3>
+<ol>
+<li><strong>硬件报告异常。</strong> CPU 执行读取，TLB 未命中，遍历页表时发现翻译缺失，于是把出错地址和访问类型等信息交给内核。</li>
+<li><strong>内核检查地址和权限。</strong> <code>0x00401388</code> 落在上述范围内，读取也被允许。若落在无法合法扩展的空洞中，或试图写这段只读映射，Linux 通常会向进程发送 <code>SIGSEGV</code>。</li>
+<li><strong>内核定位内容。</strong> 偏移 5000 落在文件字节区间 <code>[4096, 8192)</code>。内核查找该文件在<strong>页缓存</strong>中的相应内容。文件刚被写过，或者别的进程刚读过，都可能使内容已经在内存里。</li>
+<li><strong>建立翻译并重试。</strong> 若内容已经就绪，内核可以直接建立页表映射。若需从存储设备读取，进程可能先等待 I/O。准备完成后，内核更新页表，CPU 重试出错指令，读到页内偏移 904 处的字节。</li>
+</ol>
+<p><strong>文件内容已经在 RAM 里，进程第一次读它仍可能缺页。</strong> 页缓存里有这份文件数据，和当前进程的页表已经能访问它，是两件可以先后发生的事。通常把无需从存储设备调入数据就能解决的缺页叫次缺页（minor fault），需要做这类 I/O 的叫主缺页（major fault）。<a href="https://docs.kernel.org/admin-guide/mm/concepts.html">Linux 内存管理概览</a></p>
+<h3 id="mmap">把 <code>mmap</code> 的参数读成两个问题<a class="headerlink" href="#mmap" title="此章节的链接">&para;</a></h3>
+<p><code>mmap(NULL, 8192, PROT_READ, MAP_PRIVATE, fd, 0)</code> 请内核选一个页对齐的起点，映射从文件偏移 0 开始的 8192 字节。<code>PROT_READ</code> 指定读取权限。理解剩下的参数时，可以分开问“字节从哪里来”和“修改由谁看见”。</p>
+<table>
+<thead>
+<tr>
+<th>初始内容</th>
+<th>私有映射 <code>MAP_PRIVATE</code></th>
+<th>共享映射 <code>MAP_SHARED</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>文件映射</td>
+<td>从文件取初值。允许写时，修改只保留在私有视图中</td>
+<td>映射同一文件范围的进程可看到修改，脏数据可写回文件</td>
+</tr>
+<tr>
+<td>匿名映射</td>
+<td>初始内容为零，常用来提供进程私有的工作空间</td>
+<td>共享同一个匿名映射的进程可以交换数据，例如通过 <code>fork</code> 继承</td>
+</tr>
+</tbody>
+</table>
+<p><code>PROT_WRITE</code> 管能不能写，<code>MAP_PRIVATE</code> 管允许写入后修改归谁。开头的 <code>p</code> 只申请了读权限，给它加上“私有”标签也不能直接写。对于需要控制文件回写时机的共享映射，还可以使用 <code>msync</code>。进程之间交换数据时，访问顺序仍要靠同步机制来保证。<a href="https://man7.org/linux/man-pages/man2/mmap.2.html">Linux mmap(2) 手册</a></p>
+<h3 id="fork-exec"><code>fork</code>、写时复制与 <code>exec</code><a class="headerlink" href="#fork-exec" title="此章节的链接">&para;</a></h3>
+<p>换一个可写的例子。假设 <code>buf</code> 所在的私有匿名页中存着 42，程序调用 <code>fork()</code> 创建子进程。Linux 可以让父子进程的页表暂时指向同一物理页框，把相应表项设成只读。此时，区域记录允许私有写入，硬件表项却会拦下第一次写入。这个看似矛盾的安排正是<strong>写时复制</strong>（Copy-on-Write，COW）的实现基础。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>子进程写之前       父进程 ──→ 页框 A，值为 42 ←── 子进程
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>子进程写入 99 后   父进程 ──→ 页框 A，值为 42
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>                   子进程 ──→ 页框 B，值为 99
+</span></code></pre></div>
+<p>当子进程尝试写入 99，CPU 报告写保护异常。内核确认这次写入在逻辑上合法，而且原页仍由双方共享，于是复制页面，更新子进程的映射并允许写入，再让它重试。若子进程很快就调用 <code>exec</code>，许多页甚至一次也用不着复制。<a href="https://man7.org/linux/man-pages/man2/fork.2.html">Linux fork(2) 手册</a></p>
+<p><code>exec</code> 成功后，当前进程换上新的程序映像。装载器根据可执行文件的可加载段建立代码、只读数据和可写数据等区域，按要求把未初始化的部分清零，准备新的用户栈。动态链接器还会映射所需的共享库。程序可以先执行入口附近的指令，其他代码页等用到时再调入。<a href="https://csapp.cs.cmu.edu/3e/figures.html">CS:APP 第九章图 9.26–9.32</a></p>
+<p>到这里，<code>buf[0] = p[5000]</code> 的右半边已经讲通了。左半边只要 16 字节，内核却按整页管理。剩下的 4080 字节怎么办？</p>
+<h2 id="95-16">9.5 动态内存分配器｜申请 16 字节，谁来管余下的空间？<a class="headerlink" href="#95-16" title="此章节的链接">&para;</a></h2>
+<p><code>malloc(16)</code> 的请求先到 C 库的动态内存分配器。它管理着一批从操作系统取得的虚拟内存，在其中划出大小各异的<strong>块</strong>（block）。如果手头已有合适的空闲块，它在进程内部就能完成这次分配。空间不足时，分配器可以扩展传统堆，或者通过 <code>mmap</code> 获取新的映射。具体路径取决于实现和当时的可用空间。</p>
+<p>因此，问“剩下的 4080 字节去哪儿了”之前，先要看这页原本装了什么。一页可以放很多小块以及分配器自己的管理信息，一个大块也可以跨过很多页。<strong>一个请求、一个堆块和一个物理页框之间没有一一对应的关系。</strong></p>
+<h3 id="_9">从调用者的角度看四个接口<a class="headerlink" href="#_9" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>调用</th>
+<th>成功后可以依赖什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>malloc(n)</code></td>
+<td>获得至少能容纳 <code>n</code> 字节的空间。读取其中的值之前应先初始化</td>
+</tr>
+<tr>
+<td><code>calloc(count, size)</code></td>
+<td>获得数组空间，所有字节清零。Linux 的实现会检查乘法溢出</td>
+</tr>
+<tr>
+<td><code>realloc(ptr, n)</code></td>
+<td>调整大小，保留新旧长度较小者范围内的内容。地址可能变化，新增部分需要初始化</td>
+</tr>
+<tr>
+<td><code>free(ptr)</code></td>
+<td>结束该次分配的生命周期，空间可由分配器复用。<code>free(NULL)</code> 是安全的</td>
+</tr>
+</tbody>
+</table>
+<p>匿名映射初始为零，为什么 <code>malloc</code> 还要求先初始化？因为这一块可能刚从另一个调用者手里回收。分配器再次把它交出去时，里面可能留有旧内容。需要全零字节时，<code>calloc</code> 明确提供这项保证。<a href="https://man7.org/linux/man-pages/man3/malloc.3.html">Linux malloc(3) 手册</a></p>
+<p>假如那 16 个字节还要当作 C 字符串使用，末尾得再留一个字节放 <code>'\0'</code>。下面假设原来的 <code>buf</code> 已经复制好数据，函数在失败时负责清理并返回错误。</p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">tmp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">realloc</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">17</span><span class="p">);</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">tmp</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">buf</span><span class="p">);</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="p">}</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span><span class="p">;</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="n">buf</span><span class="p">[</span><span class="mi">16</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">'\0'</span><span class="p">;</span>
+</span></code></pre></div>
+<p>新大小大于零时，<code>realloc</code> 失败会保留原块。直接写 <code>buf = realloc(buf, 17)</code>，一旦失败就可能丢失原块的唯一指针。成功后则应使用返回的新指针，原先指向块内部的指针也要根据新起点重新计算。开头的 <code>fwrite</code> 已经明确给出长度，恰好能避开这个额外字节。</p>
+<h3 id="_10">为什么有空闲空间还会分配失败？<a class="headerlink" href="#_10" title="此章节的链接">&para;</a></h3>
+<p>衡量分配器通常看两个指标。<strong>吞吐量</strong>看单位时间能完成多少次分配和释放。<strong>空间利用率</strong>看为应用真正需要的有效载荷，分配器总共占用了多少空间。以只扩张的教学堆为例，若同时在用的有效载荷峰值为 72 B，最终堆大小为 96 B，峰值利用率就是 <code>72 / 96 = 75%</code>。重复利用同一块时，历次请求的字节数不能简单相加。</p>
+<p>空间损失有两种典型形态。<strong>内部碎片</strong>在已分配的块里面，例如为了对齐而留出的填充。<strong>外部碎片</strong>散落在不同的空闲块之间，总和够大，单个连续块却太小。要看清它们，得打开分配器，看看块到底长什么样。<a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/19-malloc-basic.pdf">CMU 动态内存分配讲义 I</a></p>
+<h2 id="96-64">9.6 一个简单的分配器｜手算 64 字节堆空间的变化<a class="headerlink" href="#96-64" title="此章节的链接">&para;</a></h2>
+<h3 id="freebuf"><code>free(buf)</code> 怎么知道大小？<a class="headerlink" href="#freebuf" title="此章节的链接">&para;</a></h3>
+<p>选用教材里的简化布局，块头和块尾各 4 B，块大小按 8 B 对齐，最小块为 16 B。用这组参数练习手算，实际 C 库可以使用不同的对齐要求和管理结构。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>        buf 指向这里
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>          ↓
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>[块头 4 B][有效载荷 16 B][块尾 4 B]     整块 24 B
+</span></code></pre></div>
+<p>块头记录整块大小和分配状态。块大小总是 8 的倍数，二进制最低三位必为零，因此可以借最低位表示“是否已分配”。一个 24 B 的已分配块把 <code>24 | 1 = 25</code> 写进块头。读出时，<code>25 &amp; 1</code> 得到状态 1，清除低三位就恢复大小 24。块尾再存一份边界信息，稍后向前合并时会用到。</p>
+<p>对于正数请求，在算术没有溢出的前提下，可以这样计算块大小。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>所需块大小 = max(16, 把“请求大小 + 8”向上取整到 8 的倍数)
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>申请 16 B  →  16 + 8 = 24 B
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>申请 17 B  →  17 + 8 = 25 B  →  32 B，其中有 7 B 对齐填充
+</span></code></pre></div>
+<p>调用 <code>free(buf)</code> 时，这个分配器可以从有效载荷起点向前找到块头，读出大小。若传进去的是 <code>buf + 1</code>，它就失去了约定好的起点。C 接口要求传回仍然有效的原始分配指针，或者传入 <code>NULL</code>。</p>
+<h3 id="_11">分割与合并，逐步在纸上画一遍<a class="headerlink" href="#_11" title="此章节的链接">&para;</a></h3>
+<p>假设现在有一段 64 B 的连续空闲空间，分配器采用立即合并策略。图里的数字都是<strong>包含头尾在内的整块大小</strong>，省去堆两端的管理标记。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>初始             [              空闲 64              ]
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>A = malloc(16)   [ A 24 ][          空闲 40          ]
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>B = malloc(8)    [ A 24 ][ B 16 ][      空闲 24      ]
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>free(A)          [空闲24][ B 16 ][      空闲 24      ]
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>free(B)          [              空闲 64              ]
+</span></code></pre></div>
+<p>先停在倒数第二行。若这时申请 <code>malloc(24)</code>，加上头尾需要 32 B。左右各有 24 B 空闲，总共 48 B，中间却隔着活跃的 B。<strong>仅靠图中已有的两个空闲块，分配器无法满足这次请求。</strong> 这就是外部碎片。分配器还可以到别处查找，必要时扩展堆。</p>
+<p>再往下看，释放 B 时，它右边的块头说“空闲，24 B”，左边紧挨着的块尾也说“空闲，24 B”。于是分配器找到最左端，重写最外侧的头尾，得到 <code>24 + 16 + 24 = 64 B</code> 的空闲块。借助这种<strong>边界标记</strong>，即使块的大小各不相同，也能直接定位前一块。前后都忙就只释放自己，只有一边空闲就合并那一边，两边都空闲就三块合一。</p>
+<p>分割也有条件。若手里只有 40 B 空闲，而请求需要 32 B，切完只剩 8 B，连一个最小块都凑不出来。这个分配器会交出整块 40 B，余下的空间就留在块内部。</p>
+<h3 id="_12">堆里有很多块，怎么找到合适的那个？<a class="headerlink" href="#_12" title="此章节的链接">&para;</a></h3>
+<p>把每个块的大小加到块首地址上，就能走到下一个块。沿着这个规律从堆头走到堆尾，空闲块和已分配块都会经过，这就是<strong>隐式空闲链表</strong>。一个简单的 <code>malloc</code> 可以按下面的顺序工作。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>计算包含管理开销和对齐的块大小
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>    ↓
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>查找够大的空闲块 ── 找不到 → 尝试扩展堆，失败则返回 NULL
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>    ↓ 找到或扩展成功
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>余量够组成最小块吗？ ── 够 → 分割并记录剩下的空闲块
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>    ↓
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>标记为已分配，返回有效载荷的起点
+</span></code></pre></div>
+<p>查找时，<strong>首次适配</strong>从头选第一块够大的，<strong>下一次适配</strong>从上回停下的位置继续找，<strong>最佳适配</strong>选择能放下请求且余量最小的块。假设按地址顺序有 64 B、32 B 两个空闲块，中间隔着活跃对象，这次需要 32 B。首次适配会切开 64 B 的块，最佳适配会正好用掉 32 B 的块。紧接着若需要 64 B，两个选择的后果就不同了。</p>
+<p>当已分配块很多时，逐个跳过它们很费时间。<strong>显式空闲链表</strong>利用空闲块里暂时没人使用的空间存放前后指针，只串起空闲块。<strong>分离空闲链表</strong>再按大小范围分组，让小请求先去合适的组里找。这里要分清两种“相邻”，链表中的下一项决定搜索顺序，只有在堆地址上首尾相接的空闲块才能直接合并。<a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/lectures/20-malloc-advanced.pdf">CMU 动态内存分配讲义 II</a></p>
+<p>分配器能从块头知道一块内存有多大。可即使把整个堆都扫一遍，它又怎么知道程序以后还会不会用到这块内存？</p>
+<h2 id="97">9.7 垃圾回收与常见错误｜谁决定一个对象可以消失？<a class="headerlink" href="#97" title="此章节的链接">&para;</a></h2>
+<h3 id="_13">从根出发，沿着引用走<a class="headerlink" href="#_13" title="此章节的链接">&para;</a></h3>
+<p>用 C 的 <code>malloc</code> 和 <code>free</code> 时，程序员负责安排释放时机。太早，其他代码可能还在用这块内存。太晚，或者忘了释放，堆里就会积累用不到的对象。</p>
+<p>追踪式垃圾回收把问题换成了一个可以在图上求解的问题。把堆对象画成节点，把对象持有的引用画成有向边，再找出一组<strong>根</strong>，比如全局变量、活动栈帧和寄存器里仍然有效的引用。从根出发，顺着引用能够走到的对象叫<strong>可达对象</strong>。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>根 1 ──→ A ──→ B ←── 根 2
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>        C ──→ D
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>        ↑     │
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>        └─────┘
+</span></code></pre></div>
+<p><strong>标记—清扫</strong>（mark-and-sweep）先从根出发，遇到尚未标记的对象就标记它，再继续追踪它指向的对象。随后遍历堆，回收未被标记的对象，把空间交还给分配器。</p>
+<p>图中的 C 和 D 彼此引用，却没有从根通向它们的路径，所以能一起回收。若只用朴素的<strong>引用计数</strong>，C 和 D 的计数都至少为 1，这个环就会留下来。反过来，假如一个全局列表一直保存着早已过期的缓存对象，回收器仍然能找到它们。程序即使有自动垃圾回收，也可能因为长期保留引用而持续占用内存。</p>
+<p>在 C 这样的语言里，单看一串二进制位，很难判断它是普通整数还是指针。<strong>保守式垃圾回收器</strong>可以把看起来像堆地址的值也当作潜在引用。这样做可能多保留一些已经用不到的对象。<a href="https://www.hboehm.info/gc/gcdescr.html">Boehm 保守式垃圾回收算法说明</a></p>
+<h3 id="_14">页表为什么抓不住每一个内存错误？<a class="headerlink" href="#_14" title="此章节的链接">&para;</a></h3>
+<p>假设把开头的 <code>fwrite</code> 换成把 <code>buf</code> 当字符串打印。明明已经把 16 字节全部写满，为什么反而容易出错？因为字符串函数要继续找 <code>'\0'</code>。假如这 16 个字节里没有零，它就会读到分配范围之外。后面的地址很可能还在同一个可读页里，处理器的页权限检查照样能够通过。</p>
+<p><strong>页表检查页面级权限，C 程序还要遵守对象边界和生命周期。</strong> 同一页里，前 16 字节属于一个对象，后面的几个字节可能属于分配器。硬件能翻译地址，并不能证明这行 C 代码合法。</p>
+<table>
+<thead>
+<tr>
+<th>错误</th>
+<th>它是怎么发生的？</th>
+<th>复查时看哪里？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>越界访问</td>
+<td>申请 16 B 后写 <code>buf[16]</code></td>
+<td>合法下标为 0 到 15。若需字符串结尾，额外预留 1 B</td>
+</tr>
+<tr>
+<td>读未初始化的数据</td>
+<td><code>malloc</code> 后就拿里面的整数参与计算</td>
+<td>先写后读，或按语义选择 <code>calloc</code></td>
+</tr>
+<tr>
+<td>分配尺寸算错</td>
+<td>把指针大小当成元素大小，或元素个数与大小相乘发生溢出</td>
+<td>数组用 <code>sizeof *ptr</code> 表示元素大小，并检查乘法范围</td>
+</tr>
+<tr>
+<td>指针运算步长错</td>
+<td>对 <code>int *q</code> 写 <code>q + sizeof(int)</code>，本意只想移动一个整数</td>
+<td><code>q + 1</code> 已经按一个元素移动，字节偏移可用字节指针计算</td>
+</tr>
+<tr>
+<td>释放后使用</td>
+<td><code>alias = buf</code> 后执行 <code>free(buf)</code>，又读 <code>alias[0]</code></td>
+<td>追踪所有指向原块的指针，只把 <code>buf</code> 设为 <code>NULL</code> 保护不了其他别名</td>
+</tr>
+<tr>
+<td>重复释放或错误释放</td>
+<td>两处代码都释放同一块，或把 <code>buf + 1</code>、栈地址交给 <code>free</code></td>
+<td>约定谁负责释放，交回分配时得到的有效起点</td>
+</tr>
+<tr>
+<td>返回局部变量地址</td>
+<td>函数返回后，调用者继续使用其自动局部数组</td>
+<td>让调用者提供缓冲区，或明确约定动态分配结果的归属</td>
+</tr>
+<tr>
+<td>内存泄漏</td>
+<td>覆盖掉最后一个指向未释放块的指针</td>
+<td>沿正常返回、提前返回和失败分支逐条检查清理动作</td>
+</tr>
+</tbody>
+</table>
+<p>其中最难排查的一类，是写错的位置和程序崩溃的位置相隔很远。一次越界写可能破坏相邻块的管理信息，直到很久以后分配器再次读取块头，错误才表现出来。此时除了看最后一次 <code>free</code>，还要回头查此前谁写过这块内存的边界。</p>
+<h2 id="_15">回到开头｜先关文件，再撤销映射，最后释放堆块<a class="headerlink" href="#_15" title="此章节的链接">&para;</a></h2>
+<p>下面这个程序会在 Linux 上创建临时文件，连续写入 512 份 <code>0123456789ABCDEF</code>，总共 8192 B。它比开头多做了一步，<strong>映射刚建立就关闭文件流，随后才从映射里复制数据。</strong></p>
+<div class="language-c highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="cp">#define _POSIX_C_SOURCE 200809L</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdio.h&gt;</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdlib.h&gt;</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;string.h&gt;</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sys/mman.h&gt;</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">void</span><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="p">{</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span><span class="k">enum</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">LENGTH</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8192</span><span class="p">,</span><span class="w"> </span><span class="n">OFFSET</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">5000</span><span class="p">,</span><span class="w"> </span><span class="n">COUNT</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="w"> </span><span class="p">};</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">    </span><span class="kt">FILE</span><span class="w"> </span><span class="o">*</span><span class="n">file</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmpfile</span><span class="p">();</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">file</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">LENGTH</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fwrite</span><span class="p">(</span><span class="s">"0123456789ABCDEF"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">,</span><span class="w"> </span><span class="n">file</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">16</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">            </span><span class="n">fclose</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">fflush</span><span class="p">(</span><span class="n">file</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-20"><a id="__codelineno-16-20" name="__codelineno-16-20" href="#__codelineno-16-20"></a><span class="w">        </span><span class="n">fclose</span><span class="p">(</span><span class="n">file</span><span class="p">);</span>
+</span><span id="__span-16-21"><a id="__codelineno-16-21" name="__codelineno-16-21" href="#__codelineno-16-21"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-22"><a id="__codelineno-16-22" name="__codelineno-16-22" href="#__codelineno-16-22"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-16-23"><a id="__codelineno-16-23" name="__codelineno-16-23" href="#__codelineno-16-23"></a>
+</span><span id="__span-16-24"><a id="__codelineno-16-24" name="__codelineno-16-24" href="#__codelineno-16-24"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">p</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mmap</span><span class="p">(</span><span class="nb">NULL</span><span class="p">,</span><span class="w"> </span><span class="n">LENGTH</span><span class="p">,</span><span class="w"> </span><span class="n">PROT_READ</span><span class="p">,</span><span class="w"> </span><span class="n">MAP_PRIVATE</span><span class="p">,</span>
+</span><span id="__span-16-25"><a id="__codelineno-16-25" name="__codelineno-16-25" href="#__codelineno-16-25"></a><span class="w">                            </span><span class="n">fileno</span><span class="p">(</span><span class="n">file</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-16-26"><a id="__codelineno-16-26" name="__codelineno-16-26" href="#__codelineno-16-26"></a><span class="w">    </span><span class="n">fclose</span><span class="p">(</span><span class="n">file</span><span class="p">);</span><span class="w">  </span><span class="c1">// 关闭文件流，成功建立的映射仍有效</span>
+</span><span id="__span-16-27"><a id="__codelineno-16-27" name="__codelineno-16-27" href="#__codelineno-16-27"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">p</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">MAP_FAILED</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-28"><a id="__codelineno-16-28" name="__codelineno-16-28" href="#__codelineno-16-28"></a>
+</span><span id="__span-16-29"><a id="__codelineno-16-29" name="__codelineno-16-29" href="#__codelineno-16-29"></a><span class="w">    </span><span class="kt">unsigned</span><span class="w"> </span><span class="kt">char</span><span class="w"> </span><span class="o">*</span><span class="n">buf</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">malloc</span><span class="p">(</span><span class="n">COUNT</span><span class="p">);</span>
+</span><span id="__span-16-30"><a id="__codelineno-16-30" name="__codelineno-16-30" href="#__codelineno-16-30"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">buf</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="nb">NULL</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-31"><a id="__codelineno-16-31" name="__codelineno-16-31" href="#__codelineno-16-31"></a><span class="w">        </span><span class="n">munmap</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">LENGTH</span><span class="p">);</span>
+</span><span id="__span-16-32"><a id="__codelineno-16-32" name="__codelineno-16-32" href="#__codelineno-16-32"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-33"><a id="__codelineno-16-33" name="__codelineno-16-33" href="#__codelineno-16-33"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-16-34"><a id="__codelineno-16-34" name="__codelineno-16-34" href="#__codelineno-16-34"></a>
+</span><span id="__span-16-35"><a id="__codelineno-16-35" name="__codelineno-16-35" href="#__codelineno-16-35"></a><span class="w">    </span><span class="n">memcpy</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="n">p</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">OFFSET</span><span class="p">,</span><span class="w"> </span><span class="n">COUNT</span><span class="p">);</span>
+</span><span id="__span-16-36"><a id="__codelineno-16-36" name="__codelineno-16-36" href="#__codelineno-16-36"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">munmap</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">LENGTH</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-16-37"><a id="__codelineno-16-37" name="__codelineno-16-37" href="#__codelineno-16-37"></a><span class="w">        </span><span class="n">free</span><span class="p">(</span><span class="n">buf</span><span class="p">);</span>
+</span><span id="__span-16-38"><a id="__codelineno-16-38" name="__codelineno-16-38" href="#__codelineno-16-38"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-39"><a id="__codelineno-16-39" name="__codelineno-16-39" href="#__codelineno-16-39"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-16-40"><a id="__codelineno-16-40" name="__codelineno-16-40" href="#__codelineno-16-40"></a>
+</span><span id="__span-16-41"><a id="__codelineno-16-41" name="__codelineno-16-41" href="#__codelineno-16-41"></a><span class="w">    </span><span class="kt">size_t</span><span class="w"> </span><span class="n">written</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fwrite</span><span class="p">(</span><span class="n">buf</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">COUNT</span><span class="p">,</span><span class="w"> </span><span class="n">stdout</span><span class="p">);</span>
+</span><span id="__span-16-42"><a id="__codelineno-16-42" name="__codelineno-16-42" href="#__codelineno-16-42"></a><span class="w">    </span><span class="n">free</span><span class="p">(</span><span class="n">buf</span><span class="p">);</span>
+</span><span id="__span-16-43"><a id="__codelineno-16-43" name="__codelineno-16-43" href="#__codelineno-16-43"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">written</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">COUNT</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">putchar</span><span class="p">(</span><span class="sc">'\n'</span><span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">EOF</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_FAILURE</span><span class="p">;</span>
+</span><span id="__span-16-44"><a id="__codelineno-16-44" name="__codelineno-16-44" href="#__codelineno-16-44"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">EXIT_SUCCESS</span><span class="p">;</span>
+</span><span id="__span-16-45"><a id="__codelineno-16-45" name="__codelineno-16-45" href="#__codelineno-16-45"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>保存为 <code>vm.c</code>，在 Linux 终端编译运行。</p>
+<div class="language-sh highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>cc<span class="w"> </span>-std<span class="o">=</span>c11<span class="w"> </span>-Wall<span class="w"> </span>-Wextra<span class="w"> </span>vm.c<span class="w"> </span>-o<span class="w"> </span>vm
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>./vm
+</span></code></pre></div>
+<p>先算一遍输出。文件每 16 个字节重复一次，<code>5000 = 312 × 16 + 8</code>。从一组中下标为 8 的字符开始，先取末尾 8 个字符，再取下一组开头的 8 个。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a>89ABCDEF01234567
+</span></code></pre></div>
+<p>现在回看程序里三次结束资源使用的动作。</p>
+<table>
+<thead>
+<tr>
+<th>执行完哪一步？</th>
+<th>此时还可以做什么？</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fclose(file)</code></td>
+<td>通过 <code>p</code> 读取映射内容</td>
+<td>成功建立的文件映射独立持有对文件的引用</td>
+</tr>
+<tr>
+<td><code>munmap(p, LENGTH)</code></td>
+<td>通过 <code>buf</code> 打印副本</td>
+<td><code>memcpy</code> 已将 16 个字节写入另一块独立的存储</td>
+</tr>
+<tr>
+<td><code>free(buf)</code></td>
+<td>分配器可以把这块空间交给后续请求</td>
+<td>这次分配的生命周期已结束，是否向内核归还页面由分配器决定</td>
+</tr>
+</tbody>
+</table>
+<p>这个实验能验证三者的生命周期。至于具体使用了哪个物理页框、发生了几次缺页、TLB 是否命中，单凭输出无法推断。特别是文件刚刚写完，内容很可能已经在内核页缓存里。<a href="https://man7.org/linux/man-pages/man2/mmap.2.html">Linux 对映射与文件描述符生命周期的说明</a></p>
+<h2 id="_16">合上笔记，改动几个数字<a class="headerlink" href="#_16" title="此章节的链接">&para;</a></h2>
+<ol>
+<li><strong>跨页。</strong> 把复制起点从 5000 改成 4090，仍复制 16 B。两页各贡献几个字节？一定会发生两次缺页吗？</li>
+<li><strong>页表。</strong> 在 32 位、<code>10 + 10 + 12</code> 的模型里，只用虚拟地址 <code>0x003FFFFF</code> 和 <code>0x00400000</code> 所在的两页。两地址只差 1 B，需要几张二级表？</li>
+<li><strong>缓存。</strong> 仍用 <code>p[5000]</code> 的例子，假设 TLB 命中、L1 数据缓存未命中。这时知道了什么，还缺什么？</li>
+<li><strong>映射。</strong> 把 <code>mmap</code> 最后一个参数改为 4096，文件也扩大到 12288 B。现在 <code>p[5000]</code> 对应文件的哪个字节？页内偏移是多少？</li>
+<li><strong>分配。</strong> 用 9.6 的布局向一个 40 B 空闲块申请 17 B，会产生多大的已分配块？为什么？</li>
+<li><strong>回收。</strong> 在 9.7 的图里删掉根 1 到 A 的引用，保留根 2 到 B 的引用。A 和 B 谁能回收？</li>
+<li><strong>生命周期。</strong> 如果只让 <code>view = p + 5000</code>，应该把使用 <code>view</code> 的代码放在哪一步之前？谁负责释放这段空间？</li>
+</ol>
+<h3 id="_17">参考答案<a class="headerlink" href="#_17" title="此章节的链接">&para;</a></h3>
+<ol>
+<li>第一页有 <code>4096 - 4090 = 6 B</code>，第二页有 10 B。需要两页的有效翻译。两页可能早已就绪，内核处理一次缺页时也可能顺带为邻页建立映射，缺页次数由当时的状态决定。</li>
+<li><code>0x00400000</code> 正好是 4 MiB 边界，两地址的一级索引分别为 0 和 1。需要两张二级表，再加一张根表，共 12 KiB。</li>
+<li>已有虚拟页到物理页框的翻译及权限信息。目标缓存行还要向下一级存储请求，可能在 L2 就能取到。</li>
+<li>文件偏移为 <code>4096 + 5000 = 9096</code>，即文件第 2 号页内偏移 904。映射从新的文件页边界开始，虚拟地址的页内偏移仍为 904。</li>
+<li>加上头尾并对齐后原本需要 32 B。余下 8 B 小于最小块 16 B，分配器交出整块 40 B。</li>
+<li>A 可以被回收，B 仍然可达。引用有方向，<code>A → B</code> 这条边无法让回收器从 B 走回 A。</li>
+<li>在 <code>munmap</code> 之前用完 <code>view</code>。它指向映射内部，和 <code>p</code> 共享同一段存储。由管理原映射的代码调用 <code>munmap(p, LENGTH)</code> 即可。</li>
+</ol>
+<p>再读一次 <code>buf[0] = p[5000]</code>。右边，内核知道那个字节来自哪个文件，页表和 TLB 帮处理器找到它，数据缓存把它交给执行指令的核心。左边，分配器给了程序一段有明确边界的空间。<strong>赋值把那个字节的值带了过去，副本能活多久，则由左边这块空间决定。</strong></p>
+          </div>
+          <nav class="paper-post-links" aria-label="文章分类">
+            <a href="../../topics/cs/">CS 自学</a>
+            
+          </nav>
+          
+          <nav class="paper-pagination" aria-label="继续阅读">
+            <a href="../p66/"><span>上一篇 · CSAPP</span>CSAPP第四章</a>
+            
+          </nav>
+          
+          
+
+
+<section class="paper-comments" id="__comments" data-paper-comments>
+  <h2>留一点想法</h2>
+  <p role="status">有问题或想法，欢迎一起交流。</p>
+  <button type="button">展开评论</button>
+  <div class="giscus"></div>
+  <p><a href="https://github.com/scandishoper/shoper-docs/discussions">在 GitHub 上交流</a></p>
+</section>
+
+        
+      </article>
+    </div>
+  
+</div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <a href="../..">首页</a>
+    <a href="../../archive/">归档</a>
+    <a href="../../topics/">专题</a>
+    <button type="button" data-paper-search>搜索</button>
+    <a href="../../link/">友链</a>
+    <a href="../../comments/">留言</a>
+    <a href="https://github.com/scandishoper">GitHub</a>
+    <a href="../../feed_rss_created.xml">RSS</a>
+    <a href="#__consent">隐私偏好</a>
+  </nav>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>关于访问统计</h4>
+<p>可选择允许匿名访问统计，帮助我了解哪些文章更有用。拒绝不会影响阅读。</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked>
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">同意</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">拒绝</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">管理设定</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
+      
+    
+  </body>
+</html>
