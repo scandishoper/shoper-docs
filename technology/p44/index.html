@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>hexo博客搭建 - shoper</title>
-      
-    
+    <title>Hexo 博客搭建笔记 · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -135,19 +143,29 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
-  <details class="paper-toc" name="reader-tool">
+  <details class="paper-toc" name="reader-tool" data-dockable>
     <summary aria-label="目录">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         <strong>本文目录</strong>
-        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          
+          
 <ul class="paper-toc-list">
 
   <li><a href="#1">1.准备阶段</a>
@@ -380,7 +398,9 @@
 
 </ul>
 
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
     </div>
@@ -401,9 +421,14 @@
       </fieldset>
       <fieldset>
         <legend>字体</legend>
-        <label><input type="radio" name="face" value="serif" checked>宋体</label>
-        <label><input type="radio" name="face" value="sans">黑体</label>
+        <label><input type="radio" name="face" value="serif">宋体</label>
+        <label><input type="radio" name="face" value="sans" checked>黑体</label>
       </fieldset>
+      
+        <label class="paper-preference"><input type="checkbox" name="wrap">程序代码自动换行</label>
+        <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -462,22 +487,22 @@
 <div class="md-content paper-shell" data-md-component="content">
   
     <div class="paper-reading">
-      <article class="paper-article md-typeset" id="paper-content">
+      <article class="paper-article md-typeset paper-article--note" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/technology/">技术实践</a>
               
               
+              
             </nav>
-            <h1 id="0">hexo博客搭建</h1>
+            <h1 id="0">Hexo 博客搭建笔记</h1>
             <div class="paper-meta">
               <time datetime="2025-05-02">2025.05.02</time>
-              <span aria-hidden="true">·</span>
-              <span>7 分钟</span>
+              
+                <span>12 节</span>
+                <span>17 个代码块</span>
+                <span>共 67 行</span>
               
             </div>
             
@@ -709,8 +734,8 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p43/"><span>上一篇</span>AI翻译插件配置教程</a>
-            <a href="../p46/"><span>下一篇</span>智慧树等刷课</a>
+            <a href="../p43/"><span>较新文章</span>AI 翻译插件配置教程</a>
+            <a href="../p46/"><span>较早文章</span>智慧树等刷课</a>
           </nav>
           
           
@@ -870,16 +895,21 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>

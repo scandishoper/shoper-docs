@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>如何看待试点班？ - shoper</title>
-      
-    
+    <title>如何看待试点班？ · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -135,7 +143,6 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
   <details class="paper-toc" name="reader-tool">
@@ -143,11 +150,22 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         <strong>本文目录</strong>
-        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          
+          
 <ul class="paper-toc-list">
 
   <li><a href="#_1">前言之如何正确看待我校试点班？</a>
@@ -184,7 +202,9 @@
 
 </ul>
 
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
     </div>
@@ -208,6 +228,8 @@
         <label><input type="radio" name="face" value="serif" checked>宋体</label>
         <label><input type="radio" name="face" value="sans">黑体</label>
       </fieldset>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -268,9 +290,6 @@
     <div class="paper-reading">
       <article class="paper-article md-typeset paper-article--essay" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/life/">随笔与看法</a>
@@ -279,12 +298,13 @@
                 <a href="../">看法</a>
               
               
+              
             </nav>
             <h1>如何看待试点班？</h1>
             <div class="paper-meta">
               <time datetime="2025-08-01">2025.08.01</time>
-              <span aria-hidden="true">·</span>
-              <span>3 分钟</span>
+              
+                <span>约 3 分钟</span>
               
             </div>
             
@@ -298,7 +318,7 @@
 <p>那大学试点班的毕业生们都会普遍比普通班学生优秀吗？答案是......学生优秀与否，与是否在试点班几乎毫无关系</p>
 <p><strong>大学不似高中，并非要求越高的班越好，便于自己达成目标的才是最好的</strong></p>
 <p>以下说明试点班的一些<strong>特点</strong></p>
-<h1 id="_2">关于计算机学院试点班以及香涛学院<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h1>
+<h2 id="_2">关于计算机学院试点班以及香涛学院<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
 <h3 id="1">1）香涛学院<a class="headerlink" href="#1" title="此章节的链接">&para;</a></h3>
 <ul>
 <li>有自己的导师<del>毫无作用</del></li>
@@ -365,7 +385,7 @@
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p53/"><span>上一篇</span>高中思维转变</a>
+            <a href="../p53/"><span>较新文章</span>高中思维转变</a>
             
           </nav>
           
@@ -503,16 +523,21 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>

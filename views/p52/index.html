@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>计算机专业如何入门（ACMer 版 - shoper</title>
-      
-    
+    <title>计算机专业如何入门（ACMer 版） · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -135,7 +143,6 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
   <details class="paper-toc" name="reader-tool">
@@ -143,11 +150,22 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         <strong>本文目录</strong>
-        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          
+          
 <ul class="paper-toc-list">
 
   <li><a href="#_1">初识计算机</a>
@@ -184,7 +202,9 @@
 
 </ul>
 
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
     </div>
@@ -208,6 +228,8 @@
         <label><input type="radio" name="face" value="serif" checked>宋体</label>
         <label><input type="radio" name="face" value="sans">黑体</label>
       </fieldset>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -268,9 +290,6 @@
     <div class="paper-reading">
       <article class="paper-article md-typeset paper-article--essay" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/life/">随笔与看法</a>
@@ -279,12 +298,13 @@
                 <a href="../">看法</a>
               
               
+              
             </nav>
-            <h1 id="acmer">计算机专业如何入门（ACMer 版</h1>
+            <h1 id="acmer"><span class="paper-phrase">计算机专业如何入门</span><span class="paper-phrase">（ACMer 版）</span></h1>
             <div class="paper-meta">
               <time datetime="2025-09-21">2025.09.21</time>
-              <span aria-hidden="true">·</span>
-              <span>4 分钟</span>
+              
+                <span>约 4 分钟</span>
               
             </div>
             
@@ -293,14 +313,14 @@
           <div class="paper-body">
             
 <p>下面将大家假设为一位从没有接触过电脑，没敲过键盘的超绝萌新菜鸟<del>当年的我......</del></p>
-<h3 id="_1">初识计算机<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h3>
+<h2 id="_1">初识计算机<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
 <p>首先先去 b 站找个电子扫盲课简单了解下一些最基本的电脑使用（b 站应该都知道吧，大概率接下来都要在这里与知识打交道。</p>
 <p>于此同时，如何敲键盘打字？<del>快准</del>你需要打开<a href="https://dazidazi.com/">这里</a>慢慢练习。</p>
-<h3 id="_2">入门课<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
+<h2 id="_2">入门课<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
 <p>还是在 b 站，找一个教 c 语言的系列视频学习入门语法<del>挑选播放量前几的都可以</del></p>
 <p>等语法学习差不多后，可以开始刷题，我们学校 ACM 俱乐部有自己的刷题网站 <a href="https://oj.wust-acm.top/">wustoj | Home</a></p>
 <p>在 wustoj 里面完成的题数也是进入 ACM 预选队的考核。</p>
-<h4 id="_3">刷哪些题呢？<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h4>
+<h3 id="_3">刷哪些题呢？<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h3>
 <ul>
 <li>在网站上方栏目里点击【问题】</li>
 <li>右上方有搜索栏，搜索 ”c1“</li>
@@ -350,7 +370,7 @@
 <li>160 题 2024 级</li>
 </ul>
 <p>截止时间大概是在 11 月份截止，具体时间还是视情况而定。</p>
-<h3 id="_4">遇到不会的题怎么办？<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h3>
+<h2 id="_4">遇到不会的题怎么办？<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
 <p><strong>首先声明，禁止抄袭代码，不可直接复制他们正确代码用于自己提交</strong></p>
 <p>我校刷题网站是闭源的，所以你无法查看他们的正确代码，也没有对应的题解。但刷题时难免遇到不会写的。</p>
 <p>那么你可以在我们 acm 的新生群里直接问学长学姐们。</p>
@@ -366,7 +386,7 @@
   <img alt="123" src="/assets/20263.png" /></li>
 <li>当然你需要说明你代码的错误类型是什么？这样也更方便别人能更快速的指出问题所在。</li>
 </ul>
-<h3 id="_5">一丢丢勉励的大实话<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
+<h2 id="_5">一丢丢勉励的大实话<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h2>
 <ul>
 <li>刷题过程中难免遇到困难的题目，有人寻求帮助，有人坚持钻研，有人匆匆放弃...</li>
 <li>我可以明确告诉大家，算法并不像以往高中的数学那般，你的算法能力与你的数学成绩的关系也微乎其微...<del>一位刚毕业的传奇银牌学长高数还挂科呢</del></li>
@@ -375,7 +395,7 @@
   <strong>请你相信一分耕耘一分收获！你收获的不只是是算法，更是迎难而上的勇气...</strong></li>
 </ul>
 <p><em>刚入学的大家，往往被眼花缭乱的各种方向所困惑...不知是择一终，抑或是多多益善？但我想说的是，选择总会是随时间越来越明朗，尽管你最后做何选择，算法都可以是最好的过渡...</em></p>
-<h4 id="_6">加油~小登们！！！入预选队后，老登们会专门安排给你们上课，带你们真正开始学习算法。(当然也不止是算法...)<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h4>
+<h3 id="_6">加油~小登们！！！入预选队后，老登们会专门安排给你们上课，带你们真正开始学习算法。(当然也不止是算法...)<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h3>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/life/">随笔与看法</a>
@@ -383,8 +403,8 @@
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p48/"><span>上一篇</span>《EP56《亲密关系》：在一起的意义是照见自己》 笔记与感受</a>
-            <a href="../p50/"><span>下一篇</span>在武科大中如何真正学习</a>
+            <a href="../p48/"><span>较新文章</span>《EP56《亲密关系》：在一起的意义是照见自己》 笔记与感受</a>
+            <a href="../p50/"><span>较早文章</span>在武科大中如何真正学习</a>
           </nav>
           
           
@@ -521,16 +541,21 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>

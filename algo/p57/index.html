@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>组合数学与经典计数模型 - shoper</title>
-      
-    
+    <title>组合数学与经典计数模型 · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -135,19 +143,34 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
-  <details class="paper-toc" name="reader-tool">
+  <details class="paper-toc" name="reader-tool" data-dockable>
     <summary aria-label="目录">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
-        <strong>本文目录</strong>
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         
+          <div role="tablist" aria-label="阅读导航" hidden>
+            <button type="button" role="tab" aria-selected="true" aria-controls="paper-sections" id="paper-sections-tab">本文目录</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="paper-series" id="paper-series-tab" tabindex="-1">系列文章</button>
+          </div>
+        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          <strong class="paper-outline-fallback">本文目录</strong>
+          
 <ul class="paper-toc-list">
 
   <li><a href="#stars-and-bars">隔板法（Stars and Bars）：分配/拆分的万能工具</a>
@@ -176,28 +199,32 @@
 
 </ul>
 
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
-      <nav class="paper-series" aria-label="系列文章">
-        <strong>数论
-          <small>第 3 / 5 篇</small>
-        </strong>
-        <ol class="paper-series__list">
-          
-          <li><a href="../p10/">数论</a></li>
-          
-          <li><a href="../p15/">取余公式/快速幂算法/逆元</a></li>
-          
-          <li><a href="./" aria-current="page">组合数学与经典计数模型</a></li>
-          
-          <li><a href="../p58/">线性基</a></li>
-          
-          <li><a href="../p59/">扩展欧几里得</a></li>
-          
-        </ol>
-        <a href="../../topics/algorithms/#number-theory">查看数论系列 →</a>
-      </nav>
+      <div id="paper-series" class="paper-outline-page">
+        <nav class="paper-series paper-outline-scroll" aria-label="系列文章">
+          <strong>数论
+            <small>第 3 / 5 篇</small>
+          </strong>
+          <ol class="paper-series__list">
+            
+            <li><a href="../p10/">数论</a></li>
+            
+            <li><a href="../p15/">取余公式、快速幂与逆元</a></li>
+            
+            <li><a href="./" aria-current="page">组合数学与经典计数模型</a></li>
+            
+            <li><a href="../p58/">线性基</a></li>
+            
+            <li><a href="../p59/">扩展欧几里得</a></li>
+            
+          </ol>
+          <a class="paper-series-all" href="../../topics/algorithms/#number-theory">查看 数论 系列 →</a>
+        </nav>
+      </div>
       
     </div>
   </details>
@@ -217,9 +244,11 @@
       </fieldset>
       <fieldset>
         <legend>字体</legend>
-        <label><input type="radio" name="face" value="serif" checked>宋体</label>
-        <label><input type="radio" name="face" value="sans">黑体</label>
+        <label><input type="radio" name="face" value="serif">宋体</label>
+        <label><input type="radio" name="face" value="sans" checked>黑体</label>
       </fieldset>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -278,11 +307,8 @@
 <div class="md-content paper-shell" data-md-component="content">
   
     <div class="paper-reading">
-      <article class="paper-article md-typeset" id="paper-content">
+      <article class="paper-article md-typeset paper-article--note" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/algorithms/">算法与题解</a>
@@ -293,17 +319,19 @@
               
                 <span aria-hidden="true">/</span>
                 <a href="../../topics/algorithms/#number-theory">数论</a>
-                
+              
+              
+                <button type="button" class="paper-series-open" aria-controls="paper-series" hidden>
+                  系列第 3 / 5 篇
+                  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
               
             </nav>
             <h1>组合数学与经典计数模型</h1>
             <div class="paper-meta">
               <time datetime="2026-02-17">2026.02.17</time>
-              <span aria-hidden="true">·</span>
-              <span>1 分钟</span>
               
-                <span aria-hidden="true">·</span>
-                <span>系列第 3 / 5 篇</span>
+                <span>约 1 分钟</span>
               
             </div>
             
@@ -361,8 +389,8 @@
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p15/"><span>上一篇 · 数论</span>取余公式/快速幂算法/逆元</a>
-            <a href="../p58/"><span>下一篇 · 数论</span>线性基</a>
+            <a href="../p15/"><span>上一章 · 数论</span>取余公式、快速幂与逆元</a>
+            <a href="../p58/"><span>下一章 · 数论</span>线性基</a>
           </nav>
           
           
@@ -499,16 +527,21 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>

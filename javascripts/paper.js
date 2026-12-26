@@ -104,37 +104,11 @@
     filters.hidden = false;
   }
 
-  // Add a language caption outside <code>, so copied source remains unchanged.
-  document.querySelectorAll(".paper-body .highlight").forEach(block => {
-    const language = Array.from(block.classList).find(name => name.startsWith("language-"))?.slice(9);
-    if (!language || block.querySelector(".filename") || !block.querySelector("pre")) return;
-    const label = document.createElement("div");
-    label.className = "paper-code-label";
-    label.textContent = language;
-    label.setAttribute("aria-hidden", "true");
-    block.prepend(label);
-  });
-
-  // Keep long lines scrollable without sliding text under the copy button.
-  if ("ResizeObserver" in window) {
-    const blockObserver = new ResizeObserver(entries => {
-      for (const { target: code } of entries) {
-        const pre = code.closest("pre");
-        const label = pre.parentElement.querySelector(".paper-code-label");
-        const range = document.createRange();
-        range.selectNodeContents(code.querySelector(':scope > [id^="__span"]') || code);
-        const room = code.clientWidth - (label?.offsetWidth || 0) - 76;
-        pre.classList.toggle("paper-code-wide", range.getBoundingClientRect().width > room);
-      }
-    });
-    document.querySelectorAll(".paper-body pre > code").forEach(code => blockObserver.observe(code));
-  }
-
   // Material derives code IDs from the nearest ancestor ID. Our article anchor
   // is shared by every block, so repair only collisions after the theme mounts.
   function repairCodeCopyTargets() {
     document.querySelectorAll(".paper-body pre").forEach((pre, index) => {
-      const buttons = pre.querySelectorAll('[data-md-type="copy"][data-clipboard-target]');
+      const buttons = (pre.closest('.highlight') || pre).querySelectorAll('[data-md-type="copy"][data-clipboard-target]');
       if (!buttons.length) return;
       if (!pre.id || document.getElementById(pre.id) !== pre) {
         let id = `__paper_code_${index + 1}`;
@@ -148,104 +122,6 @@
     document$.subscribe(() => requestAnimationFrame(repairCodeCopyTargets));
   } else {
     requestAnimationFrame(repairCodeCopyTargets);
-  }
-
-  // The same native disclosure holds the outline on desktop and mobile.
-  const tools = document.querySelector(".paper-header--reading");
-  const article = document.querySelector(".paper-article");
-  if (tools && article) {
-    const settings = tools.querySelector(".paper-font");
-    const controls = settings.querySelectorAll("input[type=radio]");
-    const apply = input => { article.dataset[input.name] = input.value; };
-    for (const input of controls) {
-      try {
-        if (localStorage.getItem("paper:" + input.name) === input.value) input.checked = true;
-      } catch { /* The current tab still works without storage. */ }
-      if (input.checked) apply(input);
-      input.addEventListener("change", () => {
-        apply(input);
-        try { localStorage.setItem("paper:" + input.name, input.value); } catch {}
-      });
-    }
-    settings.hidden = false;
-
-    function closeTools(restoreFocus, except) {
-      for (const panel of tools.querySelectorAll('details[name="reader-tool"][open]')) {
-        if (panel === except) continue;
-        panel.open = false;
-        if (restoreFocus) panel.querySelector("summary").focus({ preventScroll: true });
-      }
-    }
-    document.addEventListener("click", event => {
-      closeTools(false, event.target.closest("a") ? null : event.target.closest("details"));
-    });
-    document.addEventListener("focusin", event => {
-      closeTools(false, event.target.closest("details"));
-    });
-    document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeTools(true);
-    });
-    matchMedia("(max-width: 600px)").addEventListener("change", () => closeTools(false));
-  }
-
-  const toc = document.querySelector(".paper-toc");
-  if (toc && article) {
-    const links = Array.from(toc.querySelectorAll('.paper-toc-list a[href^="#"]'));
-    const targets = new Map();
-    for (const link of links) {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      if (heading) targets.set(heading, link);
-    }
-    let current;
-    let positions = [];
-    let scrollPending = false;
-    let measurePending = false;
-    function select(heading) {
-      if (current === heading) return;
-      targets.get(current)?.removeAttribute("aria-current");
-      current = heading;
-      targets.get(heading)?.setAttribute("aria-current", "location");
-    }
-    toc.addEventListener("toggle", () => {
-      if (!toc.open) return;
-      const link = targets.get(current);
-      const menu = toc.querySelector(".paper-menu");
-      if (link && menu) menu.scrollTop = link.offsetTop - menu.clientHeight / 3;
-    });
-    function update() {
-      scrollPending = false;
-      // Keep the current section selected through long paragraphs and when
-      // scrolling back upward. Geometry is measured only after layout changes.
-      const readingLine = window.scrollY + Math.min(128, window.innerHeight * .2);
-      let active = positions[0]?.heading;
-      for (const item of positions) {
-        if (item.top > readingLine) break;
-        active = item.heading;
-      }
-      if (active) select(active);
-    }
-    function measure() {
-      measurePending = false;
-      positions = Array.from(targets.keys(), heading => ({ heading, top: heading.getBoundingClientRect().top + window.scrollY }));
-      update();
-    }
-    function scheduleMeasure() {
-      if (measurePending) return;
-      measurePending = true;
-      requestAnimationFrame(measure);
-    }
-    window.addEventListener("scroll", () => {
-      if (scrollPending) return;
-      scrollPending = true;
-      requestAnimationFrame(update);
-    }, { passive: true });
-    window.addEventListener("resize", scheduleMeasure);
-    window.addEventListener("load", scheduleMeasure);
-    article.addEventListener("load", scheduleMeasure, true);
-    article.querySelectorAll("details").forEach(detail => detail.addEventListener("toggle", scheduleMeasure));
-    if ("ResizeObserver" in window) new ResizeObserver(scheduleMeasure).observe(article);
-    document.fonts?.ready.then(scheduleMeasure);
-    measure();
   }
 
   const comments = document.querySelector("[data-paper-comments]");

@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>自动刷题刷课 - shoper</title>
-      
-    
+    <title>自动刷题刷课 · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -135,19 +143,29 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
-  <details class="paper-toc" name="reader-tool">
+  <details class="paper-toc" name="reader-tool" data-dockable>
     <summary aria-label="目录">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         <strong>本文目录</strong>
-        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          
+          
 <ul class="paper-toc-list">
 
   <li><a href="#mooc">如果你是解决的软件是 知到智慧树 或者 mooc 请移步另外一篇博文 “智慧树军事课脚本”</a>
@@ -168,7 +186,9 @@
 
 </ul>
 
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
     </div>
@@ -189,9 +209,11 @@
       </fieldset>
       <fieldset>
         <legend>字体</legend>
-        <label><input type="radio" name="face" value="serif" checked>宋体</label>
-        <label><input type="radio" name="face" value="sans">黑体</label>
+        <label><input type="radio" name="face" value="serif">宋体</label>
+        <label><input type="radio" name="face" value="sans" checked>黑体</label>
       </fieldset>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -250,22 +272,20 @@
 <div class="md-content paper-shell" data-md-component="content">
   
     <div class="paper-reading">
-      <article class="paper-article md-typeset" id="paper-content">
+      <article class="paper-article md-typeset paper-article--note" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/technology/">技术实践</a>
+              
               
               
             </nav>
             <h1>自动刷题刷课</h1>
             <div class="paper-meta">
               <time datetime="2025-02-16">2025.02.16</time>
-              <span aria-hidden="true">·</span>
-              <span>2 分钟</span>
+              
+                <span>约 2 分钟</span>
               
             </div>
             
@@ -279,7 +299,7 @@
 <p>这篇文章也触摸到这些代做的利益，但随着互联网深入大众，大家知道是必然的。再者说，这些脚本的作者大多是本着开源发布在互联网上，却被有心人找到“商机”，在这里我不好评价，只是在我看来，大学的大多数线上任务的效果于它对应的时间成本是不匹配的，甚至有些可以说是再浪费时间！然后我想把这些牛人的工程分享更多人知道，让更多人去更好分配自己的时间。</p>
 <p>首先给出一个脚本大全网址 ScriptCat - 分享你的用户脚本 在里面可以搜索各个软件所对应的脚本！接下来我以清华社脚本为例，记录全流程展示。</p>
 <p>（插图好麻烦。。。还是直接看我的 csdn 吧</p>
-<h1 id="csdn"><a href="https://blog.csdn.net/scandi_/article/details/145522668?spm=1001.2014.3001.5501">前往 csdn</a><a class="headerlink" href="#csdn" title="此章节的链接">&para;</a></h1>
+<h2 id="csdn"><a href="https://blog.csdn.net/scandi_/article/details/145522668?spm=1001.2014.3001.5501">前往 csdn</a><a class="headerlink" href="#csdn" title="此章节的链接">&para;</a></h2>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/technology/">技术实践</a>
@@ -287,7 +307,7 @@
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p45/"><span>上一篇</span>在学校内上传博文的解决/博客历史出现的报错</a>
+            <a href="../p45/"><span>较新文章</span>校园网下发布博客的报错与解决办法</a>
             
           </nav>
           
@@ -425,16 +445,21 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>

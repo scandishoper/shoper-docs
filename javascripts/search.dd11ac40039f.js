@@ -44,8 +44,12 @@
         page.date = article.date || "";
         page.group = [article.category, article.series].filter(Boolean).join(" / ");
         page.labels = [page.group, article.topic, ...(entry.tags || [])].filter(Boolean);
-        page.languages = (article.languages || []).map(lang =>
-          /^(?:cpp|cxx|c\+\+)$/i.test(lang) ? "C++ cpp cxx" : lang);
+        page.languages = (article.languages || []).map(lang => {
+          if (/^(?:cpp|cxx|c\+\+)$/i.test(lang)) return "C++ cpp cxx";
+          if (/^(?:asm|gas|nasm)$/i.test(lang)) return "ASM " + lang;
+          if (/^(?:bash|sh|shell)$/i.test(lang)) return "Bash sh shell";
+          return lang;
+        });
       }
       page.sections.push({ location: entry.location, title, text: plain(entry.text) });
     }
@@ -214,7 +218,8 @@
   retry.addEventListener("click", () => { query.focus(); update(); });
 
   document.addEventListener("keydown", event => {
-    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
+        document.querySelector(".paper-code-view[open]")) return;
     if (!dialog.open) {
       if (!["/", "s", "f"].includes(event.key) ||
           event.target.isContentEditable || event.target.matches("textarea, select, input:not([type=radio], [type=checkbox])")) return;

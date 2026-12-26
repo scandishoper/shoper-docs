@@ -30,11 +30,7 @@
       <link rel="icon" href="../../assets/2026-3-20-1.jpg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
-    
-      
-        <title>wustoj-c++ - shoper</title>
-      
-    
+    <title>WUST OJ C++ 题解整理 · shoper</title>
     
       <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
       
@@ -52,10 +48,21 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.1d186eb6023a.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
+  
+  
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  
+  
       
   
 
@@ -69,6 +76,7 @@
   
 
     
+
     
   </head>
   
@@ -89,7 +97,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#2025619-wustoj" class="md-skip">
+        <a href="#1" class="md-skip">
           跳转至
         </a>
       
@@ -135,42 +143,32 @@
     </nav>
     
 
-
 <div class="paper-tools">
   
-  <details class="paper-toc" name="reader-tool">
+  <details class="paper-toc" name="reader-tool" data-dockable>
     <summary aria-label="目录">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
       <span>目录</span>
     </summary>
-    <div class="paper-menu">
-      
-      <nav aria-label="本文目录">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
         <strong>本文目录</strong>
-        
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+      
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          
+          
 <ul class="paper-toc-list">
 
-  <li><a href="#2025619-wustoj">2025.6.19 补充：现在开始我有 wustoj 的管理权限啦，下面提到的出现问题的题面都已更改，如果你有新的发现，欢迎评论指错~</a>
-    
-  </li>
-
-  <li><a href="#wustoj-ac-cv">由于 wustoj 属于闭源项目，无法看到他人提交代码，故在此记录个人 ac 代码，以便大家共同交流~希望你不是直接 CV 大法！~ 本博文将随个人进度持续更新。</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#wustoj">wustoj 不知道是谁在负责维护，我联系不到，部分题有出现错误，有题目可能是笔误，有测试数据可能有错误。我站在我的角度客观分析题目，如仍有错误，望指正！</a>
-    
-<ul class="paper-toc-sub">
-
-  <li><a href="#_1">代码旨在直接解决题目要求，代码格式不规范请谅解</a>
-    
-  </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#1">1.类和对象</a>
+  <li><a href="#1">1. 类和对象</a>
     
 <ul class="paper-toc-sub">
 
@@ -191,10 +189,6 @@
   </li>
 
   <li><a href="#c1005-complex">c++.1005 复数类 Complex 的设计</a>
-    
-  </li>
-
-  <li><a href="#ac-1-1-1i-1i">这道题个人认为测试数据有问题！下面给出两段代码，第一段是能够 ac 这题的代码（不过其实是错误的，当虚部为 1 或者-1 时，会表现出 1i 或者-1i。）。第二段代码则是我认为的正解！（估计是测试数据出错了</a>
     
   </li>
 
@@ -230,10 +224,6 @@
     
   </li>
 
-  <li><a href="#id-doubleid-int">本题的提供代码中，id 的数据类型是 double，这里题目笔误，id 的数据类型应该是 int（自行修改。</a>
-    
-  </li>
-
   <li><a href="#c1014-laboratory">c++.1014 实验室类 Laboratory 的设计</a>
     
   </li>
@@ -246,7 +236,7 @@
 
   </li>
 
-  <li><a href="#2">2.运算符重载</a>
+  <li><a href="#2">2. 运算符重载</a>
     
 <ul class="paper-toc-sub">
 
@@ -270,10 +260,6 @@
     
   </li>
 
-  <li><a href="#0">本题在定义除法运算符号时，题目没有说明当 除数 为 0 时，应该返回什么来表明无意义计算。但这是应该注意的事情！</a>
-    
-  </li>
-
   <li><a href="#c2006-person">c++.2006 个人 Person 类运算符重载</a>
     
   </li>
@@ -283,10 +269,6 @@
   </li>
 
   <li><a href="#c2008">c++.2008 分数类运算符重载</a>
-    
-  </li>
-
-  <li><a href="#0-11-11-1-1">注意！本题下方有提示 “分数的输出要求。。。最简形式” 这里即使分子为 0 时，输出仍然不可省略分母部分。。。即使分子等于分母，或者分子分母互为相反数，也只能输出 1/1 或者 -1/1，而不能输出 1 或者 -1。</a>
     
   </li>
 
@@ -342,6 +324,14 @@
     
   </li>
 
+</ul>
+
+  </li>
+
+  <li><a href="#inheritance">3. 继承与派生</a>
+    
+<ul class="paper-toc-sub">
+
   <li><a href="#c3001">c++.3001 日期类（由时间类派生）</a>
     
   </li>
@@ -353,14 +343,6 @@
   <li><a href="#c3003computer-cpu">c++.3003Computer 计算机类（由 CPU 类派生）</a>
     
   </li>
-
-</ul>
-
-  </li>
-
-  <li><a href="#ac">好忙好忙~ 实在是啃不动了，下面代码是我朋友的 ac 码，提供参考</a>
-    
-<ul class="paper-toc-sub">
 
   <li><a href="#c3004province-country">c++.3004Province 省类（由 Country 国家类派生）</a>
     
@@ -410,25 +392,15 @@
     
   </li>
 
-  <li><a href="#_2">如有问题，欢迎评论！</a>
-    
-  </li>
-
 </ul>
 
   </li>
 
 </ul>
 
-  </li>
-
-  <li><a href="#_3">至此！完结撒花~</a>
-    
-  </li>
-
-</ul>
-
-      </nav>
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       
       
     </div>
@@ -449,9 +421,14 @@
       </fieldset>
       <fieldset>
         <legend>字体</legend>
-        <label><input type="radio" name="face" value="serif" checked>宋体</label>
-        <label><input type="radio" name="face" value="sans">黑体</label>
+        <label><input type="radio" name="face" value="serif">宋体</label>
+        <label><input type="radio" name="face" value="sans" checked>黑体</label>
       </fieldset>
+      
+        <label class="paper-preference"><input type="checkbox" name="wrap">程序代码自动换行</label>
+        <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
+      
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>
@@ -510,11 +487,8 @@
 <div class="md-content paper-shell" data-md-component="content">
   
     <div class="paper-reading">
-      <article class="paper-article md-typeset" id="paper-content">
+      <article class="paper-article md-typeset paper-article--note" id="paper-content">
         
-          
-          
-          
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="../../topics/algorithms/">算法与题解</a>
@@ -523,23 +497,26 @@
                 <a href="../">题解</a>
               
               
+              
             </nav>
-            <h1>wustoj-c++</h1>
+            <h1>WUST OJ C++ 题解整理</h1>
             <div class="paper-meta">
               <time datetime="2025-05-07">2025.05.07</time>
-              <span aria-hidden="true">·</span>
-              <span>3 分钟</span>
+              
+                <span>3 节</span>
+                <span>52 个代码块</span>
+                <span>共 3,349 行</span>
               
             </div>
             
             
           </header>
           <div class="paper-body">
-            <h2 id="2025619-wustoj">2025.6.19 补充：现在开始我有 wustoj 的管理权限啦，下面提到的出现问题的题面都已更改，如果你有新的发现，欢迎评论指错~<a class="headerlink" href="#2025619-wustoj" title="此章节的链接">&para;</a></h2>
-<h1 id="wustoj-ac-cv">由于 wustoj 属于闭源项目，无法看到他人提交代码，故在此记录个人 ac 代码，以便大家共同交流~希望你不是直接 CV 大法！~ 本博文将随个人进度持续更新。<a class="headerlink" href="#wustoj-ac-cv" title="此章节的链接">&para;</a></h1>
-<h2 id="wustoj">wustoj 不知道是谁在负责维护，我联系不到，部分题有出现错误，有题目可能是笔误，有测试数据可能有错误。我站在我的角度客观分析题目，如仍有错误，望指正！<a class="headerlink" href="#wustoj" title="此章节的链接">&para;</a></h2>
-<h3 id="_1">代码旨在直接解决题目要求，代码格式不规范请谅解<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h3>
-<h2 id="1">1.类和对象<a class="headerlink" href="#1" title="此章节的链接">&para;</a></h2>
+            <p id="2025619-wustoj">2025.6.19 补充：现在开始我有 wustoj 的管理权限啦，下面提到的出现问题的题面都已更改，如果你有新的发现，欢迎评论指错~</p>
+<p id="wustoj-ac-cv">由于 wustoj 属于闭源项目，无法看到他人提交代码，故在此记录个人 ac 代码，以便大家共同交流~希望你不是直接 CV 大法！~ 本博文将随个人进度持续更新。</p>
+<p id="wustoj">wustoj 不知道是谁在负责维护，我联系不到，部分题有出现错误，有题目可能是笔误，有测试数据可能有错误。我站在我的角度客观分析题目，如仍有错误，望指正！</p>
+<p id="_1">代码旨在直接解决题目要求，代码格式不规范请谅解</p>
+<h2 id="1">1. 类和对象<a class="headerlink" href="#1" title="此章节的链接">&para;</a></h2>
 <h3 id="c1001-clock">c++1001 时钟类 Clock 的设计<a class="headerlink" href="#c1001-clock" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -768,7 +745,7 @@
 </span><span id="__span-3-66"><a id="__codelineno-3-66" name="__codelineno-3-66" href="#__codelineno-3-66"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="c1005-complex">c++.1005 复数类 Complex 的设计<a class="headerlink" href="#c1005-complex" title="此章节的链接">&para;</a></h3>
-<h3 id="ac-1-1-1i-1i">这道题个人认为测试数据有问题！下面给出两段代码，第一段是能够 ac 这题的代码（不过其实是错误的，当虚部为 1 或者-1 时，会表现出 1i 或者-1i。）。第二段代码则是我认为的正解！（估计是测试数据出错了<a class="headerlink" href="#ac-1-1-1i-1i" title="此章节的链接">&para;</a></h3>
+<p id="ac-1-1-1i-1i">这道题个人认为测试数据有问题！下面给出两段代码，第一段是能够 ac 这题的代码（不过其实是错误的，当虚部为 1 或者-1 时，会表现出 1i 或者-1i。）。第二段代码则是我认为的正解！（估计是测试数据出错了</p>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
@@ -1389,7 +1366,7 @@
 </span><span id="__span-12-77"><a id="__codelineno-12-77" name="__codelineno-12-77" href="#__codelineno-12-77"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="c1013-course">c++.1013 课程类 Course 的设计<a class="headerlink" href="#c1013-course" title="此章节的链接">&para;</a></h3>
-<h3 id="id-doubleid-int">本题的提供代码中，id 的数据类型是 double，这里题目笔误，id 的数据类型应该是 int（自行修改。<a class="headerlink" href="#id-doubleid-int" title="此章节的链接">&para;</a></h3>
+<p id="id-doubleid-int">本题的提供代码中，id 的数据类型是 double，这里题目笔误，id 的数据类型应该是 int（自行修改。</p>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="cp">#include</span><span class="cpf">&lt;cstring&gt;</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -1616,7 +1593,7 @@
 </span><span id="__span-15-72"><a id="__codelineno-15-72" name="__codelineno-15-72" href="#__codelineno-15-72"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-15-73"><a id="__codelineno-15-73" name="__codelineno-15-73" href="#__codelineno-15-73"></a><span class="p">}</span>
 </span></code></pre></div>
-<h2 id="2">2.运算符重载<a class="headerlink" href="#2" title="此章节的链接">&para;</a></h2>
+<h2 id="2">2. 运算符重载<a class="headerlink" href="#2" title="此章节的链接">&para;</a></h2>
 <h3 id="c2001">c++.2001 时间类运算符重载<a class="headerlink" href="#c2001" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -1966,7 +1943,7 @@
 </span><span id="__span-19-45"><a id="__codelineno-19-45" name="__codelineno-19-45" href="#__codelineno-19-45"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="c2005">c++.2005 短整数类运算符重载<a class="headerlink" href="#c2005" title="此章节的链接">&para;</a></h3>
-<h3 id="0">本题在定义除法运算符号时，题目没有说明当 除数 为 0 时，应该返回什么来表明无意义计算。但这是应该注意的事情！<a class="headerlink" href="#0" title="此章节的链接">&para;</a></h3>
+<p id="0">本题在定义除法运算符号时，题目没有说明当 除数 为 0 时，应该返回什么来表明无意义计算。但这是应该注意的事情！</p>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
@@ -2142,7 +2119,7 @@
 </span><span id="__span-22-53"><a id="__codelineno-22-53" name="__codelineno-22-53" href="#__codelineno-22-53"></a><span class="p">}</span>
 </span></code></pre></div>
 <h3 id="c2008">c++.2008 分数类运算符重载<a class="headerlink" href="#c2008" title="此章节的链接">&para;</a></h3>
-<h3 id="0-11-11-1-1">注意！本题下方有提示 “分数的输出要求。。。最简形式” 这里即使分子为 0 时，输出仍然不可省略分母部分。。。即使分子等于分母，或者分子分母互为相反数，也只能输出 1/1 或者 -1/1，而不能输出 1 或者 -1。<a class="headerlink" href="#0-11-11-1-1" title="此章节的链接">&para;</a></h3>
+<p id="0-11-11-1-1">注意！本题下方有提示 “分数的输出要求。。。最简形式” 这里即使分子为 0 时，输出仍然不可省略分母部分。。。即使分子等于分母，或者分子分母互为相反数，也只能输出 1/1 或者 -1/1，而不能输出 1 或者 -1。</p>
 <p>这题被防了很久。。。我很无语</p>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -3027,6 +3004,7 @@
 </span><span id="__span-36-132"><a id="__codelineno-36-132" name="__codelineno-36-132" href="#__codelineno-36-132"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-36-133"><a id="__codelineno-36-133" name="__codelineno-36-133" href="#__codelineno-36-133"></a><span class="p">}</span>
 </span></code></pre></div>
+<h2 id="inheritance">3. 继承与派生<a class="headerlink" href="#inheritance" title="此章节的链接">&para;</a></h2>
 <h3 id="c3001">c++.3001 日期类（由时间类派生）<a class="headerlink" href="#c3001" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="cp">#include</span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
@@ -3273,7 +3251,7 @@
 </span><span id="__span-39-73"><a id="__codelineno-39-73" name="__codelineno-39-73" href="#__codelineno-39-73"></a><span class="p">}</span>
 </span></code></pre></div>
 <p>最近比较忙 更新较慢（期末前应该还是来得及的</p>
-<h2 id="ac">好忙好忙~ 实在是啃不动了，下面代码是我朋友的 ac 码，提供参考<a class="headerlink" href="#ac" title="此章节的链接">&para;</a></h2>
+<p id="ac">好忙好忙~ 实在是啃不动了，下面代码是我朋友的 ac 码，提供参考</p>
 <h3 id="c3004province-country">c++.3004Province 省类（由 Country 国家类派生）<a class="headerlink" href="#c3004province-country" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Country</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="k">protected</span><span class="o">:</span>
@@ -4001,8 +3979,8 @@
 </span><span id="__span-51-74"><a id="__codelineno-51-74" name="__codelineno-51-74" href="#__codelineno-51-74"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-51-75"><a id="__codelineno-51-75" name="__codelineno-51-75" href="#__codelineno-51-75"></a><span class="p">};</span>
 </span></code></pre></div>
-<h3 id="_2">如有问题，欢迎评论！<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
-<h1 id="_3">至此！完结撒花~<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h1>
+<p id="_2">如有问题，欢迎评论！</p>
+<p id="_3">至此！完结撒花~</p>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>
@@ -4010,7 +3988,7 @@
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
-            <a href="../p36/"><span>上一篇</span>Codeforces Round 1071 (Div. 3) 题解</a>
+            <a href="../p36/"><span>较新文章</span>Codeforces Round 1071 (Div. 3) 题解</a>
             
           </nav>
           
@@ -4148,16 +4126,21 @@
       <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
+  
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
       
         <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
+        <script src="../../javascripts/paper.90d223532f68.js"></script>
       
-        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
+        <script src="../../javascripts/search.dd11ac40039f.js"></script>
       
     
+  
+    <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+
   </body>
 </html>
