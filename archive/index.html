@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/paper.bf8ed4e944d1.css">
+      <link rel="stylesheet" href="../stylesheets/paper.d59d5798d59c.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -94,22 +94,28 @@
     </div>
     
     
-      <header class="md-header paper-header" data-md-component="header">
+      
+<header class="md-header paper-header" data-md-component="header">
   <div class="md-header__inner">
+    
     <a class="paper-wordmark" href=".." aria-label="shoper 首页">
       <img src="../assets/shoper.svg" width="305" height="130" alt="shoper">
     </a>
-    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
     
-      <nav class="paper-nav" aria-label="主导航">
-        <a href="./" aria-current="page">归档</a>
-        <a href="../about/">关于</a>
-        
-          <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
-          </button>
-        
-      </nav>
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    <nav class="paper-nav" aria-label="主导航">
+      
+  <a href="../topics/">专题</a>
+  <a href="./" aria-current="page">归档</a>
+  <a href="../about/">关于</a>
+
+      
+      
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      
+    </nav>
     
     
       <form class="md-header__option" data-md-component="palette">
@@ -165,598 +171,1169 @@
           
 <div class="md-content paper-shell" data-md-component="content">
   
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-archive" id="paper-content">
   <header class="paper-page-heading">
     <h1>归档</h1>
-    <nav class="paper-links" aria-label="按年份或专题浏览">
-      <a href="#year-2026">2026</a><a href="#year-2025">2025</a>
-      <a href="../topics/">专题</a>
-      <span>共 70 篇</span>
+    <nav class="paper-links" aria-label="按年份浏览" data-archive-years>
+      <a href="#year-2026">2026 年 · 27 篇</a><a href="#year-2025">2025 年 · 43 篇</a>
     </nav>
+    <form class="paper-filters" aria-label="筛选文章" autocomplete="off" hidden>
+      <input type="search" name="keyword" aria-label="标题或系列关键词" placeholder="搜索标题或系列" maxlength="120">
+      <select name="year" aria-label="年份">
+        <option value="">全部年份</option>
+        <option value="2026">2026 年</option><option value="2025">2025 年</option>
+      </select>
+      <select name="topic" aria-label="专题">
+        <option value="">全部专题</option>
+        <option value="algorithms">算法与题解</option><option value="cs">CS 自学</option><option value="technology">技术实践</option><option value="life">随笔与看法</option>
+      </select>
+      <div class="paper-filter-actions">
+        <select name="month" aria-label="月份" hidden><option value="">全部月份</option></select>
+        <span role="status" aria-atomic="true">共 70 篇</span>
+        <button type="reset" hidden>清除筛选</button>
+      </div>
+    </form>
   </header>
   
-<section class="paper-year" id="year-2026" aria-labelledby="year-title-2026">
-  <h2 id="year-title-2026">2026</h2>
+<section class="paper-year" id="year-2026" aria-labelledby="year-title-2026" data-year="2026">
+  <h2 id="year-title-2026">2026<small data-year-count>27 篇</small></h2>
   
 <ul class="paper-posts" role="list">
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p71/">CMake 复习笔记｜从一条 g++ 命令到多目录 C++ 工程</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p71/">CMake 复习笔记<span class="paper-subtitle"><span>｜</span>从一条 g++ 命令到多目录 C++ 工程</span></a>
       
     </div>
-    <time datetime="2026-12-26">12.26</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-26">12.26</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CSAPP" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p70/">从 p[5000] 到 free(buf)，重读虚拟内存七讲</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p70/">从 p[5000] 到 free(buf)，重读虚拟内存七讲</a>
       
     </div>
-    <time datetime="2026-12-14">12.14</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-14">12.14</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CS 168" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p68/">CS 168 路由详解｜校内断了一条链路，为什么连上网出口也换了？</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p68/">CS 168 路由详解<span class="paper-subtitle"><span>｜</span>校内断了一条链路，为什么连上网出口也换了？</span></a>
       
     </div>
-    <time datetime="2026-12-13">12.13</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-13">12.13</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CS 168" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p69/">一张转发表是怎么来的？重读 CS 168 的路由课</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p69/">一张转发表是怎么来的？重读 CS 168 的路由课</a>
       
     </div>
-    <time datetime="2026-12-10">12.10</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-10">12.10</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p67/">9.28 | 我 何以自处</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p67/">9.28 | 我 何以自处</a>
       
     </div>
-    <time datetime="2026-09-30">09.30</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-09-30">09.30</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CSAPP" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p66/">CSAPP第四章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p66/">CSAPP第四章<span class="paper-subtitle"><span> · </span>Y86-64 处理器体系结构</span></a>
       
     </div>
-    <time datetime="2026-07-28">07.28</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-07-28">07.28</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p65/">退役-算法竞赛</a>
       
-        <small>生活随笔</small>
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p65/">退役-算法竞赛 · 随笔版（含前言）</a>
       
     </div>
-    <time datetime="2026-07-01">07.01</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-07-01">07.01</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p63/">退役-算法竞赛</a>
       
-        <small>看法</small>
+        
+          
+        
+        <a class="paper-post-link" href="../views/p63/">退役-算法竞赛 · 看法版</a>
       
     </div>
-    <time datetime="2026-07-01">07.01</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-07-01">07.01</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p64/">《我，许可》</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p64/">《我，许可》</a>
       
     </div>
-    <time datetime="2026-06-05">06.05</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-06-05">06.05</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CMU 15-445" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p62/">CMU 15-445 Lecture 02</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p62/">CMU 15-445 Lecture 02<span class="paper-subtitle"><span> · </span>Modern SQL</span></a>
       
     </div>
-    <time datetime="2026-04-15">04.15</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-04-15">04.15</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p61/">pbds库</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p61/">pbds库<span class="paper-subtitle"><span> · </span>有序集合与优先队列</span></a>
       
     </div>
-    <time datetime="2026-03-23">03.23</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-03-23">03.23</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CS106L" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p60/">CS106L / assignment2笔记</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p60/">CS106L / assignment2笔记<span class="paper-subtitle"><span> · </span>字符串流、指针与调试</span></a>
       
     </div>
-    <time datetime="2026-02-21">02.21</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-21">02.21</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CS106L" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p54/">CS106L / assignment1笔记</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p54/">CS106L / assignment1笔记<span class="paper-subtitle"><span> · </span>C++ 文件流与输入输出</span></a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CSAPP" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p55/">CSAPP第三章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p55/">CSAPP第三章<span class="paper-subtitle"><span> · </span>程序的机器级表示（x86-64）</span></a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p56/">ST表</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p56/">ST表</a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p59/">扩展欧几里得</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p59/">扩展欧几里得</a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p58/">线性基</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p58/">线性基</a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p57/">组合数学与经典计数模型</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p57/">组合数学与经典计数模型</a>
       
     </div>
-    <time datetime="2026-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p49/">《囧妈》观后感</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p49/">《囧妈》观后感</a>
       
     </div>
-    <time datetime="2026-02-16">02.16</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-16">02.16</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p41/">Codeforces Round 1078 (Div. 2)题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p41/">Codeforces Round 1078 (Div. 2)题解</a>
       
     </div>
-    <time datetime="2026-02-09">02.09</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-09">02.09</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p40/">Codeforces Round 1077 (Div. 2)题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p40/">Codeforces Round 1077 (Div. 2)题解</a>
       
     </div>
-    <time datetime="2026-01-30">01.30</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-30">01.30</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p39/">Codeforces Round 1076 (Div. 3) 题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p39/">Codeforces Round 1076 (Div. 3) 题解</a>
       
     </div>
-    <time datetime="2026-01-26">01.26</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-26">01.26</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p38/">Codeforces Round 1075 (Div. 2) 题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p38/">Codeforces Round 1075 (Div. 2) 题解</a>
       
     </div>
-    <time datetime="2026-01-24">01.24</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-24">01.24</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p37/">Codeforces Round 1072 (Div. 3) 题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p37/">Codeforces Round 1072 (Div. 3) 题解</a>
       
     </div>
-    <time datetime="2026-01-13">01.13</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-13">01.13</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p35/">Codeforces Hello 2026 题解 (div1 + 2)</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p35/">Codeforces Hello 2026 题解 (div1 + 2)</a>
       
     </div>
-    <time datetime="2026-01-08">01.08</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-08">01.08</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p48/">《EP56《亲密关系》：在一起的意义是照见自己》 笔记与感受</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p48/">《EP56《亲密关系》：在一起的意义是照见自己》 笔记与感受</a>
       
     </div>
-    <time datetime="2026-01-07">01.07</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-07">01.07</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p32/">大二上随笔</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p32/">大二上随笔</a>
       
     </div>
-    <time datetime="2026-01-05">01.05</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-01-05">01.05</time>
+      
+      
+    </div>
   </li>
 
 </ul>
 
 </section>
 
-<section class="paper-year" id="year-2025" aria-labelledby="year-title-2025">
-  <h2 id="year-title-2025">2025</h2>
+<section class="paper-year" id="year-2025" aria-labelledby="year-title-2025" data-year="2025">
+  <h2 id="year-title-2025">2025<small data-year-count>43 篇</small></h2>
   
 <ul class="paper-posts" role="list">
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p36/">Codeforces Round 1071 (Div. 3) 题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p36/">Codeforces Round 1071 (Div. 3) 题解</a>
       
     </div>
-    <time datetime="2025-12-24">12.24</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-12-24">12.24</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p52/">计算机专业如何入门（ACMer 版</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p52/">计算机专业如何入门（ACMer 版</a>
       
     </div>
-    <time datetime="2025-09-21">09.21</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-09-21">09.21</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p29/">大一下暑假杂谈</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p29/">大一下暑假杂谈</a>
       
     </div>
-    <time datetime="2025-09-12">09.12</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-09-12">09.12</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p50/">在武科大中如何真正学习</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p50/">在武科大中如何真正学习</a>
       
     </div>
-    <time datetime="2025-09-01">09.01</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-09-01">09.01</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p43/">AI翻译插件配置教程</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p43/">AI翻译插件配置教程</a>
       
     </div>
-    <time datetime="2025-08-31">08.31</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-08-31">08.31</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p53/">高中思维转变</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p53/">高中思维转变</a>
       
     </div>
-    <time datetime="2025-08-20">08.20</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-08-20">08.20</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="" data-category="看法">
     <div class="paper-post-title">
-      <a href="../views/p51/">如何看待试点班？</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../views/p51/">如何看待试点班？</a>
       
     </div>
-    <time datetime="2025-08-01">08.01</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-08-01">08.01</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p11/">曼哈顿距离与切比雪夫距离的转换</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p11/">曼哈顿距离与切比雪夫距离的转换</a>
       
     </div>
-    <time datetime="2025-07-24">07.24</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-07-24">07.24</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p33/">我的大一下</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p33/">我的大一下</a>
       
     </div>
-    <time datetime="2025-07-10">07.10</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-07-10">07.10</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p20/">周记13</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p20/">周记13</a>
       
     </div>
-    <time datetime="2025-05-26">05.26</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-26">05.26</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="cs" data-series="CSAPP" data-category="CS 自学">
     <div class="paper-post-title">
-      <a href="../csdiy/p34/">CSAPP第二章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../csdiy/p34/">CSAPP第二章<span class="paper-subtitle"><span> · </span>信息的表示与处理</span></a>
       
     </div>
-    <time datetime="2025-05-17">05.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-17">05.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p19/">周记11</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p19/">周记11</a>
       
     </div>
-    <time datetime="2025-05-11">05.11</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-11">05.11</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="" data-category="题解">
     <div class="paper-post-title">
-      <a href="../solutions/p42/">wustoj-c++</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../solutions/p42/">wustoj-c++</a>
       
     </div>
-    <time datetime="2025-05-07">05.07</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-07">05.07</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p44/">hexo博客搭建</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p44/">hexo博客搭建</a>
       
     </div>
-    <time datetime="2025-05-02">05.02</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-02">05.02</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p27/">周记9</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p27/">周记9</a>
       
     </div>
-    <time datetime="2025-04-29">04.29</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-29">04.29</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p26/">周记8</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p26/">周记8</a>
       
     </div>
-    <time datetime="2025-04-20">04.20</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-20">04.20</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p25/">周记7</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p25/">周记7</a>
       
     </div>
-    <time datetime="2025-04-13">04.13</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-13">04.13</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="图论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p7/">图论</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p7/">图论</a>
       
     </div>
-    <time datetime="2025-04-08">04.08</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-08">04.08</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p24/">周记6</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p24/">周记6</a>
       
     </div>
-    <time datetime="2025-04-07">04.07</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-07">04.07</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="动态规划" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p13/">背包九讲</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p13/">背包九讲</a>
       
     </div>
-    <time datetime="2025-04-04">04.04</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-04-04">04.04</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p10/">数论</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p10/">数论</a>
       
     </div>
-    <time datetime="2025-03-27">03.27</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-27">03.27</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p23/">周记4</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p23/">周记4</a>
       
     </div>
-    <time datetime="2025-03-25">03.25</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-25">03.25</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p22/">周记3</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p22/">周记3</a>
       
     </div>
-    <time datetime="2025-03-16">03.16</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-16">03.16</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p8/">并查集(树</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p8/">并查集(树</a>
       
     </div>
-    <time datetime="2025-03-12">03.12</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-12">03.12</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p21/">周记2</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p21/">周记2</a>
       
     </div>
-    <time datetime="2025-03-09">03.09</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-09">03.09</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p4/">优先/pair/map/set/自定义比较器</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p4/">优先/pair/map/set/自定义比较器</a>
       
     </div>
-    <time datetime="2025-03-05">03.05</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-05">03.05</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p12/">栈/队列/双端</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p12/">栈/队列/双端</a>
       
     </div>
-    <time datetime="2025-03-04">03.04</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-04">03.04</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="周记" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p18/">周记1</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p18/">周记1</a>
       
     </div>
-    <time datetime="2025-03-03">03.03</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-03">03.03</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p1/">三分</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p1/">三分</a>
       
     </div>
-    <time datetime="2025-03-01">03.01</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-03-01">03.01</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p46/">智慧树等刷课</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p46/">智慧树等刷课</a>
       
     </div>
-    <time datetime="2025-02-27">02.27</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-27">02.27</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p2/">二分/01分数规划</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p2/">二分/01分数规划</a>
       
     </div>
-    <time datetime="2025-02-26">02.26</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-26">02.26</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p6/">六六表/数构造 笔记</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p6/">六六表/数构造 笔记</a>
       
     </div>
-    <time datetime="2025-02-26">02.26</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-26">02.26</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数论" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p15/">取余公式/快速幂算法/逆元</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p15/">取余公式/快速幂算法/逆元</a>
       
     </div>
-    <time datetime="2025-02-25">02.25</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-25">02.25</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="数据结构" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p3/">二叉树的遍历</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p3/">二叉树的遍历</a>
       
     </div>
-    <time datetime="2025-02-23">02.23</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-23">02.23</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p45/">在学校内上传博文的解决/博客历史出现的报错</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p45/">在学校内上传博文的解决/博客历史出现的报错</a>
       
     </div>
-    <time datetime="2025-02-23">02.23</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-23">02.23</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p9/">排序算法</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p9/">排序算法</a>
       
     </div>
-    <time datetime="2025-02-21">02.21</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-21">02.21</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p30/">大一寒假</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p30/">大一寒假</a>
       
     </div>
-    <time datetime="2025-02-19">02.19</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-19">02.19</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p31/">大一寒假题单</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p31/">大一寒假题单</a>
       
     </div>
-    <time datetime="2025-02-19">02.19</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-19">02.19</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p14/">贪心/局部交叉型</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p14/">贪心/局部交叉型</a>
       
     </div>
-    <time datetime="2025-02-18">02.18</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-18">02.18</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p5/">位运算笔记 / 贪心例五题解</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p5/">位运算笔记 / 贪心例五题解</a>
       
     </div>
-    <time datetime="2025-02-17">02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-17">02.17</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="algorithms" data-series="基础算法" data-category="算法笔记">
     <div class="paper-post-title">
-      <a href="../algo/p16/">c/c++高精度算法</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../algo/p16/">c/c++高精度算法</a>
       
     </div>
-    <time datetime="2025-02-16">02.16</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-16">02.16</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="life" data-series="学期与杂谈" data-category="生活随笔">
     <div class="paper-post-title">
-      <a href="../blog/p28/">大一上总述</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../blog/p28/">大一上总述</a>
       
     </div>
-    <time datetime="2025-02-16">02.16</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-16">02.16</time>
+      
+      
+    </div>
   </li>
 
-  <li class="paper-post-row">
+  <li class="paper-post-row" data-topic="technology" data-series="" data-category="技术实践">
     <div class="paper-post-title">
-      <a href="../technology/p47/">自动刷题刷课</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="../technology/p47/">自动刷题刷课</a>
       
     </div>
-    <time datetime="2025-02-16">02.16</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-02-16">02.16</time>
+      
+      
+    </div>
   </li>
 
 </ul>
 
 </section>
 
+  <p class="paper-empty" data-archive-empty hidden>没有符合条件的文章。</p>
 </div>
 
 </div>
@@ -884,9 +1461,9 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../javascripts/paper.3c32c311d1ab.js"></script>
+        <script src="../javascripts/paper.fb510f58b22f.js"></script>
       
-        <script src="../javascripts/search.0b1b434088a8.js"></script>
+        <script src="../javascripts/search.5cc302aa9f0e.js"></script>
       
     
   </body>

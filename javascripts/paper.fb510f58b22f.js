@@ -1,5 +1,109 @@
 /* Small enhancements; article lists and navigation work without JavaScript. */
 (() => {
+  // Only mark a post during its first seven calendar days in the blog timezone.
+  const fresh = document.querySelector(".paper-latest");
+  if (fresh) {
+    const published = Date.parse(fresh.parentElement.querySelector("time").dateTime);
+    const day = 86400000;
+    const age = Math.floor((Date.now() + 8 * 3600000 - published) / day);
+    fresh.hidden = age < 0 || age >= 7;
+  }
+
+  // Filter the rendered archive, without downloading the full-text search index.
+  const filters = document.querySelector(".paper-filters");
+  if (filters) {
+    const { year, month, topic, keyword } = filters.elements;
+    const reset = filters.querySelector('[type="reset"]');
+    const summary = filters.querySelector('[role="status"]');
+    const empty = document.querySelector("[data-archive-empty]");
+    const normalize = value => value.normalize("NFKC").toLowerCase().replace(/\s+/g, "");
+    const years = Array.from(document.querySelectorAll(".paper-year"), section => ({
+      section,
+      year: section.dataset.year,
+      count: section.querySelector("[data-year-count]"),
+      rows: Array.from(section.querySelectorAll(".paper-post-row"), link => ({
+        link,
+        month: link.querySelector("time").dateTime.slice(5, 7),
+        topic: link.dataset.topic,
+        text: [link.querySelector(".paper-post-title").textContent, link.dataset.series, link.dataset.category].map(normalize)
+      }))
+    }));
+    function months() {
+      month.options.length = 1;
+      const group = years.find(group => group.year === year.value);
+      const values = new Set(group?.rows.map(row => row.month));
+      for (const value of values) month.add(new Option(Number(value) + " 月", value));
+      month.hidden = values.size < 2;
+      month.value = "";
+    }
+    function filter() {
+      let total = 0;
+      const terms = keyword.value.trim().split(/\s+/).filter(Boolean).map(normalize);
+      for (const group of years) {
+        let matches = 0;
+        for (const row of group.rows) {
+          row.link.hidden = Boolean(
+            (year.value && year.value !== group.year) ||
+            (month.value && month.value !== row.month) ||
+            (topic.value && topic.value !== row.topic) ||
+            !terms.every(term => row.text.some(text => text.includes(term)))
+          );
+          if (!row.link.hidden) matches++;
+        }
+        group.section.hidden = !matches;
+        group.count.textContent = matches + " 篇";
+        total += matches;
+      }
+      empty.hidden = total !== 0;
+      reset.hidden = !terms.length && !year.value && !topic.value;
+      summary.textContent = (reset.hidden ? "共 " : "找到 ") + total + " 篇";
+    }
+    function restore() {
+      const params = new URLSearchParams(location.search);
+      keyword.value = (params.get("keyword") || "").slice(0, keyword.maxLength);
+      for (const select of [year, topic, month]) {
+        if (select === month) months();
+        select.value = params.get(select.name) || "";
+        if (select.selectedIndex < 0 || select.hidden) select.value = "";
+      }
+      filter();
+    }
+    function update() {
+      filter();
+      const url = new URL(location.href);
+      for (const input of [year, month, topic, keyword]) {
+        const value = input.value.trim();
+        if (value) url.searchParams.set(input.name, value);
+        else url.searchParams.delete(input.name);
+      }
+      if (url.hash.startsWith("#year-")) url.hash = "";
+      history.replaceState(history.state, "", url);
+    }
+    filters.addEventListener("input", event => {
+      if (event.isComposing) return;
+      if (event.target === year) months();
+      update();
+    });
+    keyword.addEventListener("compositionend", update);
+    filters.addEventListener("submit", event => {
+      event.preventDefault();
+      update();
+      keyword.blur();
+    });
+    filters.addEventListener("reset", event => {
+      event.preventDefault();
+      year.value = topic.value = keyword.value = "";
+      months();
+      update();
+      keyword.focus({ preventScroll: true });
+    });
+    window.addEventListener("pageshow", restore);
+    window.addEventListener("popstate", restore);
+    restore();
+    document.querySelector("[data-archive-years]").hidden = true;
+    filters.hidden = false;
+  }
+
   // Add a language caption outside <code>, so copied source remains unchanged.
   document.querySelectorAll(".paper-body .highlight").forEach(block => {
     const language = Array.from(block.classList).find(name => name.startsWith("language-"))?.slice(9);
@@ -47,7 +151,7 @@
   }
 
   // The same native disclosure holds the outline on desktop and mobile.
-  const tools = document.querySelector(".paper-tools");
+  const tools = document.querySelector(".paper-header--reading");
   const article = document.querySelector(".paper-article");
   if (tools && article) {
     const settings = tools.querySelector(".paper-font");
@@ -65,21 +169,23 @@
     }
     settings.hidden = false;
 
-    function closeTools(restoreFocus) {
-      for (const panel of tools.querySelectorAll("details[open]")) {
+    function closeTools(restoreFocus, except) {
+      for (const panel of tools.querySelectorAll('details[name="reader-tool"][open]')) {
+        if (panel === except) continue;
         panel.open = false;
         if (restoreFocus) panel.querySelector("summary").focus({ preventScroll: true });
       }
     }
     document.addEventListener("click", event => {
-      if (!tools.contains(event.target) || event.target.closest("a")) closeTools(false);
+      closeTools(false, event.target.closest("a") ? null : event.target.closest("details"));
     });
     document.addEventListener("focusin", event => {
-      if (!tools.contains(event.target)) closeTools(false);
+      closeTools(false, event.target.closest("details"));
     });
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeTools(true);
     });
+    matchMedia("(max-width: 600px)").addEventListener("change", () => closeTools(false));
   }
 
   const toc = document.querySelector(".paper-toc");

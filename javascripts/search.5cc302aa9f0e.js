@@ -2,8 +2,9 @@
  * every term, and keep punctuation in technical names such as C++ and g++. */
 (() => {
   const dialog = document.querySelector("#paper-search");
-  const trigger = document.querySelector("[data-paper-search]");
-  if (!dialog || !trigger) return;
+  const triggers = document.querySelectorAll("[data-paper-search]");
+  if (!dialog || !triggers.length) return;
+  let opener;
 
   const form = dialog.querySelector("form");
   const query = form.elements.query;
@@ -177,20 +178,21 @@
     highlight(list, re);
   }
 
-  function open() {
+  function open(trigger) {
+    opener = trigger || (document.activeElement === document.body ? triggers[0] : document.activeElement);
     dialog.showModal();
     query.focus({ preventScroll: true });
     query.select();
     update();
   }
 
-  trigger.addEventListener("click", open);
+  triggers.forEach(trigger => trigger.addEventListener("click", () => open(trigger)));
   dialog.querySelector("[data-paper-search-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog || event.target.closest("a")) dialog.close();
   });
   dialog.addEventListener("close", () => {
-    trigger.focus({ preventScroll: true });
+    (opener?.getClientRects().length ? opener : triggers[0]).focus({ preventScroll: true });
     if (params.has("q")) {
       const url = new URL(location.href);
       url.searchParams.delete("q");

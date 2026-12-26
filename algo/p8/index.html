@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.bf8ed4e944d1.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.d59d5798d59c.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -99,14 +99,41 @@
     </div>
     
     
-      <header class="md-header paper-header paper-header--reading" data-md-component="header">
+      
+<header class="md-header paper-header paper-header--reading" data-md-component="header">
   <div class="md-header__inner">
+    
     <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
       <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
     </a>
-    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
     
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    <nav class="paper-nav" aria-label="主导航">
       
+  <a href="../../topics/">专题</a>
+  <a href="../../archive/">归档</a>
+  <a href="../../about/">关于</a>
+
+      
+      <details class="paper-browse" name="reader-tool">
+        <summary>导航<svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>
+        <div class="paper-menu">
+          <a href="../..">首页</a>
+          
+  <a href="../../topics/">专题</a>
+  <a href="../../archive/">归档</a>
+  <a href="../../about/">关于</a>
+
+        </div>
+      </details>
+      
+      
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      
+    </nav>
+    
 
 
 <div class="paper-tools">
@@ -192,10 +219,10 @@
           
           <li><a href="../p56/">ST表</a></li>
           
-          <li><a href="../p61/">pbds库</a></li>
+          <li><a href="../p61/">pbds库 · 有序集合与优先队列</a></li>
           
         </ol>
-        <a href="../">全部算法笔记文章 →</a>
+        <a href="../../topics/algorithms/#data-structures">查看数据结构系列 →</a>
       </nav>
       
     </div>
@@ -222,7 +249,6 @@
     </div>
   </details>
 </div>
-    
     
       <form class="md-header__option" data-md-component="palette">
   
@@ -284,14 +310,29 @@
           
           
           <header class="paper-article-header">
-            
-            
+            <nav class="paper-trail" aria-label="文章位置">
+              <a href="../../topics/algorithms/">算法与题解</a>
+              
+                <span aria-hidden="true">/</span>
+                <a href="../">算法笔记</a>
+              
+              
+                <span aria-hidden="true">/</span>
+                <a href="../../topics/algorithms/#data-structures">数据结构</a>
+                
+              
+            </nav>
             <h1>并查集(树</h1>
             <div class="paper-meta">
               <time datetime="2025-03-12">2025.03.12</time>
               <span aria-hidden="true">·</span>
               <span>2 分钟</span>
+              
+                <span aria-hidden="true">·</span>
+                <span>系列第 3 / 6 篇</span>
+              
             </div>
+            
             
           </header>
           <div class="paper-body">
@@ -578,9 +619,9 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.3c32c311d1ab.js"></script>
+        <script src="../../javascripts/paper.fb510f58b22f.js"></script>
       
-        <script src="../../javascripts/search.0b1b434088a8.js"></script>
+        <script src="../../javascripts/search.5cc302aa9f0e.js"></script>
       
     
   </body>

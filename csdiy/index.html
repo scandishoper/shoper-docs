@@ -6,13 +6,13 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="沿着课程和书籍，慢慢建立对计算机的理解。">
+        <meta name="description" content="系统、网络、C++ 和数据库的自学笔记。">
       
       
         <meta name="author" content="shoper">
       
       
-        <link rel="canonical" href="https://blog.shoper.work/csdiy/">
+        <link rel="canonical" href="https://blog.shoper.work/topics/cs/">
       
       
         <link rel="prev" href="../topics/cs/">
@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/paper.bf8ed4e944d1.css">
+      <link rel="stylesheet" href="../stylesheets/paper.d59d5798d59c.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -70,6 +70,19 @@
 
     
     
+  
+  
+  
+  <script>
+    (() => {
+      const target = new URL("../topics/cs/", location.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    })();
+  </script>
+  
+
   </head>
   
   
@@ -99,22 +112,28 @@
     </div>
     
     
-      <header class="md-header paper-header" data-md-component="header">
+      
+<header class="md-header paper-header" data-md-component="header">
   <div class="md-header__inner">
+    
     <a class="paper-wordmark" href=".." aria-label="shoper 首页">
       <img src="../assets/shoper.svg" width="305" height="130" alt="shoper">
     </a>
-    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
     
-      <nav class="paper-nav" aria-label="主导航">
-        <a href="../archive/">归档</a>
-        <a href="../about/">关于</a>
-        
-          <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
-          </button>
-        
-      </nav>
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    <nav class="paper-nav" aria-label="主导航">
+      
+  <a href="../topics/" aria-current="location">专题</a>
+  <a href="../archive/">归档</a>
+  <a href="../about/">关于</a>
+
+      
+      
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      
+    </nav>
     
     
       <form class="md-header__option" data-md-component="palette">
@@ -170,121 +189,235 @@
           
 <div class="md-content paper-shell" data-md-component="content">
   
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-directory-page" id="paper-content">
   <header class="paper-page-heading">
-    <a class="paper-small-link" href="../topics/">← 专题</a>
-    
-    <h1 id="csdiylabing" tabindex="-1">CS 自学</h1>
-    <p>沿着课程和书籍，慢慢建立对计算机的理解。</p>
-    
-    <nav class="paper-links" aria-label="课程与系列目录">
-      <a href="#group-1">CSAPP</a><a href="#group-2">CS 168</a><a href="#group-3">CMU 15-445</a><a href="#group-4">CS106L</a>
+    <nav class="paper-trail" aria-label="所在专题">
+      <a href="../topics/">专题</a>
+      
     </nav>
     
+    
+    <h1 id="csdiylabing" tabindex="-1">CS 自学</h1>
+    
+    
+
+
+
+<dl class="paper-directory">
+  
+  
+    <dt>课程</dt>
+    <dd class="paper-links">
+      
+        <a href="#csapp">CSAPP</a>
+      
+        <a href="#cs168">CS 168</a>
+      
+        <a href="#cs106l">CS106L</a>
+      
+        <a href="#cmu-15-445">CMU 15-445</a>
+      
+    </dd>
+  
+</dl>
+
+
   </header>
   
-  <section class="paper-post-group" id="group-1" aria-labelledby="group-title-1">
-    <h2 id="group-title-1">CSAPP<span>4 篇</span></h2>
+  <section class="paper-post-group" id="csapp" aria-labelledby="heading-csapp">
+    
+    <span class="paper-old-anchor" id="group-1"></span><span class="paper-old-anchor" id="group-title-1"></span>
+    <h2 id="heading-csapp">
+      <a href="#csapp">CSAPP</a>
+      <span>4 篇</span>
+    </h2>
     
 <ul class="paper-posts" role="list">
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p34/">CSAPP第二章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p34/">CSAPP第二章<span class="paper-subtitle"><span> · </span>信息的表示与处理</span></a>
       
     </div>
-    <time datetime="2025-05-17">2025.05.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2025-05-17">2025.05.17</time>
+      
+      
+    </div>
   </li>
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p55/">CSAPP第三章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p55/">CSAPP第三章<span class="paper-subtitle"><span> · </span>程序的机器级表示（x86-64）</span></a>
       
     </div>
-    <time datetime="2026-02-17">2026.02.17</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">2026.02.17</time>
+      
+      
+    </div>
   </li>
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p66/">CSAPP第四章</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p66/">CSAPP第四章<span class="paper-subtitle"><span> · </span>Y86-64 处理器体系结构</span></a>
       
     </div>
-    <time datetime="2026-07-28">2026.07.28</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-07-28">2026.07.28</time>
+      
+      
+    </div>
   </li>
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p70/">从 p[5000] 到 free(buf)，重读虚拟内存七讲</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p70/">从 p[5000] 到 free(buf)，重读虚拟内存七讲</a>
       
     </div>
-    <time datetime="2026-12-14">2026.12.14</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-14">2026.12.14</time>
+      
+      
+    </div>
   </li>
 
 </ul>
 
   </section>
   
-  <section class="paper-post-group" id="group-2" aria-labelledby="group-title-2">
-    <h2 id="group-title-2">CS 168<span>2 篇</span></h2>
+  <section class="paper-post-group" id="cs168" aria-labelledby="heading-cs168">
+    
+    <span class="paper-old-anchor" id="group-2"></span><span class="paper-old-anchor" id="group-title-2"></span>
+    <h2 id="heading-cs168">
+      <a href="#cs168">CS 168</a>
+      <span>2 篇</span>
+    </h2>
     
 <ul class="paper-posts" role="list">
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p69/">一张转发表是怎么来的？重读 CS 168 的路由课</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p69/">一张转发表是怎么来的？重读 CS 168 的路由课</a>
       
     </div>
-    <time datetime="2026-12-10">2026.12.10</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-10">2026.12.10</time>
+      
+      
+    </div>
   </li>
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p68/">CS 168 路由详解｜校内断了一条链路，为什么连上网出口也换了？</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p68/">CS 168 路由详解<span class="paper-subtitle"><span>｜</span>校内断了一条链路，为什么连上网出口也换了？</span></a>
       
     </div>
-    <time datetime="2026-12-13">2026.12.13</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-12-13">2026.12.13</time>
+      
+      
+    </div>
   </li>
 
 </ul>
 
   </section>
   
-  <section class="paper-post-group" id="group-3" aria-labelledby="group-title-3">
-    <h2 id="group-title-3">CMU 15-445<span>1 篇</span></h2>
+  <section class="paper-post-group" id="cs106l" aria-labelledby="heading-cs106l">
+    
+    <span class="paper-old-anchor" id="group-4"></span><span class="paper-old-anchor" id="group-title-4"></span>
+    <h2 id="heading-cs106l">
+      <a href="#cs106l">CS106L</a>
+      <span>2 篇</span>
+    </h2>
     
 <ul class="paper-posts" role="list">
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p62/">CMU 15-445 Lecture 02</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p54/">CS106L / assignment1笔记<span class="paper-subtitle"><span> · </span>C++ 文件流与输入输出</span></a>
       
     </div>
-    <time datetime="2026-04-15">2026.04.15</time>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-17">2026.02.17</time>
+      
+      
+    </div>
+  </li>
+
+  <li class="paper-post-row">
+    <div class="paper-post-title">
+      
+        
+          
+        
+        <a class="paper-post-link" href="p60/">CS106L / assignment2笔记<span class="paper-subtitle"><span> · </span>字符串流、指针与调试</span></a>
+      
+    </div>
+    <div class="paper-row-meta">
+      <time datetime="2026-02-21">2026.02.21</time>
+      
+      
+    </div>
   </li>
 
 </ul>
 
   </section>
   
-  <section class="paper-post-group" id="group-4" aria-labelledby="group-title-4">
-    <h2 id="group-title-4">CS106L<span>2 篇</span></h2>
+  <section class="paper-post-group" id="cmu-15-445" aria-labelledby="heading-cmu-15-445">
+    
+    <span class="paper-old-anchor" id="group-3"></span><span class="paper-old-anchor" id="group-title-3"></span>
+    <h2 id="heading-cmu-15-445">
+      <a href="#cmu-15-445">CMU 15-445</a>
+      <span>1 篇</span>
+    </h2>
     
 <ul class="paper-posts" role="list">
 
   <li class="paper-post-row">
     <div class="paper-post-title">
-      <a href="p54/">CS106L / assignment1笔记</a>
+      
+        
+          
+        
+        <a class="paper-post-link" href="p62/">CMU 15-445 Lecture 02<span class="paper-subtitle"><span> · </span>Modern SQL</span></a>
       
     </div>
-    <time datetime="2026-02-17">2026.02.17</time>
-  </li>
-
-  <li class="paper-post-row">
-    <div class="paper-post-title">
-      <a href="p60/">CS106L / assignment2笔记</a>
+    <div class="paper-row-meta">
+      <time datetime="2026-04-15">2026.04.15</time>
+      
       
     </div>
-    <time datetime="2026-02-21">2026.02.21</time>
   </li>
 
 </ul>
@@ -418,9 +551,9 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../javascripts/paper.3c32c311d1ab.js"></script>
+        <script src="../javascripts/paper.fb510f58b22f.js"></script>
       
-        <script src="../javascripts/search.0b1b434088a8.js"></script>
+        <script src="../javascripts/search.5cc302aa9f0e.js"></script>
       
     
   </body>

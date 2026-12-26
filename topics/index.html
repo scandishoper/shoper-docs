@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/paper.bf8ed4e944d1.css">
+      <link rel="stylesheet" href="../stylesheets/paper.d59d5798d59c.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -94,22 +94,28 @@
     </div>
     
     
-      <header class="md-header paper-header" data-md-component="header">
+      
+<header class="md-header paper-header" data-md-component="header">
   <div class="md-header__inner">
+    
     <a class="paper-wordmark" href=".." aria-label="shoper 首页">
       <img src="../assets/shoper.svg" width="305" height="130" alt="shoper">
     </a>
-    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
     
-      <nav class="paper-nav" aria-label="主导航">
-        <a href="../archive/">归档</a>
-        <a href="../about/">关于</a>
-        
-          <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
-          </button>
-        
-      </nav>
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    <nav class="paper-nav" aria-label="主导航">
+      
+  <a href="./" aria-current="page">专题</a>
+  <a href="../archive/">归档</a>
+  <a href="../about/">关于</a>
+
+      
+      
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      
+    </nav>
     
     
       <form class="md-header__option" data-md-component="palette">
@@ -165,79 +171,125 @@
           
 <div class="md-content paper-shell" data-md-component="content">
   
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-topics" id="paper-content">
   <header class="paper-page-heading"><h1>专题</h1></header>
   
   <section class="paper-topic" aria-labelledby="topic-algorithms">
-    <h2 id="topic-algorithms"><a href="algorithms/">算法与题解</a><span>29 篇</span></h2>
-    <p>从基础算法到竞赛题解，记录思路、推导与实现。</p>
-    <nav class="paper-links" aria-label="算法与题解的分类与系列">
+    <h2 id="topic-algorithms">
+      <a href="algorithms/">算法与题解<span>29 篇 <span aria-hidden="true">→</span></span></a>
+    </h2>
+    <p>从基础算法到比赛题解，记下思路与实现。</p>
+    
+
+
+
+<dl class="paper-directory">
+  
+    <dt>分类</dt>
+    <dd class="paper-links">
       
-        <a href="../algo/">算法笔记</a><a href="../solutions/">题解</a>
+        <a href="../algo/">算法笔记<small>21 篇</small></a>
       
+        <a href="../solutions/">题解<small>8 篇</small></a>
       
-        <a href="algorithms/#group-1">数据结构</a>
+    </dd>
+  
+  
+    <dt>系列</dt>
+    <dd class="paper-links">
       
-        <a href="algorithms/#group-2">数论</a>
+        <a href="algorithms/#fundamentals">基础算法</a>
       
-        
+        <a href="algorithms/#data-structures">数据结构</a>
       
-        <a href="algorithms/#group-4">基础算法</a>
+        <a href="algorithms/#number-theory">数论</a>
       
-        <a href="algorithms/#group-5">图论</a>
+        <a href="algorithms/#graphs">图论</a>
       
-        <a href="algorithms/#group-6">动态规划</a>
+        <a href="algorithms/#dynamic-programming">动态规划</a>
       
-      <a href="algorithms/">全部 <span aria-hidden="true">→</span></a>
-    </nav>
+    </dd>
+  
+</dl>
+
+
   </section>
   
   <section class="paper-topic" aria-labelledby="topic-cs">
-    <h2 id="topic-cs"><a href="cs/">CS 自学</a><span>9 篇</span></h2>
-    <p>沿着课程和书籍，慢慢建立对计算机的理解。</p>
-    <nav class="paper-links" aria-label="CS 自学的分类与系列">
+    <h2 id="topic-cs">
+      <a href="cs/">CS 自学<span>9 篇 <span aria-hidden="true">→</span></span></a>
+    </h2>
+    <p>系统、网络、C++ 和数据库的自学笔记。</p>
+    
+
+
+
+<dl class="paper-directory">
+  
+  
+    <dt>课程</dt>
+    <dd class="paper-links">
       
+        <a href="cs/#csapp">CSAPP</a>
       
-        <a href="cs/#group-1">CSAPP</a>
+        <a href="cs/#cs168">CS 168</a>
       
-        <a href="cs/#group-2">CS 168</a>
+        <a href="cs/#cs106l">CS106L</a>
       
-        <a href="cs/#group-3">CMU 15-445</a>
+        <a href="cs/#cmu-15-445">CMU 15-445</a>
       
-        <a href="cs/#group-4">CS106L</a>
-      
-      <a href="cs/">全部 <span aria-hidden="true">→</span></a>
-    </nav>
+    </dd>
+  
+</dl>
+
+
   </section>
   
   <section class="paper-topic" aria-labelledby="topic-technology">
-    <h2 id="topic-technology"><a href="technology/">技术实践</a><span>6 篇</span></h2>
-    <p>工具、开发与折腾，把学到的东西用起来。</p>
-    <nav class="paper-links" aria-label="技术实践的分类与系列">
-      
-      
-        
-      
-      <a href="technology/">全部 <span aria-hidden="true">→</span></a>
-    </nav>
+    <h2 id="topic-technology">
+      <a href="technology/">技术实践<span>6 篇 <span aria-hidden="true">→</span></span></a>
+    </h2>
+    <p>从搭博客到写 CMake，记录折腾工具的过程。</p>
+    
+
+
+
+
   </section>
   
   <section class="paper-topic" aria-labelledby="topic-life">
-    <h2 id="topic-life"><a href="life/">随笔与看法</a><span>26 篇</span></h2>
-    <p>记录生活中的片段，也留下还在生长的想法。</p>
-    <nav class="paper-links" aria-label="随笔与看法的分类与系列">
+    <h2 id="topic-life">
+      <a href="life/">随笔与看法<span>26 篇 <span aria-hidden="true">→</span></span></a>
+    </h2>
+    <p>大学生活的片段，还有写给自己的周记。</p>
+    
+
+
+
+<dl class="paper-directory">
+  
+    <dt>分类</dt>
+    <dd class="paper-links">
       
-        <a href="../views/">看法</a><a href="../blog/">生活随笔</a>
+        <a href="../views/">看法<small>9 篇</small></a>
       
+        <a href="../blog/">生活随笔<small>17 篇</small></a>
       
-        
+    </dd>
+  
+  
+    <dt>系列</dt>
+    <dd class="paper-links">
       
-        <a href="life/#group-2">学期与杂谈</a>
+        <a href="life/#reflections">学期与杂谈</a>
       
-        <a href="life/#group-3">周记</a>
+        <a href="life/#weekly">周记</a>
       
-      <a href="life/">全部 <span aria-hidden="true">→</span></a>
-    </nav>
+    </dd>
+  
+</dl>
+
+
   </section>
   
 </div>
@@ -367,9 +419,9 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../javascripts/paper.3c32c311d1ab.js"></script>
+        <script src="../javascripts/paper.fb510f58b22f.js"></script>
       
-        <script src="../javascripts/search.0b1b434088a8.js"></script>
+        <script src="../javascripts/search.5cc302aa9f0e.js"></script>
       
     
   </body>
