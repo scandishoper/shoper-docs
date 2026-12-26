@@ -1,0 +1,369 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="把一个 C 程序交给计算机，它怎样存下数字、执行指令，又怎样找到一块内存？我把第二、三、四章和虚拟内存的笔记按这条线放在一起。">
+      
+      
+        <meta name="author" content="shoper">
+      
+      
+        <link rel="canonical" href="https://blog.shoper.work/courses/csapp/">
+      
+      
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../assets/shoper-icon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CSAPP · 深入理解计算机系统 - shoper</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+  
+  <script>
+    try { window.localStorage.getItem("paper:size"); }
+    catch {
+      window.__md_get = () => null;
+      window.__md_set = () => {};
+    }
+  </script>
+  
+  
+    
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-8JQ8PJF435"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-8JQ8PJF435",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-8JQ8PJF435",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+
+    
+  
+  
+  
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="CSAPP · 深入理解计算机系统">
+  <meta property="og:description" content="把一个 C 程序交给计算机，它怎样存下数字、执行指令，又怎样找到一块内存？我把第二、三、四章和虚拟内存的笔记按这条线放在一起。">
+  <meta property="og:url" content="https://blog.shoper.work/courses/csapp/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#csapp" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+<header class="md-header paper-header" data-md-component="header">
+  <div class="md-header__inner">
+    
+    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
+      <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
+    </a>
+    
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    <nav class="paper-nav" aria-label="主导航">
+      
+  <a href="../../topics/" aria-current="location">专题</a>
+  <a href="../../archive/">归档</a>
+  <a href="../../about/">关于</a>
+
+      
+      
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" hidden data-paper-search>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
+      </button>
+      
+    </nav>
+    
+    
+      <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M20.7 14.3A9.12 9.12 0 0 1 9.8 3.4a9.05 9.05 0 1 0 10.9 10.9Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l.7.7m12.6 12.6.7.7M5 19l.7-.7M18.3 5.7 19 5"/></svg>
+      </label>
+    
+  
+</form>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <dialog class="paper-search" id="paper-search" aria-label="搜索文章"
+        data-index="../../search/search_index.json" data-base="../..">
+  <form class="paper-search-form" role="search">
+    <span class="md-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span>
+    <input type="text" name="query" aria-label="搜索" aria-controls="paper-search-results"
+           placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off"
+           spellcheck="false" enterkeyhint="search" maxlength="160" autofocus>
+    <button type="reset" class="md-icon" aria-label="清空当前内容" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button>
+    <button type="button" class="md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </form>
+  <div class="paper-search-meta">
+    <span role="status" aria-live="polite" aria-atomic="true">输入关键词搜索文章</span>
+    <button type="button" data-paper-search-retry hidden>重试</button>
+  </div>
+  <ol id="paper-search-results" aria-label="搜索结果"></ol>
+</dialog>
+  </div>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+<div class="md-content paper-shell" data-md-component="content">
+  
+<div class="paper-index paper-course" id="paper-content" data-course>
+  <header class="paper-page-heading">
+    <nav class="paper-trail" aria-label="课程位置">
+      <a href="../../topics/">专题</a>
+      <span aria-hidden="true">/</span>
+      <a href="../../topics/cs/#csapp">CS 自学</a>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
+    </nav>
+    <h1 id="csapp">CSAPP · 深入理解计算机系统<a class="headerlink" href="#csapp" title="此章节的链接">&para;</a></h1>
+<p>把一个 C 程序交给计算机，它怎样存下数字、执行指令，又怎样找到一块内存？我把第二、三、四章和虚拟内存的笔记按这条线放在一起。</p>
+<p class="paper-course-links"><a href="https://csapp.cs.cmu.edu/3e/home.html">教材主页</a> <a href="https://csapp.cs.cmu.edu/3e/labs.html">配套实验</a></p>
+  </header>
+  <section aria-labelledby="route-title">
+    <div class="paper-route-head">
+      <h2 id="route-title">复习路线</h2>
+      <span data-course-summary>4 篇笔记</span>
+    </div>
+    <ol class="paper-route" role="list">
+      
+        <li data-entry="csdiy/p34/">
+          <a href="../../csdiy/p34/">
+            <span class="paper-route-number" aria-hidden="true">1</span>
+            <div>
+              <h3>CSAPP 第二章 · 信息的表示与处理</h3>
+              <p>同一串比特，换一个类型来读，数值会怎样变？</p>
+              <div class="paper-route-meta"><time datetime="2025-05-17">2025.05.17</time><span data-read-label hidden></span></div>
+            </div>
+          </a>
+        </li>
+      
+        <li data-entry="csdiy/p55/">
+          <a href="../../csdiy/p55/">
+            <span class="paper-route-number" aria-hidden="true">2</span>
+            <div>
+              <h3>CSAPP 第三章 · 程序的机器级表示（x86-64）</h3>
+              <p>一次函数调用，参数和返回地址分别放在哪里？</p>
+              <div class="paper-route-meta"><time datetime="2026-02-17">2026.02.17</time><span data-read-label hidden></span></div>
+            </div>
+          </a>
+        </li>
+      
+        <li data-entry="csdiy/p66/">
+          <a href="../../csdiy/p66/">
+            <span class="paper-route-number" aria-hidden="true">3</span>
+            <div>
+              <h3>CSAPP 第四章 · Y86-64 处理器体系结构</h3>
+              <p>相邻指令依赖同一个寄存器时，什么时候必须暂停流水线？</p>
+              <div class="paper-route-meta"><time datetime="2026-07-28">2026.07.28</time><span data-read-label hidden></span></div>
+            </div>
+          </a>
+        </li>
+      
+        <li data-entry="csdiy/p70/">
+          <a href="../../csdiy/p70/">
+            <span class="paper-route-number" aria-hidden="true">4</span>
+            <div>
+              <h3>从 p[5000] 到 free(buf)，重读虚拟内存七讲</h3>
+              <p>撤销文件映射之后，为什么还能打印复制出来的 16 个字节？</p>
+              <div class="paper-route-meta"><time datetime="2026-12-14">2026.12.14</time><span data-read-label hidden></span></div>
+            </div>
+          </a>
+        </li>
+      
+    </ol>
+  </section>
+  <nav class="paper-index-links" aria-label="其他课程">
+    <a href="../../topics/cs/">← 全部 CS 笔记</a>
+    <a href="../cs168/">CS 168</a><a href="../cs106l/">CS106L</a><a href="../cmu-15-445/">CMU 15-445</a>
+  </nav>
+</div>
+
+</div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <div role="group" aria-label="站内导航">
+      <a href="../..">首页</a>
+      <a href="../../topics/">专题</a>
+      <a href="../../archive/">归档</a>
+      <a href="../../about/">关于</a>
+      <button type="button" aria-haspopup="dialog" aria-controls="paper-search" hidden data-paper-search>搜索</button>
+    </div>
+    <div role="group" aria-label="交流与订阅">
+      <a href="../../link/">友链</a>
+      <a href="../../comments/">留言</a>
+      <a href="https://github.com/scandishoper">GitHub</a>
+      <a href="../../feed_rss_created.xml">RSS</a>
+      <button type="button" aria-haspopup="dialog" aria-controls="__consent" data-paper-privacy hidden>隐私偏好</button>
+    </div>
+  </nav>
+  
+    <div class="paper-consent-prompt" hidden>
+      <span>允许用 Google Analytics 统计访问量吗？</span>
+      <div>
+        <button type="button" data-analytics-choice="no">拒绝</button>
+        <button type="button" data-analytics-choice="yes">允许</button>
+      </div>
+    </div>
+    <p class="paper-privacy-result" role="status"></p>
+    <noscript>浏览器关闭了脚本，本站不会加载访问统计。</noscript>
+  
+</footer>
+
+  <dialog id="__consent" class="paper-privacy" aria-labelledby="privacy-title" data-property="G-8JQ8PJF435">
+    <form>
+      <div class="paper-privacy-heading">
+        <h2 id="privacy-title">隐私偏好</h2>
+        <button type="button" aria-label="关闭隐私偏好" data-privacy-close autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <label><input type="checkbox" id="__settings" name="analytics" aria-describedby="analytics-help">允许访问统计</label>
+      <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
+      <h3>GitHub 讨论区</h3>
+      <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
+      <div class="paper-privacy-actions">
+        <button type="button" data-analytics-choice="no">拒绝统计</button>
+        <button type="submit">保存偏好</button>
+      </div>
+    </form>
+  </dialog>
+
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
+      
+        <script src="../../javascripts/paper.6e0d96acde77.js"></script>
+      
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
+      
+    
+  
+  
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
+  
+
+  </body>
+</html>

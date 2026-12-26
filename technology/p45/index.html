@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+        <meta name="description" content="记录旧博客两次发布失败。第一次排查校园网中的 SSH 连接，第二次在连接正常后继续检查 Hexo 的本地缓存。">
       
       
         <meta name="author" content="shoper">
@@ -27,7 +27,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <link rel="icon" href="../../assets/shoper-icon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     <title>校园网下发布博客的报错与解决办法 · shoper</title>
@@ -48,7 +48,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.7243f6ced9f0.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,6 +69,29 @@
   
 
     
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="校园网下发布博客的报错与解决办法">
+  <meta property="og:description" content="记录旧博客两次发布失败。第一次排查校园网中的 SSH 连接，第二次在连接正常后继续检查 Hexo 的本地缓存。">
+  <meta property="og:url" content="https://blog.shoper.work/technology/p45/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta property="article:published_time" content="2025-02-23">
+    <meta property="article:modified_time" content="2025-04-08">
+    <meta property="article:section" content="技术实践">
+  
+
+
   </head>
   
   
@@ -224,6 +247,11 @@
         <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
       
       <button type="button" class="paper-restore">恢复默认设置</button>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
     </div>
   </details>
 </div>
@@ -270,6 +298,9 @@
   <ol id="paper-search-results" aria-label="搜索结果"></ol>
 </dialog>
   </div>
+  
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -292,6 +323,7 @@
               
             </nav>
             <h1>校园网下发布博客的报错与解决办法</h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="2025-02-23">2025.02.23</time>
               
@@ -300,6 +332,25 @@
                 <span>共 7 行</span>
               
             </div>
+            
+  <div class="paper-reading-actions" data-article-key="technology/p45/" data-title="校园网下发布博客的报错与解决办法">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+
+            </div>
+            
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+
             
               <aside class="paper-notice" aria-label="阅读提示">
                 <span>更新于 <time datetime="2025-04-08">2025.04.08</time></span>
@@ -315,13 +366,13 @@
           <div class="paper-body">
             <p>由于 24 号正式开学，我在昨天晚上返校，从福建到湖北武汉，本一切顺利，但今天突然发现我的博客竟然上传博文的时候报错了？！！原因竟然是因为学校的防火墙阻断了我与 github 的 ssh，以下就是今天解决过程。</p>
 <h2 id="_1">上传博文时出现如下图报错<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<p><img src="https://i.postimg.cc/90tqLg10/2025-02-23-172146.png">
+<p><img alt="Hexo 发布时终端报告无法连接 GitHub 仓库" decoding="async" height="216" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/hexo-deploy-error.png" srcset="../../assets/preview/1e155a85959a5b8d-720.webp 720w, ../../assets/preview/830c10e17b63a919-1280.webp 1280w" width="1280"/>
 在官网的常见报错中并没有找到对应的解决方法，之后上网查询得知：如果是在公司或学校网络，可能会存在防火墙或代理限制，阻止了 SSH 连接。
 于是我在git bash中输入
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
 </span></code></pre></div>
 出现报错如图所示
-<img src="https://i.postimg.cc/bJLhLQk8/2025-02-23-220734.png">
+<img alt="测试 GitHub SSH 时终端显示端口 22 连接失败" decoding="async" height="124" loading="lazy" src="../../assets/hexo-ssh-test.png" width="724"/>
 错误表明 SSH 连接被拒绝，通常是由于网络问题或 SSH 配置问题导致的。
 这里更符合防火墙或代理限制，阻止了 SSH 连接（端口 22）的猜想。
 于是开始尝试解决这个问题。</p>
@@ -342,12 +393,12 @@
 <p>然后应该就会连接正常啦，再重新上传博文应该就不会报错了</p>
 <h2 id="202548">2025.4.8<a class="headerlink" href="#202548" title="此章节的链接">&para;</a></h2>
 <p>今天我的博客上传文章时再次出现同上的报错
-<img src="https://i.postimg.cc/90tqLg10/2025-02-23-172146.png">
+<img alt="四月补充记录中再次出现的部署错误" decoding="async" height="216" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/hexo-deploy-error.png" srcset="../../assets/preview/1e155a85959a5b8d-720.webp 720w, ../../assets/preview/830c10e17b63a919-1280.webp 1280w" width="1280"/>
 于是我再次在 git bash 中输入</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
 </span></code></pre></div>
 <p>出现反馈如图所示
-<img alt="s" src="../../assets/11.png" />
+<img alt="SSH 测试返回 GitHub 身份验证成功" decoding="async" height="156" loading="lazy" src="../../assets/11.png" width="907"/>
 这表明 SSH 连接正常</p>
 <p>最后发现原因只是 修改删除大量内容文件，却长时间没有清除 Hexo 缓存和旧文件 导致的</p>
 <p>只需输入如下代码 即可解决</p>
@@ -357,6 +408,11 @@
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/technology/">技术实践</a>
             
+            
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
@@ -442,7 +498,8 @@
       <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
       <h3>GitHub 讨论区</h3>
       <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
-      <p>选择保存在此浏览器，可随时修改。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
       <div class="paper-privacy-actions">
         <button type="button" data-analytics-choice="no">拒绝统计</button>
         <button type="submit">保存偏好</button>
@@ -468,17 +525,20 @@
       
         <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
       
-        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      
         <script src="../../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../../javascripts/search.36e78fc3745f.js"></script>
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
       
     
   
+  
+    <script src="../../javascripts/gallery.0f7e30569deb.js"></script>
+  
+  
     <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
   
 
   </body>

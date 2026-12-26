@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+        <meta name="description" content="我在 Windows 上搭建旧博客的全过程，记录 Hexo 初始化、本地预览、GitHub 仓库、Cloudflare Pages 部署和主题配置。">
       
       
         <meta name="author" content="shoper">
@@ -27,7 +27,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <link rel="icon" href="../../assets/shoper-icon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     <title>Hexo 博客搭建笔记 · shoper</title>
@@ -48,7 +48,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.7243f6ced9f0.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,6 +69,29 @@
   
 
     
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="Hexo 博客搭建笔记">
+  <meta property="og:description" content="我在 Windows 上搭建旧博客的全过程，记录 Hexo 初始化、本地预览、GitHub 仓库、Cloudflare Pages 部署和主题配置。">
+  <meta property="og:url" content="https://blog.shoper.work/technology/p44/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta property="article:published_time" content="2025-05-02">
+    
+    <meta property="article:section" content="技术实践">
+  
+
+
   </head>
   
   
@@ -420,6 +443,11 @@
         <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
       
       <button type="button" class="paper-restore">恢复默认设置</button>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
     </div>
   </details>
 </div>
@@ -466,6 +494,9 @@
   <ol id="paper-search-results" aria-label="搜索结果"></ol>
 </dialog>
   </div>
+  
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -488,6 +519,7 @@
               
             </nav>
             <h1 id="0">Hexo 博客搭建笔记</h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="2025-05-02">2025.05.02</time>
               
@@ -496,6 +528,25 @@
                 <span>共 67 行</span>
               
             </div>
+            
+  <div class="paper-reading-actions" data-article-key="technology/p44/" data-title="Hexo 博客搭建笔记">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+
+            </div>
+            
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+
             
               <aside class="paper-notice" aria-label="阅读提示">
                 
@@ -521,7 +572,7 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>node<span class="w"> </span>-v
 </span></code></pre></div>
 <p>看到类似下面的版本信息，则说明安装成功。
-<img alt="111" src="/assets/1.png" /></p>
+<img alt="命令提示符显示已安装的 Node.js 版本" decoding="async" height="438" loading="lazy" src="../../assets/1.png" width="1119"/></p>
 <h3 id="22-git">2.2.安装 Git<a class="headerlink" href="#22-git" title="此章节的链接">&para;</a></h3>
 <p>1.打开 Git 官网，下载并安装和自己系统相配的 Git:<a href="https://git-scm.com/downloads">https://git-scm.com/downloads</a></p>
 <p>2.点击电脑 window 开始按钮，可以搜索到 Git CMD，Git Bash，Git GUI。（主要使用 Git Bash</p>
@@ -529,7 +580,7 @@
 <hr />
 <h2 id="3-git-github">3.配置 Git 密钥并连接至 Github<a class="headerlink" href="#3-git-github" title="此章节的链接">&para;</a></h2>
 <h3 id="31-git-bash">3.1 打开 Git Bash 如图<a class="headerlink" href="#31-git-bash" title="此章节的链接">&para;</a></h3>
-<p><img alt="111" src="/assets/111.png" /></p>
+<p><img alt="在 Windows 开始菜单中找到 Git Bash" decoding="async" height="717" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/111.png" srcset="../../assets/preview/7dc864d47240d123-720.webp 720w, ../../assets/preview/c251bf6cab2c65c5-766.webp 766w" width="766"/></p>
 <h3 id="32">3.2 配置用户名和邮箱<a class="headerlink" href="#32" title="此章节的链接">&para;</a></h3>
 <p>用户名和邮箱可以自己随便取（不用真实也许
 这里假设
@@ -543,24 +594,24 @@
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>git<span class="w"> </span>config<span class="w"> </span>-l
 </span></code></pre></div>
 <p>类似下图即配置成功
-<img alt="1111" src="/assets/1111.png" /></p>
+<img alt="在 Git 配置列表中核对用户名和邮箱" decoding="async" height="284" loading="lazy" src="../../assets/1111.png" width="575"/></p>
 <h3 id="33-github">3.3 配置公钥连接 Github<a class="headerlink" href="#33-github" title="此章节的链接">&para;</a></h3>
 <h4 id="331-ssh-github">3.3.1 执行以下命令生成 ssh 公钥，此公钥用于你的计算机连接 Github<a class="headerlink" href="#331-ssh-github" title="此章节的链接">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>ssh-keygen<span class="w"> </span>-t<span class="w"> </span>rsa<span class="w"> </span>-C<span class="w"> </span><span class="s2">"你的邮箱"</span>
 </span></code></pre></div>
 <p>提示 【Enter file in which to save the key】 直接一路回车即可。</p>
 <p>之后打开 C 盘下用户文件夹下的.ssh 的文件夹，会看到以下文件
-<img alt="11111" src="/assets/11111.png" />
+<img alt="用户目录下的 SSH 私钥文件和带 pub 后缀的公钥文件" decoding="async" height="369" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/11111.png" srcset="../../assets/preview/ac55b8205fada79a-720.webp 720w, ../../assets/preview/6bf68d7c9e615dab-935.webp 935w" width="935"/>
 用记事本打开上述图片中的公钥 【id_rsa.pub】，复制里面的内容，然后开始在 github 中配置 ssh 密钥。</p>
 <h4 id="332-ssh-key-github">3.3.2 将 SSH KEY 配置到 GitHub<a class="headerlink" href="#332-ssh-key-github" title="此章节的链接">&para;</a></h4>
 <p>进入 github，点击右上角头像 选择 【settings】，进入设置页后选择 【SSH and GPG keys】，名字随便起，公钥填到 【Key】 那一栏。如图
-<img alt="111111" src="/assets/111111.png" /></p>
+<img alt="在 GitHub 设置里添加 SSH 公钥的位置" decoding="async" height="654" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/111111.png" srcset="../../assets/preview/3e7cf205e5209b8b-720.webp 720w, ../../assets/preview/dc725be4dd51beec-1320.webp 1320w" width="1408"/></p>
 <h4 id="333">3.3.3 测试连接，输入以下命令<a class="headerlink" href="#333" title="此章节的链接">&para;</a></h4>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>ssh<span class="w"> </span>-T<span class="w"> </span>git@github.com
 </span></code></pre></div>
 <p>第一次连接会提示【Are you sure you want to continue connecting (yes/no/[fingerprint])?】，输入 yes 即可<br />
 如图即连接成功
-<img alt="1111111" src="/assets/1111111.png" /></p>
+<img alt="Git Bash 显示 GitHub 身份验证成功" decoding="async" height="127" loading="lazy" src="../../assets/1111111.png" width="773"/></p>
 <h3 id="ssh">如果是在公司或学校网络，可能会存在防火墙或代理限制，阻止了 SSH 连接。连接没有现实如图信息，则查看下面这篇博文尝试解决！！！<a class="headerlink" href="#ssh" title="此章节的链接">&para;</a></h3>
 <p><a href="../p45/">在学校内上传博文的解决办法</a></p>
 <hr />
@@ -568,34 +619,34 @@
 <h3 id="41-new-repositorygithubio">4.1 点击右上角的+按钮，选择 New repository，创建一个&lt;用户名&gt;.github.io 的仓库。<a class="headerlink" href="#41-new-repositorygithubio" title="此章节的链接">&para;</a></h3>
 <h3 id="42-githubio-githubio">4.2 仓库名字的格式必须为：【&lt;用户名&gt;.github.io】 (注意：前缀必须为用户名，此为预览博客需要，后期可修改仓库名)（不要忘记加.github.io<a class="headerlink" href="#42-githubio-githubio" title="此章节的链接">&para;</a></h3>
 <h3 id="43-public-creat-repository">4.3 可见性必须选择 【Public】 方便第一次部署检查问题，点击 Creat repository 进行创建即可<a class="headerlink" href="#43-public-creat-repository" title="此章节的链接">&para;</a></h3>
-<h2 id="_1"><img alt="2" src="/assets/2.png" /><a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
+<h2 id="_1"><img alt="在 GitHub 新建公开仓库时填写名称和选择可见性" decoding="async" height="924" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/2.png" srcset="../../assets/preview/953abe66f56b43b7-720.webp 720w, ../../assets/preview/c454f4b9e147fddc-1020.webp 1020w" width="1020"/><a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
 <hr />
 <h2 id="5-hexo">5.初始化 Hexo 博客<a class="headerlink" href="#5-hexo" title="此章节的链接">&para;</a></h2>
 <h3 id="51-dcollege-open-git-bash-here">5.1 创建一个文件夹来保存博客源码（我这里选的路径为 D:/college），在文件夹内右键鼠标，选择 【Open Git Bash here】<a class="headerlink" href="#51-dcollege-open-git-bash-here" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/22.png" /></p>
+<p><img alt="在博客目录的右键菜单中打开 Git Bash" decoding="async" height="736" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/22.png" srcset="../../assets/preview/76f71835d7b4f3ce-720.webp 720w, ../../assets/preview/b274a68b6bbae8bf-1179.webp 1179w" width="1179"/></p>
 <h3 id="52-git-bash-hexo">5.2 在【Git BASH】输入如下命令安装 Hexo<a class="headerlink" href="#52-git-bash-hexo" title="此章节的链接">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>hexo-cli<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>hexo<span class="w"> </span>-v
 </span></code></pre></div>
-<p><img alt="1111111" src="/assets/222.png" /></p>
+<p><img alt="终端中全局安装 Hexo 命令行工具" decoding="async" height="171" loading="lazy" src="../../assets/222.png" width="781"/></p>
 <h3 id="53-hexo-v">5.3 安装完后输入【hexo -v】验证是否安装成功。<a class="headerlink" href="#53-hexo-v" title="此章节的链接">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>hexo<span class="w"> </span>-v
 </span></code></pre></div>
-<p><img alt="1111111" src="/assets/2222.png" /></p>
+<p><img alt="查看 Hexo、Node.js 和相关组件的版本" decoding="async" height="614" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/2222.png" srcset="../../assets/preview/938289eb8564270b-720.webp 720w, ../../assets/preview/2e1217b909ce5011-809.webp 809w" width="809"/></p>
 <h3 id="54-hexo">5.4 初始化 Hexo 项目安装相关依赖。<a class="headerlink" href="#54-hexo" title="此章节的链接">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>hexo<span class="w"> </span>init<span class="w"> </span>“自己取文件名”
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nb">cd</span><span class="w"> </span>“上面取的文件名”
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>npm<span class="w"> </span>i
 </span></code></pre></div>
-<p><img alt="1111111" src="/assets/22222.png" /></p>
+<p><img alt="初始化博客目录并安装依赖的终端输出" decoding="async" height="319" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/22222.png" srcset="../../assets/preview/0f065c81180b1936-720.webp 720w, ../../assets/preview/1a81b4ccd4617ab9-874.webp 874w" width="874"/></p>
 <h3 id="55-college">5.5 初始化项目后，college 文件夹中 有如下结构：<a class="headerlink" href="#55-college" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/222222.png" /></p>
+<p><img alt="初始化后的博客目录、主题文件夹和站点配置文件" decoding="async" height="640" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/222222.png" srcset="../../assets/preview/ab2a1b913bf43ee8-720.webp 720w, ../../assets/preview/2dd4ec69bb2e6cd5-1133.webp 1133w" width="1133"/></p>
 <h3 id="56-hexo-cl-hexo-s">5.6 输入 【hexo cl &amp;&amp; hexo s】 启动项目<a class="headerlink" href="#56-hexo-cl-hexo-s" title="此章节的链接">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>hexo<span class="w"> </span>cl<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>hexo<span class="w"> </span>s
 </span></code></pre></div>
 <p>出现如图
-<img alt="1111111" src="/assets/3.png" /></p>
+<img alt="启动本地预览后终端给出的访问地址" decoding="async" height="104" loading="lazy" src="../../assets/3.png" width="919"/></p>
 <p>打开浏览器，输入地址：【http://localhost:4000/ 】 ，看到下面的效果，说明你的博客已经构建成功了。</p>
-<h2 id="_2"><img alt="1111111" src="/assets/2222222.png" /><a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
+<h2 id="_2"><img alt="浏览器显示 Hexo 默认主题的 Hello World 首页" decoding="async" height="966" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/2222222.png" srcset="../../assets/preview/ea703daa60255150-720.webp 720w, ../../assets/preview/45478fb93494cb07-1183.webp 1183w" width="1183"/><a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
 <hr />
 <h2 id="6-github-pages">6.将静态博客挂载到 GitHub Pages<a class="headerlink" href="#6-github-pages" title="此章节的链接">&para;</a></h2>
 <h3 id="61-hexo-deployer-git">6.1 安装 hexo-deployer-git<a class="headerlink" href="#61-hexo-deployer-git" title="此章节的链接">&para;</a></h3>
@@ -603,9 +654,9 @@
 </span></code></pre></div>
 <h3 id="62-_configyml">6.2 修改 _config.yml 文件<a class="headerlink" href="#62-_configyml" title="此章节的链接">&para;</a></h3>
 <p>在 college 目录下的_config.yml，就是整个 Hexo 框架的配置文件了。可以在里面修改大部分的配置。详细可参考官方的配置描述。
-<img alt="1111111" src="/assets/33.png" />
+<img alt="在项目根目录中找到站点配置文件 _config.yml" decoding="async" height="646" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/33.png" srcset="../../assets/preview/825b15216d328177-720.webp 720w, ../../assets/preview/8814e6d6c533cda9-1142.webp 1142w" width="1142"/>
 找到最后一行的配置如图
-<img alt="1111111" src="/assets/333.png" />
+<img alt="站点配置中尚未填写的 deploy 部分" decoding="async" height="375" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/333.png" srcset="../../assets/preview/4eaed6c94895f119-720.webp 720w, ../../assets/preview/9b74e508bc9d03fb-1007.webp 1007w" width="1007"/>
 修改它像下面代码这样的格式</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>deploy:
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span>type:<span class="w"> </span>git
@@ -614,9 +665,9 @@
 </span></code></pre></div>
 <p>然后将 repository 修改为你自己的 github 项目地址即可，还有分支要改为 main 代表主分支（注意缩进）。
 你自己的 github 项目地址在下面这里找
-<img alt="1111111" src="/assets/3333.png" />
+<img alt="在 GitHub 仓库的 Code 菜单复制 SSH 地址" decoding="async" height="1138" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/3333.png" srcset="../../assets/preview/4ca5236da4ad2b2f-720.webp 720w, ../../assets/3333.png 1187w" width="1187"/>
 总体类似下面这样
-<img alt="1111111" src="/assets/33333.png" /></p>
+<img alt="配置部署类型、仓库地址和 main 分支的示例" decoding="async" height="192" loading="lazy" src="../../assets/33333.png" width="831"/></p>
 <h3 id="63-githubhexo">6.3 修改好配置后，运行如下命令，将代码部署到 GitHub（Hexo 三连）。<a class="headerlink" href="#63-githubhexo" title="此章节的链接">&para;</a></h3>
 <p>（在 Git Bash 上用第一行那个命令，不要全部复制上去）</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>//<span class="w"> </span>Git<span class="w"> </span>BASH终端
@@ -628,19 +679,19 @@
 </span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>hexo<span class="w"> </span>cl<span class="p">;</span><span class="w"> </span>hexo<span class="w"> </span>g<span class="p">;</span><span class="w"> </span>hexo<span class="w"> </span>d
 </span></code></pre></div>
 <p>如果出现【Deploy done】，则说明部署成功了。
-<img alt="1111111" src="/assets/333333.png" /></p>
+<img alt="终端显示静态文件已推送到远端仓库" decoding="async" height="319" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/333333.png" srcset="../../assets/preview/7c87ac35c7aae9e2-720.webp 720w, ../../assets/333333.png 922w" width="922"/></p>
 <h3 id="httpscollegegithubio">稍等两分钟，打开浏览器访问：https://college.github.io （注意！这里要用你的仓库名字替换），这时候我们就可以看到博客内容了。<a class="headerlink" href="#httpscollegegithubio" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/3333333.png" /></p>
+<p><img alt="旧站首次上线时页面缺失主题样式的现象" decoding="async" height="994" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/3333333.png" srcset="../../assets/preview/aaeabcf0d8635f2d-720.webp 720w, ../../assets/preview/b8c1df6c3dc2b2a6-1320.webp 1320w" width="1548"/></p>
 <hr />
 <h2 id="7-cloudflare-pages">7.将静态博客挂载到 Cloudflare Pages<a class="headerlink" href="#7-cloudflare-pages" title="此章节的链接">&para;</a></h2>
 <h3 id="71-cloudflare-pages-workers-pages-pages-git">7.1 打开 Cloudflare Pages，在 【Workers 和 Pages】 中选择 【Pages】 的 【连接到 Git】 如图<a class="headerlink" href="#71-cloudflare-pages-workers-pages-pages-git" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/4.png" />
+<p><img alt="在 Cloudflare Pages 创建应用并连接 Git 仓库" decoding="async" height="1263" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/4.png" srcset="../../assets/preview/882e157dab0a3d8e-720.webp 720w, ../../assets/preview/1fc4c93ba2e92ce7-1320.webp 1320w" width="2417"/>
 然后选择 连接 Github，登录账号，选择你要部署的仓库
-<img alt="1111111" src="/assets/44.png" />
+<img alt="选择 GitHub 账号及博客仓库后开始配置" decoding="async" height="1034" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/44.png" srcset="../../assets/preview/64b90b6568ffeb4b-720.webp 720w, ../../assets/preview/08cb29507b13bf32-1159.webp 1159w" width="1159"/>
 点击保存并部署后等待部署完成即可。
-<img alt="1111111" src="/assets/444.png" />
+<img alt="确认构建和输出设置并保存部署" decoding="async" height="1133" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/444.png" srcset="../../assets/preview/b8da4940d34a6003-720.webp 720w, ../../assets/preview/5e47d598c9a23d91-1046.webp 1046w" width="1046"/>
 提示【成功！您的项目已部署到以下区域：全球】后，浏览器访问：https://college-github-io.pages.dev ，这时候我们就可以看到博客内容了。
-<img alt="1111111" src="/assets/4444.png" /></p>
+<img alt="部署成功后显示的 Pages 站点地址" decoding="async" height="1112" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/4444.png" srcset="../../assets/preview/2abc6882f74a45cd-720.webp 720w, ../../assets/preview/a01369a4449b2ebb-1195.webp 1195w" width="1195"/></p>
 <h3 id="githubioprivate">这时你也就可以将你的【&lt;用户名&gt;.github.io】的仓库设置为【Private】私库了（不改也行<a class="headerlink" href="#githubioprivate" title="此章节的链接">&para;</a></h3>
 <hr />
 <h2 id="8">8.至此 你已经拥有自己的博客网站，不过它还很丑陋，我们接下来可以下载主题来美化它<a class="headerlink" href="#8" title="此章节的链接">&para;</a></h2>
@@ -655,21 +706,21 @@
 </span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>git<span class="w"> </span>clone<span class="w"> </span>-b<span class="w"> </span>main<span class="w"> </span>https://github.com/anzhiyu-c/hexo-theme-anzhiyu.git<span class="w"> </span>themes/anzhiyu
 </span></code></pre></div>
 <p>如下图，即为下载成功
-<img alt="1111111" src="/assets/444444.png" /></p>
+<img alt="终端中把 NexT 主题下载到 themes 目录" decoding="async" height="158" loading="lazy" src="../../assets/444444.png" width="934"/></p>
 <h3 id="81-vscode-vscode">8.1 打开 vscode， 在 vscode 中打开项目文件夹<a class="headerlink" href="#81-vscode-vscode" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/44444.png" /></p>
-<p><img alt="1111111" src="/assets/4444444.png" /></p>
+<p><img alt="从 VS Code 文件菜单打开文件夹" decoding="async" height="1113" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/44444.png" srcset="../../assets/preview/92ee1ba14761dd0d-720.webp 720w, ../../assets/preview/b93f7cf5b2dad815-1320.webp 1320w" width="1688"/></p>
+<p><img alt="在 VS Code 资源管理器中查看博客目录结构" decoding="async" height="1028" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/4444444.png" srcset="../../assets/preview/79764f33e443945b-720.webp 720w, ../../assets/preview/0bdec9ab9cfc2c5e-1319.webp 1319w" width="1319"/></p>
 <h3 id="82-vscode">8.2 新建终端，以后直接在 vscode 上运行命令<a class="headerlink" href="#82-vscode" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/5.png" /></p>
+<p><img alt="从终端菜单新建集成终端" decoding="async" height="783" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/5.png" srcset="../../assets/preview/a5613865f900c963-720.webp 720w, ../../assets/preview/e8db3f71bf0f4a55-1170.webp 1170w" width="1170"/></p>
 <h3 id="83-pug-stylus">8.3 第一次使用需要安装 pug 以及 stylus 的渲染器<a class="headerlink" href="#83-pug-stylus" title="此章节的链接">&para;</a></h3>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>npm<span class="w"> </span>install<span class="w"> </span>hexo-renderer-pug<span class="w"> </span>hexo-renderer-stylus<span class="w"> </span>--save
 </span></code></pre></div>
 <h3 id="84-_configyml-nextanzhiyu">8.4 打开_config.yml 文件，修改主题为【next】或者【anzhiyu】<a class="headerlink" href="#84-_configyml-nextanzhiyu" title="此章节的链接">&para;</a></h3>
-<p><img alt="1111111" src="/assets/55.png" /></p>
+<p><img alt="把站点配置中的主题切换为 NexT" decoding="async" height="985" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/55.png" srcset="../../assets/preview/b536d2539ec2b1f2-720.webp 720w, ../../assets/preview/d8c0e2429b714bc3-1320.webp 1320w" width="2204"/></p>
 <h3 id="85">8.5 覆盖配置<a class="headerlink" href="#85" title="此章节的链接">&para;</a></h3>
 <p>手动将【/themes/next/_config.yml】或者【/themes/anzhiyu/_config.yml】复制到根目录下并重命名为【_config.next.yml】或者【_config.anzhiyu.yml】即可。
 如图
-<img alt="1111111" src="/assets/555.png" /></p>
+<img alt="在 themes 目录下找到主题配置文件并复制" decoding="async" height="864" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/555.png" srcset="../../assets/preview/1b6036bf0a7d3357-720.webp 720w, ../../assets/preview/63fd77ae0b56290b-784.webp 784w" width="784"/></p>
 <hr />
 <h2 id="9">9.平时编辑博客和博文的一些基本操作<a class="headerlink" href="#9" title="此章节的链接">&para;</a></h2>
 <h3 id="91">9.1 每次在编译器上的修改，在网站上是不能同步的，你需要在每次修改后通过下面命令上传，才能反馈给网站产生变化<a class="headerlink" href="#91" title="此章节的链接">&para;</a></h3>
@@ -723,7 +774,7 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
 <h3 id="94">9.4 当然，主题还有许多功能，可以自行查看主题官方网站（直接搜索就行<a class="headerlink" href="#94" title="此章节的链接">&para;</a></h3>
 <h3 id="95">9.5 平时我个人更改博客的一些小技巧<a class="headerlink" href="#95" title="此章节的链接">&para;</a></h3>
 <p>首先打开网站，按键盘【f12】，点击如图红色框框的东西</p>
-<p><img alt="1111111" src="/assets/66.png" /></p>
+<p><img alt="浏览器开发者工具与旧博客页面的对照" decoding="async" height="773" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/66.png" srcset="../../assets/preview/b50b4f3e7cf0a4d8-720.webp 720w, ../../assets/preview/f9b044e7cc298921-1253.webp 1253w" width="1253"/></p>
 <p>然后再用鼠标对准网页中的元素，比如对准某张图片位置，既可以得到定义所选图片的代码，复制这些代码的部分关键词，然后再回到 vscode 的环境主题文件【_config.next.yml】或者【_config.anzhiyu.yml】中，按 ctrl+f，打开搜索功能，粘贴上刚才的代码关键词，就可以直接修改选中元素</p>
 <hr />
 <h2 id="ai">至此！彻底结束喽，以上教程我自己实现的时候是零基础！并不需要任何高端的技能，一开始面对晦涩的名词多有不解，不过没事！我们目的本来就不是要学会它的原理，只是搭建一个较为自由的个人平台，方便自己记录些东西。刚开始可能会出现许多问题，遇到问题可以多问问 ai 详细描述你的困境，一般都能解决（我就是这样子。。。<a class="headerlink" href="#ai" title="此章节的链接">&para;</a></h2>
@@ -731,6 +782,11 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/technology/">技术实践</a>
             
+            
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
@@ -846,7 +902,8 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
       <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
       <h3>GitHub 讨论区</h3>
       <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
-      <p>选择保存在此浏览器，可随时修改。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
       <div class="paper-privacy-actions">
         <button type="button" data-analytics-choice="no">拒绝统计</button>
         <button type="submit">保存偏好</button>
@@ -872,17 +929,20 @@ post.md 模版，仅供参考（建议直接全部复制到 post.md 文件中</p
       
         <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
       
-        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      
         <script src="../../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../../javascripts/search.36e78fc3745f.js"></script>
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
       
     
   
+  
+    <script src="../../javascripts/gallery.0f7e30569deb.js"></script>
+  
+  
     <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
   
 
   </body>

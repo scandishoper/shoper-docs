@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+        <meta name="description" content="从隔板法的分配问题讲起，整理错排、卡特兰数和斯特林数分别对应的计数模型。">
       
       
         <meta name="author" content="shoper">
@@ -27,7 +27,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <link rel="icon" href="../../assets/shoper-icon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     <title>组合数学与经典计数模型 · shoper</title>
@@ -48,7 +48,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.7243f6ced9f0.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,6 +69,29 @@
   
 
     
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="组合数学与经典计数模型">
+  <meta property="og:description" content="从隔板法的分配问题讲起，整理错排、卡特兰数和斯特林数分别对应的计数模型。">
+  <meta property="og:url" content="https://blog.shoper.work/algo/p57/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta property="article:published_time" content="2026-02-17">
+    
+    <meta property="article:section" content="算法与题解">
+  
+
+
   </head>
   
   
@@ -240,6 +263,11 @@
       </fieldset>
       
       <button type="button" class="paper-restore">恢复默认设置</button>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
     </div>
   </details>
 </div>
@@ -286,6 +314,9 @@
   <ol id="paper-search-results" aria-label="搜索结果"></ol>
 </dialog>
   </div>
+  
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -319,6 +350,7 @@
               
             </nav>
             <h1>组合数学与经典计数模型</h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="2026-02-17">2026.02.17</time>
               
@@ -326,40 +358,80 @@
               
             </div>
             
+  <div class="paper-reading-actions" data-article-key="algo/p57/" data-title="组合数学与经典计数模型">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+
+            </div>
+            
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+
+            
             
             
           </header>
           <div class="paper-body">
             <h2 id="stars-and-bars">隔板法（Stars and Bars）：分配/拆分的万能工具<a class="headerlink" href="#stars-and-bars" title="此章节的链接">&para;</a></h2>
 <ul>
-<li>非负整数解个数：</li>
-</ul>
-<p>$<span class="arithmatex">\(x_1+\cdots+x_m = n,\ x_i\ge 0 \Rightarrow \binom{n+m-1}{m-1}\)</span>$</p>
-<ul>
-<li>正整数解个数：</li>
-</ul>
-<p>$<span class="arithmatex">\(x_1+\cdots+x_m = n,\ x_i\ge 1 \Rightarrow \binom{n-1}{m-1}\)</span>$</p>
-<ul>
-<li>上界约束（<span class="arithmatex">\(x_i\le b_i\)</span>）通常结合<strong>容斥</strong>：先不管上界用隔板法计数，再对超界变量做减法计数。</li>
+<li>
+<p>非负整数解个数：</p>
+<div class="arithmatex">\[
+\begin{gathered}
+x_1+\cdots+x_m = n,\ x_i\ge 0\\
+\Rightarrow \binom{n+m-1}{m-1}
+\end{gathered}
+\]</div>
+</li>
+<li>
+<p>正整数解个数：</p>
+<div class="arithmatex">\[
+\begin{gathered}
+x_1+\cdots+x_m = n,\ x_i\ge 1\\
+\Rightarrow \binom{n-1}{m-1}
+\end{gathered}
+\]</div>
+</li>
+<li>
+<p>上界约束（<span class="arithmatex">\(x_i\le b_i\)</span>）通常结合<strong>容斥</strong>：先不管上界用隔板法计数，再对超界变量做减法计数。</p>
+</li>
 </ul>
 <h2 id="_1">经典数列与标准计数模型（经常直接套）<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
 <h3 id="41-derangement">4.1 错排（Derangement）<a class="headerlink" href="#41-derangement" title="此章节的链接">&para;</a></h3>
 <ul>
-<li><span class="arithmatex">\(D_n\)</span>：没有元素在原位的排列数</li>
-</ul>
-<p>$<span class="arithmatex">\(D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}\)</span>$</p>
-<ul>
-<li>递推：$<span class="arithmatex">\(D_n=(n-1)(D_{n-1}+D_{n-2})\)</span>$</li>
+<li>
+<p><span class="arithmatex">\(D_n\)</span>：没有元素在原位的排列数</p>
+<div class="arithmatex">\[
+D_n = n!\sum_{k=0}^n \frac{(-1)^k}{k!}
+\]</div>
+</li>
+<li>
+<p>递推：</p>
+<div class="arithmatex">\[
+D_n=(n-1)(D_{n-1}+D_{n-2})
+\]</div>
+</li>
 </ul>
 <h3 id="42-catalan">4.2 卡特兰数（Catalan）<a class="headerlink" href="#42-catalan" title="此章节的链接">&para;</a></h3>
 <p>常见场景：合法括号序列、栈序列、二叉树形状、路径不越界等</p>
 <ul>
-<li>定义：</li>
-</ul>
-<p>$<span class="arithmatex">\(C_n=\frac{1}{n+1}\binom{2n}{n}\)</span>$</p>
-<ul>
 <li>
-<p><span class="arithmatex">\(1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796, ...\)</span></p>
+<p>定义：</p>
+<div class="arithmatex">\[
+C_n=\frac{1}{n+1}\binom{2n}{n}
+\]</div>
+<ul>
+<li><span class="arithmatex">\(1, 1, 2, 5, 14, 42,\)</span> <span class="arithmatex">\(132, 429, 1430,\)</span> <span class="arithmatex">\(4862, 16796, \ldots\)</span></li>
+</ul>
 </li>
 <li>
 <p>变体（Ballot/Reflection）：路径计数常用“反射法”得到不越界的组合数差。</p>
@@ -367,17 +439,26 @@
 </ul>
 <h3 id="43-stirling">4.3 斯特林数（Stirling）<a class="headerlink" href="#43-stirling" title="此章节的链接">&para;</a></h3>
 <ul>
-<li>第二类 <span class="arithmatex">\(S(n,k)\)</span>：把 <span class="arithmatex">\(n\)</span> 个元素分成 <span class="arithmatex">\(k\)</span> 个<strong>非空无标号</strong>集合</li>
-</ul>
-<p>$<span class="arithmatex">\(S(n,k)=S(n-1,k-1)+kS(n-1,k)\)</span>$</p>
-<p>常用于“划分成 k 组”的题。</p>
-<ul>
-<li>第一类（有符号/无符号）与“排列的环结构”相关：把排列分成 kkk 个循环。</li>
+<li>
+<p>第二类 <span class="arithmatex">\(S(n,k)\)</span>：把 <span class="arithmatex">\(n\)</span> 个元素分成 <span class="arithmatex">\(k\)</span> 个<strong>非空无标号</strong>集合</p>
+<div class="arithmatex">\[
+S(n,k)=S(n-1,k-1)+kS(n-1,k)
+\]</div>
+<p>常用于“划分成 <span class="arithmatex">\(k\)</span> 组”的题。</p>
+</li>
+<li>
+<p>第一类（有符号/无符号）与“排列的环结构”相关：把排列分成 <span class="arithmatex">\(k\)</span> 个循环。</p>
+</li>
 </ul>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>
             <a href="../">算法笔记</a>
+            
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
@@ -463,7 +544,8 @@
       <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
       <h3>GitHub 讨论区</h3>
       <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
-      <p>选择保存在此浏览器，可随时修改。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
       <div class="paper-privacy-actions">
         <button type="button" data-analytics-choice="no">拒绝统计</button>
         <button type="submit">保存偏好</button>
@@ -489,17 +571,21 @@
       
         <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
       
-        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      
         <script src="../../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../../javascripts/search.36e78fc3745f.js"></script>
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
       
     
   
+    <script src="../../assets/javascripts/mathjax.0596488ee50a.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
+  
+  
     <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
   
 
   </body>

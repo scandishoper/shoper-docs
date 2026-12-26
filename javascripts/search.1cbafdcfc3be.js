@@ -232,7 +232,7 @@
 
   document.addEventListener("keydown", event => {
     if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
-        document.querySelector(".paper-code-view[open], .paper-privacy[open]")) return;
+        document.querySelector(".paper-code-view[open], .paper-privacy[open], .paper-photo[open]")) return;
     if (!dialog.open) {
       if (!["/", "s", "f"].includes(event.key) ||
           event.target.isContentEditable || event.target.matches("textarea, select, input:not([type=radio], [type=checkbox])")) return;
@@ -253,7 +253,7 @@
 
   if (params.has("h")) {
     const terms = patterns(params.get("h").slice(0, 160));
-    if (terms.length) highlight(document.querySelector(".paper-body"), new RegExp(terms.map(t => t.source).join("|"), "giu"));
+    if (terms.length) highlight(document.querySelector(".paper-body, .paper-course"), new RegExp(terms.map(t => t.source).join("|"), "giu"));
   }
   if (params.has("q") && !document.querySelector(".paper-privacy[open]")) {
     query.value = params.get("q").slice(0, 160);

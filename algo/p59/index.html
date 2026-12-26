@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+        <meta name="description" content="从求最大公约数的递推式出发，沿递归过程回代，理解扩展欧几里得算法怎样同时求出等式两边的系数。">
       
       
         <meta name="author" content="shoper">
@@ -27,7 +27,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <link rel="icon" href="../../assets/shoper-icon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     <title>扩展欧几里得 · shoper</title>
@@ -48,7 +48,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.7243f6ced9f0.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,6 +69,29 @@
   
 
     
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="扩展欧几里得">
+  <meta property="og:description" content="从求最大公约数的递推式出发，沿递归过程回代，理解扩展欧几里得算法怎样同时求出等式两边的系数。">
+  <meta property="og:url" content="https://blog.shoper.work/algo/p59/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta property="article:published_time" content="2026-02-17">
+    
+    <meta property="article:section" content="算法与题解">
+  
+
+
   </head>
   
   
@@ -184,11 +207,11 @@
     
   </li>
 
-  <li><a href="#6-equiv">6. 同余符号 “(\equiv)” 是什么？</a>
+  <li><a href="#6-equiv">6. 同余符号“≡”是什么？</a>
     
   </li>
 
-  <li><a href="#7-axequiv-cpmod-m-axmyc">7. 为什么 (ax\equiv c\pmod m) 等价于 (ax+my=c)？</a>
+  <li><a href="#7-axequiv-cpmod-m-axmyc">7. 为什么 ax ≡ c (mod m) 等价于 ax + my = c？</a>
     
   </li>
 
@@ -276,6 +299,11 @@
       </fieldset>
       
       <button type="button" class="paper-restore">恢复默认设置</button>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
     </div>
   </details>
 </div>
@@ -322,6 +350,9 @@
   <ol id="paper-search-results" aria-label="搜索结果"></ol>
 </dialog>
   </div>
+  
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -355,6 +386,7 @@
               
             </nav>
             <h1 id="extended-euclid">扩展欧几里得</h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="2026-02-17">2026.02.17</time>
               
@@ -362,65 +394,84 @@
               
             </div>
             
+  <div class="paper-reading-actions" data-article-key="algo/p59/" data-title="扩展欧几里得">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+
+            </div>
+            
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+
+            
             
             
           </header>
           <div class="paper-body">
             
 <h2 id="1-gcd">1. 欧几里得算法回顾：gcd<a class="headerlink" href="#1-gcd" title="此章节的链接">&para;</a></h2>
-<p>目标：求 (<span class="arithmatex">\(\gcd(a,b)\)</span>)。</p>
+<p>目标：求 <span class="arithmatex">\(\gcd(a,b)\)</span>。</p>
 <p>递推公式：</p>
-<p><span class="arithmatex">\([\)</span>
-<span class="arithmatex">\(\gcd(a,b)=\gcd(b, a\bmod b)\)</span>
-<span class="arithmatex">\(]\)</span></p>
+<div class="arithmatex">\[
+\gcd(a,b)=\gcd(b, a\bmod b)
+\]</div>
 <p>直到 (b=0)，答案是 (a)。</p>
 <p>复杂度：</p>
-<p>[
-<span class="arithmatex">\(O(\log \min(a,b))\)</span>
-]</p>
+<div class="arithmatex">\[
+O(\log \min(a,b))
+\]</div>
 <hr />
 <h2 id="2-gcd">2. “扩展”了什么：不仅求 gcd，还求系数<a class="headerlink" href="#2-gcd" title="此章节的链接">&para;</a></h2>
-<p>扩展欧几里得在求 (<span class="arithmatex">\(\gcd(a,b)\)</span>) 的同时，找出整数 (x,y)，使：</p>
-<p>[
-<span class="arithmatex">\(ax+by=\gcd(a,b)\)</span>
-]</p>
+<p>扩展欧几里得在求 <span class="arithmatex">\(\gcd(a,b)\)</span> 的同时，找出整数 (x,y)，使：</p>
+<div class="arithmatex">\[
+ax+by=\gcd(a,b)
+\]</div>
 <p>这是裴蜀定理（Bézout）对应的构造算法。</p>
 <p><strong>意义：</strong> 一旦得到这组 (x,y)，很多同余 / 逆元 / 不定方程都能直接做。</p>
 <hr />
 <h2 id="3">3. 为什么能“假设已经能求出”子问题解？<a class="headerlink" href="#3" title="此章节的链接">&para;</a></h2>
 <p>欧几里得一步：令</p>
-<p>[
-<span class="arithmatex">\(a=bq+r,\quad r=a\bmod b\)</span>
-]</p>
+<div class="arithmatex">\[
+a=bq+r,\quad r=a\bmod b
+\]</div>
 <p>且 <span class="arithmatex">\((0\le r&lt;b)\)</span>，规模变小，所以递归一定终止在 (b=0) 的基例。</p>
 <p>基例：</p>
-<p>[
-<span class="arithmatex">\(\gcd(a,0)=a,\quad a\cdot 1+0\cdot 0=a\)</span>
-]</p>
+<div class="arithmatex">\[
+\gcd(a,0)=a,\quad a\cdot 1+0\cdot 0=a
+\]</div>
 <p>所以 (x=1,y=0) 可行。</p>
-<p>因此在推导中“假设已知 <span class="arithmatex">\((bx'+ry'=\gcd(b,r))\)</span>”就是递归/归纳假设：先解更小的 ((b,r))，再回代推出 ((a,b))。</p>
+<p>因此在推导中“假设已知 <span class="arithmatex">\((bx'+ry'=\gcd(b,r))\)</span>”就是递归/归纳假设：先解更小的 <span class="arithmatex">\((b,r)\)</span>，再回代推出 <span class="arithmatex">\((a,b)\)</span>。</p>
 <hr />
 <h2 id="4">4. 核心回代推导（最重要）<a class="headerlink" href="#4" title="此章节的链接">&para;</a></h2>
 <p>已知：</p>
-<p>[
-<span class="arithmatex">\(bx'+ry'=g,\quad g=\gcd(b,r)\)</span>
-]</p>
+<div class="arithmatex">\[
+bx'+ry'=g,\quad g=\gcd(b,r)
+\]</div>
 <p>又有：</p>
-<p>[
-<span class="arithmatex">\(r=a-bq\)</span>
-]</p>
+<div class="arithmatex">\[
+r=a-bq
+\]</div>
 <p>代入：</p>
-<p>[
-<span class="arithmatex">\(bx'+(a-bq)y' = ay' + b(x'-qy')\)</span>
-]</p>
-<p>得到一组对 ((a,b)) 的解：</p>
-<p>[
-<span class="arithmatex">\(x=y',\quad y=x'-qy'\)</span>
-]</p>
-<p>而$ (g=\gcd(b,r)=\gcd(a,b))$，所以最终满足：</p>
-<p>[
-<span class="arithmatex">\(ax+by=\gcd(a,b)\)</span>
-]</p>
+<div class="arithmatex">\[
+bx'+(a-bq)y' = ay' + b(x'-qy')
+\]</div>
+<p>得到一组对 <span class="arithmatex">\((a,b)\)</span> 的解：</p>
+<div class="arithmatex">\[
+x=y',\quad y=x'-qy'
+\]</div>
+<p>而 <span class="arithmatex">\(g=\gcd(b,r)=\gcd(a,b)\)</span>，所以最终满足：</p>
+<div class="arithmatex">\[
+ax+by=\gcd(a,b)
+\]</div>
 <hr />
 <h2 id="5-exgcd">5. exgcd 递归模板（思路版）<a class="headerlink" href="#5-exgcd" title="此章节的链接">&para;</a></h2>
 <p>函数返回 <span class="arithmatex">\(((g,x,y))\)</span> 表示 <span class="arithmatex">\((ax+by=g)\)</span>。</p>
@@ -436,99 +487,101 @@
 <li><span class="arithmatex">\((y=x'-(a/b)\cdot y')\)</span></li>
 </ul>
 <p>复杂度：同 gcd，为</p>
-<p>[
-<span class="arithmatex">\(O(\log n)\)</span>
-]</p>
+<div class="arithmatex">\[
+O(\log n)
+\]</div>
 <hr />
-<h2 id="6-equiv">6. 同余符号 “(\equiv)” 是什么？<a class="headerlink" href="#6-equiv" title="此章节的链接">&para;</a></h2>
-<p>[
-<span class="arithmatex">\(u\equiv v\pmod m\)</span>
-]</p>
-<p>表示$ (m\mid (u-v))$，即存在整数 (k)：</p>
-<p>[
-<span class="arithmatex">\(u-v=km\)</span>
-]</p>
+<h2 id="6-equiv">6. 同余符号“≡”是什么？<a class="headerlink" href="#6-equiv" title="此章节的链接">&para;</a></h2>
+<div class="arithmatex">\[
+u\equiv v\pmod m
+\]</div>
+<p>表示 <span class="arithmatex">\(m\mid (u-v)\)</span>，即存在整数 <span class="arithmatex">\(k\)</span>：</p>
+<div class="arithmatex">\[
+u-v=km
+\]</div>
 <p>直观理解：<strong>除以 (m) 后余数相同</strong>。</p>
 <hr />
-<h2 id="7-axequiv-cpmod-m-axmyc">7. 为什么 (ax\equiv c\pmod m) 等价于 (ax+my=c)？<a class="headerlink" href="#7-axequiv-cpmod-m-axmyc" title="此章节的链接">&para;</a></h2>
+<h2 id="7-axequiv-cpmod-m-axmyc">7. 为什么 ax ≡ c (mod m) 等价于 ax + my = c？<a class="headerlink" href="#7-axequiv-cpmod-m-axmyc" title="此章节的链接">&para;</a></h2>
 <p>由同余定义：</p>
-<p>[
-<span class="arithmatex">\(ax\equiv c\pmod m \iff m\mid(ax-c)\)</span>
-]</p>
+<div class="arithmatex">\[
+ax\equiv c\pmod m \iff m\mid(ax-c)
+\]</div>
 <p>所以存在整数 (y)：</p>
-<p>[
-<span class="arithmatex">\(ax-c=my \iff ax+my=c\)</span>
-]</p>
+<div class="arithmatex">\[
+ax-c=my \iff ax+my=c
+\]</div>
 <p>这一步把同余问题变成线性不定方程，exgcd 就能上场。</p>
 <hr />
 <h2 id="8">8. 什么时候用扩展欧几里得？（使用场景）<a class="headerlink" href="#8" title="此章节的链接">&para;</a></h2>
 <h3 id="81">8.1 求模逆元（模数不一定是质数）<a class="headerlink" href="#81" title="此章节的链接">&para;</a></h3>
 <p>求 <span class="arithmatex">\((a^{-1}\bmod m)\)</span>：</p>
-<p>[
-<span class="arithmatex">\(ax\equiv 1\pmod m \iff ax+my=1\)</span> 
-]</p>
+<div class="arithmatex">\[
+ax\equiv 1\pmod m \iff ax+my=1
+\]</div>
 <p><strong>有解条件：</strong></p>
-<p>[
-<span class="arithmatex">\(\gcd(a,m)=1\)</span>
-]</p>
+<div class="arithmatex">\[
+\gcd(a,m)=1
+\]</div>
 <p>exgcd 给出 (x)，则：</p>
-<p>[
-<span class="arithmatex">\(a^{-1}\equiv x\pmod m\)</span>
-]</p>
+<div class="arithmatex">\[
+a^{-1}\equiv x\pmod m
+\]</div>
 <p>优势：不要求 (m) 是质数（对比费马小定理）。</p>
 <hr />
 <h3 id="82">8.2 解一次不定方程<a class="headerlink" href="#82" title="此章节的链接">&para;</a></h3>
-<p>[
-<span class="arithmatex">\(ax+by=c\)</span>
-]</p>
+<div class="arithmatex">\[
+ax+by=c
+\]</div>
 <p>设 <span class="arithmatex">\((g=\gcd(a,b))\)</span>。</p>
 <ul>
 <li>若 <span class="arithmatex">\((c\not\equiv 0\pmod g)\)</span>：无解</li>
 <li>否则 exgcd 求 <span class="arithmatex">\((ax_0+by_0=g)\)</span>，乘 (c/g) 得一组特解</li>
 <li>通解：</li>
 </ul>
-<p>[
-<span class="arithmatex">\(x=x_0\frac{c}{g}+\frac{b}{g}t,\quad\)</span>
-<span class="arithmatex">\(y=y_0\frac{c}{g}-\frac{a}{g}t,\quad\)</span>
-<span class="arithmatex">\(t\in\mathbb Z\)</span>
-]</p>
+<div class="arithmatex">\[
+\begin{gathered}
+x=x_0\frac{c}{g}+\frac{b}{g}t,\\
+y=y_0\frac{c}{g}-\frac{a}{g}t,\\
+t\in\mathbb Z
+\end{gathered}
+\]</div>
 <p>常见进一步问题：最小正解、区间内解数量、最小 <span class="arithmatex">\((\max(x,y))\)</span> 等。</p>
 <hr />
 <h3 id="83">8.3 解线性同余方程<a class="headerlink" href="#83" title="此章节的链接">&para;</a></h3>
-<p>[
-<span class="arithmatex">\(ax\equiv c\pmod m\)</span>
-]</p>
+<div class="arithmatex">\[
+ax\equiv c\pmod m
+\]</div>
 <p>等价于：</p>
-<p>[
-<span class="arithmatex">\(ax+my=c\)</span>
-]</p>
+<div class="arithmatex">\[
+ax+my=c
+\]</div>
 <p>设 <span class="arithmatex">\((g=\gcd(a,m))\)</span>：</p>
 <ul>
 <li>若 <span class="arithmatex">\((c\not\equiv 0\pmod g)\)</span>：无解</li>
 <li>否则化简：</li>
 </ul>
-<p>[
-<span class="arithmatex">\(\frac{a}{g}x\equiv \frac{c}{g}\pmod{\frac{m}{g}}\)</span>
-]</p>
-<p>此时$ (\gcd(a/g,m/g)=1)$，可用 exgcd 求逆元得到解。</p>
+<div class="arithmatex">\[
+\frac{a}{g}x\equiv \frac{c}{g}\pmod{\frac{m}{g}}
+\]</div>
+<p>此时 <span class="arithmatex">\(\gcd(a/g,m/g)=1\)</span>，可用 exgcd 求逆元得到解。</p>
 <hr />
 <h3 id="84-crt">8.4 CRT 合并（特别是模数不互质）<a class="headerlink" href="#84-crt" title="此章节的链接">&para;</a></h3>
 <p>合并：</p>
-<p>[
-<span class="arithmatex">\(x\equiv a_1\pmod{m_1},\quad x\equiv a_2\pmod{m_2}\)</span>
-]</p>
+<div class="arithmatex">\[
+x\equiv a_1\pmod{m_1},\quad x\equiv a_2\pmod{m_2}
+\]</div>
 <p>化为：</p>
-<p>[
-<span class="arithmatex">\(m_1k\equiv (a_2-a_1)\pmod{m_2}\)</span>
-]</p>
-<p>又是线性同余$ (\Rightarrow) exgcd$。</p>
+<div class="arithmatex">\[
+m_1k\equiv (a_2-a_1)\pmod{m_2}
+\]</div>
+<p>又是线性同余 <span class="arithmatex">\(\Rightarrow\)</span> exgcd。</p>
 <hr />
 <h2 id="9-exgcd">9. exgcd 的优势总结<a class="headerlink" href="#9-exgcd" title="此章节的链接">&para;</a></h2>
 <ul>
-<li>能给出$ (\gcd) <span class="arithmatex">\(的同时给出裴蜀系数\)</span> ((x,y))$</li>
+<li>能给出 <span class="arithmatex">\(\gcd\)</span> 的同时给出裴蜀系数 <span class="arithmatex">\((x,y)\)</span></li>
 <li>逆元不要求模数是质数（只需互质）</li>
 <li>复杂度 <span class="arithmatex">\((O(\log n))\)</span>，常数小</li>
-<li>数论题“万能扳手”：同余 / 不定方程$ / CRT$ 都能接上</li>
+<li>数论题“万能扳手”：同余 / 不定方程 / CRT 都能接上</li>
 </ul>
 <hr />
 <h2 id="10-exgcd">10. 常见题型关键词（见到就想 exgcd）<a class="headerlink" href="#10-exgcd" title="此章节的链接">&para;</a></h2>
@@ -544,6 +597,11 @@
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>
             <a href="../">算法笔记</a>
+            
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
           </nav>
           
           <nav class="paper-pagination" aria-label="继续阅读">
@@ -629,7 +687,8 @@
       <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
       <h3>GitHub 讨论区</h3>
       <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
-      <p>选择保存在此浏览器，可随时修改。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
       <div class="paper-privacy-actions">
         <button type="button" data-analytics-choice="no">拒绝统计</button>
         <button type="submit">保存偏好</button>
@@ -655,17 +714,21 @@
       
         <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
       
-        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      
         <script src="../../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../../javascripts/search.36e78fc3745f.js"></script>
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
       
     
   
+    <script src="../../assets/javascripts/mathjax.0596488ee50a.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  
+  
+  
     <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
   
 
   </body>

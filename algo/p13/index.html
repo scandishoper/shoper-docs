@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+        <meta name="description" content="读《背包九讲》时留下的手写批注。从初始条件和容量遍历方向，区分 01 背包、完全背包与多重背包，文末附练习。">
       
       
         <meta name="author" content="shoper">
@@ -27,7 +27,7 @@
         <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
         <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
       
-      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <link rel="icon" href="../../assets/shoper-icon.svg">
       <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
     
     <title>背包九讲 · shoper</title>
@@ -48,7 +48,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.7243f6ced9f0.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.000b858599b8.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -69,6 +69,29 @@
   
 
     
+  
+  
+  
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="shoper">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="背包九讲">
+  <meta property="og:description" content="读《背包九讲》时留下的手写批注。从初始条件和容量遍历方向，区分 01 背包、完全背包与多重背包，文末附练习。">
+  <meta property="og:url" content="https://blog.shoper.work/algo/p13/">
+  
+    <meta property="og:image" content="https://blog.shoper.work/assets/shoper-share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  
+  
+    <meta property="article:published_time" content="2025-04-04">
+    
+    <meta property="article:section" content="算法与题解">
+  
+
+
   </head>
   
   
@@ -224,6 +247,11 @@
       </fieldset>
       
       <button type="button" class="paper-restore">恢复默认设置</button>
+      
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
     </div>
   </details>
 </div>
@@ -270,6 +298,9 @@
   <ol id="paper-search-results" aria-label="搜索结果"></ol>
 </dialog>
   </div>
+  
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  
 </header>
     
     <div class="md-container" data-md-component="container">
@@ -298,12 +329,32 @@
               
             </nav>
             <h1>背包九讲</h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="2025-04-04">2025.04.04</time>
               
-                <span>约 1 分钟</span>
+                <span>约 2 分钟</span>
               
             </div>
+            
+  <div class="paper-reading-actions" data-article-key="algo/p13/" data-title="背包九讲">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+
+            </div>
+            
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+
             
               <aside class="paper-notice" aria-label="阅读提示">
                 
@@ -318,21 +369,21 @@
           </header>
           <div class="paper-body">
             <h2 id="_1">本博文是对 崔添翼老师 的书籍《背包九讲》的个人笔记手录。<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<p><img alt="5676" src="/assets/image.png" />
-<img alt="alt text" src="/assets/3d9abb0f2e959f962f89fbbf0c19638c.jpg" />
-<img alt="alt text" src="/assets/6bb155d1ba1e8ca01471d6551a3244a1.jpg" />
-<img alt="alt text" src="/assets/f3a9e74a743d5451adc2955c0eed901c.jpg" />
-<img alt="alt text" src="/assets/d4aed6761294414241b35f512f398848.jpg" />
-<img alt="alt text" src="/assets/8470278505927ddd9cbd6bff58131ce3.jpg" />
-<img alt="alt text" src="/assets/82193483e651308c3c421dd7e59b0ee3.jpg" />
-<img alt="alt text" src="/assets/694e3435f247d61e3c3805b8ebe35adf.jpg" />
-<img alt="alt text" src="/assets/f3f259951cd6e0c1fd3f5a3f40d75f0c.jpg" />
-<img alt="alt text" src="/assets/95127e3904676ffd6622ed6d84b88637.jpg" />
-<img alt="alt text" src="/assets/ecd932ccbd9411e0323e0095e61b08ab.jpg" />
-<img alt="alt text" src="/assets/285757c4ad24f115271ec8d91039b19c.jpg" />
-<img alt="alt text" src="/assets/4d7f8da2bf933450c18d286485a95682.jpg" />
-<img alt="alt text" src="/assets/b4dc2c9326c36cff3c3b366f1de8d6da.jpg" />
-<img alt="alt text" src="/assets/12cfd9c5b1d493bf756a4fc1faa0a622.jpg" /></p>
+<p><img alt="《背包问题九讲》封面和目录，含 01 背包与完全背包" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/image.png" srcset="../../assets/preview/7c470f4170b0bf21-720.webp 720w, ../../assets/preview/e02ee81403f1b807-1227.webp 1227w" width="1227"/>
+<img alt="目录下半部分与 01 背包的题意、状态定义" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/3d9abb0f2e959f962f89fbbf0c19638c.jpg" srcset="../../assets/preview/99100353adcb7ef3-720.webp 720w, ../../assets/preview/7875bddc3ea1ba1c-1227.webp 1227w" width="1227"/>
+<img alt="01 背包的选取决策、二维递推和一维空间优化" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/6bb155d1ba1e8ca01471d6551a3244a1.jpg" srcset="../../assets/preview/2d7e1b957c60484c-720.webp 720w, ../../assets/preview/f4a462aa33acb00a-1227.webp 1227w" width="1227"/>
+<img alt="比较恰好装满与允许剩余容量时的初始状态" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/f3a9e74a743d5451adc2955c0eed901c.jpg" srcset="../../assets/preview/6ecb76324c032687-720.webp 720w, ../../assets/preview/17fafd8ac6334d14-1227.webp 1227w" width="1227"/>
+<img alt="完全背包中枚举件数的代价与剔除冗余物品的条件" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/d4aed6761294414241b35f512f398848.jpg" srcset="../../assets/preview/57655ae093f16fbe-720.webp 720w, ../../assets/preview/df178e06322f55aa-1227.webp 1227w" width="1227"/>
+<img alt="用手写标注对比完全背包的正序循环与 01 背包的逆序循环" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/8470278505927ddd9cbd6bff58131ce3.jpg" srcset="../../assets/preview/cd1e8a42023445a0-720.webp 720w, ../../assets/preview/28d2b1812ee7cbb6-1227.webp 1227w" width="1227"/>
+<img alt="多重背包的二进制拆分和 13 件物品的分组示例" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/82193483e651308c3c421dd7e59b0ee3.jpg" srcset="../../assets/preview/28c41cda6de1beb8-720.webp 720w, ../../assets/preview/ba2661c3eb9728ab-1227.webp 1227w" width="1227"/>
+<img alt="混合背包中三类物品对应的循环方式" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/694e3435f247d61e3c3805b8ebe35adf.jpg" srcset="../../assets/preview/7945fbe119346c74-720.webp 720w, ../../assets/preview/7273d042d04207c0-1227.webp 1227w" width="1227"/>
+<img alt="二维费用背包的状态转移和物品总数限制" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/f3f259951cd6e0c1fd3f5a3f40d75f0c.jpg" srcset="../../assets/preview/0d2a219ab818938a-720.webp 720w, ../../assets/preview/cff4dc68b254e964-1227.webp 1227w" width="1227"/>
+<img alt="分组背包中每组至多选一件的递推与循环顺序" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/95127e3904676ffd6622ed6d84b88637.jpg" srcset="../../assets/preview/e0ce50ac287ef869-720.webp 720w, ../../assets/preview/f88a4bec2d47bc11-1227.webp 1227w" width="1227"/>
+<img alt="有依赖的背包中主件、附件与分组决策的关系" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/ecd932ccbd9411e0323e0095e61b08ab.jpg" srcset="../../assets/preview/a2d95dafd434c6a7-720.webp 720w, ../../assets/preview/f5eb711674e1a54c-1227.webp 1227w" width="1227"/>
+<img alt="泛化物品的定义、价值函数与合并" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/285757c4ad24f115271ec8d91039b19c.jpg" srcset="../../assets/preview/9ad5808cc9b4ca79-720.webp 720w, ../../assets/preview/4c166526b58b4d1a-1227.webp 1227w" width="1227"/>
+<img alt="背包问题的不同问法及如何沿决策记录输出方案" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/4d7f8da2bf933450c18d286485a95682.jpg" srcset="../../assets/preview/0c87efbddc5f84fa-720.webp 720w, ../../assets/preview/89e53aafce246ab6-1227.webp 1227w" width="1227"/>
+<img alt="字典序最小方案、可行方案数和最优方案数" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/b4dc2c9326c36cff3c3b366f1de8d6da.jpg" srcset="../../assets/preview/d2a68ee4e149ce91-720.webp 720w, ../../assets/preview/6eb185cfcb7ae800-1227.webp 1227w" width="1227"/>
+<img alt="合并有序队列求前 K 个最优解及全篇小结" decoding="async" height="1780" loading="lazy" sizes="(max-width: 710px) calc(100vw - 40px), 660px" src="../../assets/12cfd9c5b1d493bf756a4fc1faa0a622.jpg" srcset="../../assets/preview/e78e3b0445e830ec-720.webp 720w, ../../assets/preview/c7ecaa8eb0818abf-1227.webp 1227w" width="1227"/></p>
 <h2 id="01"><a href="https://ac.nowcoder.com/acm/problem/226514">01 背包模板题</a><a class="headerlink" href="#01" title="此章节的链接">&para;</a></h2>
 <h2 id="_2"><a href="https://ac.nowcoder.com/acm/problem/226516">完全背包模板题</a><a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
 <h2 id="_3"><a href="https://ac.nowcoder.com/acm/problem/235950">多重背包模板题</a><a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
@@ -340,6 +391,11 @@
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>
             <a href="../">算法笔记</a>
+            
+<a class="paper-library-link" href="../../reading/">
+  <svg aria-hidden="true" width="17" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>我的阅读
+</a>
+
           </nav>
           
           
@@ -420,7 +476,8 @@
       <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
       <h3>GitHub 讨论区</h3>
       <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
-      <p>选择保存在此浏览器，可随时修改。</p>
+      <h3>阅读记录与收藏</h3>
+      <p>只保存在当前浏览器，可在<a href="../../reading/">我的阅读</a>里暂停记录或清除历史。</p>
       <div class="paper-privacy-actions">
         <button type="button" data-analytics-choice="no">拒绝统计</button>
         <button type="submit">保存偏好</button>
@@ -446,17 +503,20 @@
       
         <script src="../../javascripts/privacy.cb3b1f6f69e9.js"></script>
       
-        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
-      
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-      
         <script src="../../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../../javascripts/search.36e78fc3745f.js"></script>
+        <script src="../../javascripts/search.1cbafdcfc3be.js"></script>
       
     
   
+  
+    <script src="../../javascripts/gallery.0f7e30569deb.js"></script>
+  
+  
     <script src="../../javascripts/reader.2fa23f9ec8b1.js"></script>
+  
+  
+    <script src="../../javascripts/library.ac1681486ab8.js"></script>
   
 
   </body>
