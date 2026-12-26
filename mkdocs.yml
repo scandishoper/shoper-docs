@@ -91,6 +91,7 @@ extra_javascript:
   - javascripts/search.js
 
 extra:
+  reader_script: javascripts/reader.js
   generator: false
   consent:
     title: 关于访问统计

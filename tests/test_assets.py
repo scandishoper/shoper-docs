@@ -124,6 +124,23 @@ class AssetPublishingTests(unittest.TestCase):
             self.assertEqual((self.site / source).read_bytes(), content)
             self.assertEqual((self.docs / source).read_bytes(), content)
 
+    def test_article_script_is_versioned_separately_from_global_assets(self):
+        config = load_config(str(self.config_path))
+        path = "javascripts/reader.js"
+        config.extra["reader_script"] = path
+        config.plugins.on_config(config)
+        urls = []
+        for payload in (b"initial", b"updated", b"initial"):
+            self.write(path, payload)
+            files = config.plugins.on_files(get_files(config), config=config)
+            url = config.extra["reader_script_url"]
+            self.assertRegex(url, r"^javascripts/reader\.[0-9a-f]{12}\.js$")
+            self.assertEqual(files.get_file_from_path(url).content_bytes, payload)
+            self.assertNotIn(url, [str(script) for script in config.extra_javascript])
+            urls.append(url)
+        self.assertNotEqual(urls[0], urls[1])
+        self.assertEqual(urls[0], urls[2])
+
     def test_live_rebuild_changes_only_modified_asset_urls_and_preserves_script_options(self):
         config = load_config(str(self.config_path))
         config.plugins.on_config(config)

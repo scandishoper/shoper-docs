@@ -55,4 +55,6 @@ def on_files(files, config):
             script.path = fingerprint(script.path)
             scripts.append(script)
     config.extra_javascript = scripts
+    if config.extra.get("reader_script"):
+        config.extra["reader_script_url"] = fingerprint(config.extra["reader_script"])
     return files

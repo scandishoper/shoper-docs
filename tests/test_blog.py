@@ -391,6 +391,12 @@ class AutomaticPublishingTests(unittest.TestCase):
         self.assertEqual(self.links(chapters[0], "paper-pagination"), [chapters[1]])
         self.assertEqual(self.links(chapters[1], "paper-pagination"), [chapters[0], chapters[2]])
         self.assertEqual(self.links(chapters[2], "paper-pagination"), [chapters[1]])
+        middle = self.html(chapters[1])
+        self.assertIn("上一章 · Course", middle)
+        self.assertIn("下一章 · Course", middle)
+        self.assertIn('class="paper-series-open"', middle)
+        self.assertIn("系列第 2 / 3 篇", middle)
+        self.assertNotIn('aria-controls="paper-sections"', middle)
 
     def test_single_section_keeps_nested_outline_and_original_heading_anchors(self):
         long_heading = "A deeper subsection with a long descriptive title that should remain complete"
@@ -413,7 +419,79 @@ class AutomaticPublishingTests(unittest.TestCase):
             self.assertEqual(html.count(f'id="{anchor}"'), 1)
         self.assertEqual(html.count(f'>{long_heading}</a>'), 1)
         self.assertIn("第 1 / 1 篇", html)
+        self.assertIn("data-dockable", html)
+        self.assertIn('aria-controls="paper-sections"', html)
+        self.assertIn('aria-controls="paper-series"', html)
+        self.assertEqual(html.count('id="paper-sections"'), 1)
+        self.assertEqual(html.count('id="paper-series"'), 1)
         self.assertEqual(self.links("csdiy/course/outline/", "paper-series__list"), ["csdiy/course/outline/"])
+
+    def test_repeated_titles_and_skipped_ranks_keep_original_fragments(self):
+        self.write(
+            "csdiy/legacy.md",
+            "---\ntitle: Old note\ndate: 2024-01-10\n---\n"
+            "## Old note\n\nOpening paragraph.\n\n#### One\n\n###### Two\n\n"
+            "# Appendix\n\n## Three\n\nClosing paragraph.\n",
+        )
+        self.build()
+        html = self.html("csdiy/legacy/")
+        self.assertEqual(html.count("<h1"), 1)
+        self.assertIn('<h1 id="old-note">Old note</h1>', html)
+        for rank, identifier in ((2, "one"), (3, "two"), (2, "appendix"), (3, "three")):
+            self.assertIn(f'<h{rank} id="{identifier}">', html)
+            self.assertEqual(html.count(f'id="{identifier}"'), 1)
+        outline = PostLinks(html, "https://example.test/csdiy/legacy/", "paper-toc-list")
+        self.assertEqual(outline.fragments, ["one", "two", "appendix", "three"])
+        self.assertIn("Opening paragraph.", html)
+        self.assertIn("Closing paragraph.", html)
+
+    def test_rendered_examples_replace_reading_time_and_include_blank_lines(self):
+        self.write(
+            "technology/examples.md",
+            "---\ntitle: Build tools\nsubtitle: C++ and CMake\ndate: 2024-01-11\n---\n"
+            "## Compilation\n\n~~~cpp\n" + "int n = 1 < 2;\n" * 37 +
+            "~~~\n\n## Output\n\n~~~text\nA\n\nB\n~~~\n",
+        )
+        self.write("technology/intro.md", "---\ntitle: Intro\ndate: 2024-01-10\n---\nBody.\n")
+        self.build()
+        page = self.html("technology/examples/")
+        self.assertIn('<span class="paper-heading-detail">C++ and CMake</span>', page)
+        self.assertIn("<title>Build tools · C++ and CMake · Publishing test</title>", page)
+        self.assertIn("2 节", page)
+        self.assertIn("2 个代码块", page)
+        self.assertIn("共 40 行", page)
+        self.assertNotIn(" 分钟", page)
+        self.assertIn('name="wrap"', page)
+        self.assertIn('name="fold" checked', page)
+        self.assertIn('name="face" value="sans" checked', page)
+        self.assertIn("较早文章", page)
+        self.assertNotIn("较新文章", page)
+        self.assertIn("较新文章", self.html("technology/intro/"))
+
+    def test_mobile_phrase_breaks_preserve_the_full_plain_text_title(self):
+        title = "路由详解｜一条链路断了，为什么出口也换了？"
+        self.write("csdiy/routing.md", f"---\ntitle: {title}\ndate: 2024-01-10\n---\nBody.\n")
+        self.build()
+        html = self.html("csdiy/routing/")
+        self.assertIn(f"<title>{title} · Publishing test</title>", html)
+        self.assertIn('<span class="paper-phrase">一条链路断了，</span>', html)
+        self.assertIn('<span class="paper-phrase">为什么出口也换了？</span>', html)
+        self.assertEqual(self.titles("csdiy/")["csdiy/routing/"], title)
+
+    def test_essay_keeps_a_single_column_and_plain_text_controls(self):
+        self.write(
+            "blog/essay.md", "---\ntitle: A walk｜Spring\ndate: 2024-01-10\n---\n"
+            "## Morning\n\n### Park\n\n## Noon\n\n## Evening\n\nBack home.\n",
+        )
+        self.build()
+        html = self.html("blog/essay/")
+        self.assertIn("paper-article--essay", html)
+        self.assertIn('A walk<span class="paper-heading-detail">Spring</span>', html)
+        self.assertIn('name="face" value="serif" checked', html)
+        self.assertIn(" 分钟", html)
+        self.assertNotIn("data-dockable", html)
+        self.assertNotIn('name="wrap"', html)
+        self.assertNotIn('name="fold"', html)
 
     def test_enabled_encryption_does_not_expose_body_in_lists_or_search(self):
         configuration = yaml.safe_load(self.config_path.read_text("utf-8"))

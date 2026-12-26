@@ -1,17 +1,33 @@
 {% extends "base.html" %}
 {% from "partials/paper-list.html" import post_list, year_list, directory with context %}
-{% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% else %}{{ super() }}{% endif %}{% endblock %}
+{% macro heading(parts) -%}
+  {% if parts | length == 1 %}{{ parts[0] | e }}{% else -%}
+    {% for part in parts %}<span class="paper-phrase">{{ part | e }}</span>{% endfor %}
+  {%- endif %}
+{%- endmacro %}
+{% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% elif blog_post %}<title>{{ blog_post.list_title | e }} · {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block analytics %}
+  {# Material reads storage before mounting controls. Denying storage must
+     not disable code copying or imply consent to analytics. #}
+  {% if blog_post %}
+    <script>
+      try { window.localStorage.getItem("paper:size"); }
+      catch {
+        window.__md_get = () => null;
+        window.__md_set = () => {};
+      }
+    </script>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
 {% block tabs %}{% endblock %}
 {% block site_nav %}{% endblock %}
 {% block container %}
 <div class="md-content paper-shell" data-md-component="content">
   {% block paper_content %}
     <div class="paper-reading">
-      <article class="paper-article md-typeset{% if blog_post and blog_post.topic_id == 'life' %} paper-article--essay{% endif %}" id="paper-content">
+      <article class="paper-article md-typeset{% if blog_post and blog_post.topic_id == 'life' %} paper-article--essay{% elif blog_post %} paper-article--note{% endif %}" id="paper-content">
         {% if blog_post %}
-          {% set starts_with_title = page.content.lstrip().startswith('<h1') %}
-          {% set original = (page.toc | first) if starts_with_title and page.toc else none %}
-          {% set title = blog_post.title %}
           <header class="paper-article-header">
             <nav class="paper-trail" aria-label="文章位置">
               <a href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
@@ -22,21 +38,25 @@
               {% if blog_post.series %}
                 <span aria-hidden="true">/</span>
                 <a href="{{ blog_post.series_url | url }}">{{ blog_post.series | e }}</a>
-                {% if original and original.title.startswith(title + '：') and title.startswith(blog_post.series) %}
-                  <span aria-hidden="true">/</span>
-                  {{ title.removeprefix(blog_post.series).strip() | e }}
-                  {% set title = original.title.split('：', 1)[1] | striptags %}
-                {% endif %}
+              {% endif %}
+              {% if blog_series_posts | length > 1 %}
+                <button type="button" class="paper-series-open" aria-controls="paper-series" hidden>
+                  系列第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇
+                  <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+                </button>
               {% endif %}
             </nav>
-            <h1{% if original %} id="{{ original.id | e }}"{% endif %}>{% for part in title.split(' | ') %}{% if not loop.first %} <span class="paper-divider">|</span> {% endif %}{{ part | e }}{% endfor %}</h1>
+            <h1{% if reading.title_id %} id="{{ reading.title_id | e }}"{% endif %}>{{ heading(reading.title) }}
+              {%- if reading.subtitle %}<span class="paper-heading-detail">{{ heading(reading.subtitle) }}</span>{% endif -%}
+            </h1>
             <div class="paper-meta">
               <time datetime="{{ blog_post.date }}">{{ blog_post.date.replace('-', '.') }}</time>
-              <span aria-hidden="true">·</span>
-              <span>{{ blog_post.reading_minutes }} 分钟</span>
-              {% if blog_series_posts | length > 1 %}
-                <span aria-hidden="true">·</span>
-                <span>系列第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇</span>
+              {% if reading.blocks %}
+                {% if reading.sections %}<span>{{ reading.sections }} 节</span>{% endif %}
+                <span>{{ reading.blocks }} 个代码块</span>
+                <span>共 {{ "{:,}".format(reading.lines) }} 行</span>
+              {% else %}
+                <span>约 {{ blog_post.reading_minutes }} 分钟</span>
               {% endif %}
             </div>
             {% if blog_post.editions %}
@@ -53,7 +73,7 @@
             {% if blog_post.summary %}<p class="paper-lead">{{ blog_post.summary | e }}</p>{% endif %}
           </header>
           <div class="paper-body">
-            {% if starts_with_title %}{{ page.content.split('</h1>', 1)[-1] }}{% else %}{{ page.content }}{% endif %}
+            {{ reading.body }}
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
@@ -61,8 +81,8 @@
           </nav>
           {% if blog_prev or blog_next %}
           <nav class="paper-pagination" aria-label="继续阅读">
-            {% if blog_prev %}<a href="{{ blog_prev.url | url }}"><span>上一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_prev.list_title | e }}</a>{% endif %}
-            {% if blog_next %}<a href="{{ blog_next.url | url }}"><span>下一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_next.list_title | e }}</a>{% endif %}
+            {% if blog_prev %}<a href="{{ blog_prev.url | url }}"><span>{% if blog_post.series %}上一章 · {{ blog_post.series | e }}{% else %}较新文章{% endif %}</span>{{ blog_prev.list_title | e }}</a>{% endif %}
+            {% if blog_next %}<a href="{{ blog_next.url | url }}"><span>{% if blog_post.series %}下一章 · {{ blog_post.series | e }}{% else %}较早文章{% endif %}</span>{{ blog_next.list_title | e }}</a>{% endif %}
           </nav>
           {% endif %}
           {% include "partials/comments.html" %}
@@ -90,4 +110,10 @@
     {% if config.extra.consent %}<a href="#__consent">隐私偏好</a>{% endif %}
   </nav>
 </footer>
+{% endblock %}
+{% block scripts %}
+  {{ super() }}
+  {% if config.extra.reader_script_url and (blog_post or (page and '<pre' in page.content)) %}
+    <script src="{{ config.extra.reader_script_url | url }}"></script>
+  {% endif %}
 {% endblock %}

@@ -1,32 +1,51 @@
 {% from "partials/paper-toc.html" import contents %}
-{% set toc = page.toc | list %}
-{% if toc | length == 1 and toc[0].level == 1 %}{% set toc = toc[0].children %}{% endif %}
+{% set toc = reading.outline %}
 <div class="paper-tools">
   {% if toc or blog_series_posts %}
-  <details class="paper-toc" name="reader-tool">
-    <summary aria-label="目录">
+  <details class="paper-toc" name="reader-tool"{% if reading.dockable %} data-dockable{% endif %}>
+    <summary aria-label="{{ '目录' if toc else '系列文章' }}">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
-      <span>目录</span>
+      <span>{{ '目录' if toc else '系列' }}</span>
     </summary>
-    <div class="paper-menu">
+    <div class="paper-menu paper-outline">
+      <div class="paper-outline-head">
+        {% if toc and blog_series_posts %}
+          <div role="tablist" aria-label="阅读导航" hidden>
+            <button type="button" role="tab" aria-selected="true" aria-controls="paper-sections" id="paper-sections-tab">本文目录</button>
+            <button type="button" role="tab" aria-selected="false" aria-controls="paper-series" id="paper-series-tab" tabindex="-1">系列文章</button>
+          </div>
+        {% elif toc %}<strong>本文目录</strong>{% else %}<strong>系列文章</strong>{% endif %}
+        <button type="button" class="paper-outline-close" aria-label="收起目录" title="收起目录" hidden>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
       {% if toc %}
-      <nav aria-label="本文目录">
-        <strong>本文目录</strong>
-        {{ contents(toc) }}
-      </nav>
+      <div id="paper-sections" class="paper-outline-page">
+        <div class="paper-outline-tools" hidden>
+          <input type="search" aria-label="查找本文小节" placeholder="查找小节" autocomplete="off" maxlength="80" hidden>
+          <button type="button" data-expand hidden>全部展开</button>
+        </div>
+        <nav aria-label="本文目录" class="paper-outline-scroll">
+          {% if blog_series_posts %}<strong class="paper-outline-fallback">本文目录</strong>{% endif %}
+          {{ contents(toc) }}
+          <p class="paper-outline-empty" role="status" hidden>没有匹配的小节</p>
+        </nav>
+      </div>
       {% endif %}
       {% if blog_series_posts %}
-      <nav class="paper-series" aria-label="系列文章">
-        <strong>{{ blog_post.series | e }}
-          <small>第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇</small>
-        </strong>
-        <ol class="paper-series__list">
-          {% for post in blog_series_posts %}
-          <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.list_title | e }}</a></li>
-          {% endfor %}
-        </ol>
-        <a href="{{ blog_post.series_url | url }}">查看{{ blog_post.series | e }}系列 →</a>
-      </nav>
+      <div id="paper-series" class="paper-outline-page">
+        <nav class="paper-series paper-outline-scroll" aria-label="系列文章">
+          <strong>{{ blog_post.series | e }}
+            <small>第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇</small>
+          </strong>
+          <ol class="paper-series__list">
+            {% for post in blog_series_posts %}
+            <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.list_title | e }}</a></li>
+            {% endfor %}
+          </ol>
+          <a class="paper-series-all" href="{{ blog_post.series_url | url }}">查看 {{ blog_post.series | e }} 系列 →</a>
+        </nav>
+      </div>
       {% endif %}
     </div>
   </details>
@@ -42,9 +61,14 @@
       </fieldset>
       <fieldset>
         <legend>字体</legend>
-        <label><input type="radio" name="face" value="serif" checked>宋体</label>
-        <label><input type="radio" name="face" value="sans">黑体</label>
+        <label><input type="radio" name="face" value="serif"{% if blog_post.topic_id == 'life' %} checked{% endif %}>宋体</label>
+        <label><input type="radio" name="face" value="sans"{% if blog_post.topic_id != 'life' %} checked{% endif %}>黑体</label>
       </fieldset>
+      {% if reading.blocks %}
+        <label class="paper-preference"><input type="checkbox" name="wrap">程序代码自动换行</label>
+        <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
+      {% endif %}
+      <button type="button" class="paper-restore">恢复默认设置</button>
     </div>
   </details>
 </div>

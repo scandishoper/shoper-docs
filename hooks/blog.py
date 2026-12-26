@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from itertools import groupby, islice
+from html import unescape
 import json
 import math
 from pathlib import Path, PurePosixPath
@@ -466,6 +467,66 @@ def on_template_context(context: dict, *, template_name, config):
     return context
 
 
+def _heading_phrases(text: str) -> list[str]:
+    """Give narrow screens a natural break without changing the title or URL."""
+    if not text:
+        return []
+    parts = re.split(r"(?<=[，？])(?=.)|(?=（.+）$)", text, maxsplit=1)
+    if len(parts) == 1 and text.startswith("从"):
+        parts = re.split("(?=到)", text, maxsplit=1)
+    return parts
+
+
+def _reading_view(page, post: dict) -> dict:
+    """Use one title and one outline. Do not regenerate any Markdown IDs."""
+    body = page.content
+    outline = list(page.toc)
+    title_id = None
+    leading = re.match(r"^\s*<h([1-6])\b[^>]*>.*?</h\1>", body, re.S)
+    if leading and outline:
+        first = outline[0]
+        # Some early posts start with a repeated title written as an H2.
+        if first.level == 1 or unescape(first.title).strip() == post["title"]:
+            title_id = first.id
+            outline = list(first.children) + outline[1:]
+            body = body[leading.end():]
+
+    # A legacy note can jump from H2 to H4, or use several H1s. Map its
+    # rendered headings onto the actual nesting in Markdown's table of contents.
+    levels = {}
+
+    def collect(items, depth):
+        for item in items:
+            if item.level != depth:
+                levels[item.id] = depth
+            collect(item.children, min(depth + 1, 6))
+
+    collect(outline, 2)
+    if levels:
+        def normalize(match):
+            level, attributes, anchor, content = match.groups()
+            rank = levels.get(unescape(anchor), level)
+            return f"<h{rank}{attributes}>{content}</h{rank}>"
+
+        body = re.sub(r'<h([1-6])(\b[^>]*?\bid="([^"]*)"[^>]*)>(.*?)</h\1>', normalize, body, flags=re.S)
+
+    # Count rendered examples, not fence markers (nested fences, both fence
+    # styles, and snippets included by extensions all work the same way).
+    blocks = re.findall(r"<pre\b[^>]*>(.*?)</pre>", body, re.S)
+    lines = sum(len(unescape(re.sub(r"<[^>]+>", "", block)).splitlines()) for block in blocks)
+    title = post["title"]
+    subtitle = post["subtitle"]
+    if not subtitle and "｜" in title:
+        title, subtitle = title.split("｜", 1)
+    return {
+        "body": body, "title_id": title_id,
+        "title": _heading_phrases(title), "subtitle": _heading_phrases(subtitle),
+        "outline": outline, "sections": len(outline),
+        "blocks": len(blocks), "lines": lines,
+        "dockable": post["topic_id"] != "life" and (len(outline) >= 3 or any(item.children for item in outline)),
+    }
+
+
 def on_page_context(context: dict, *, page, config, nav) -> dict:
     post = _post_by_source.get(page.file.src_uri)
     if page.is_homepage:
@@ -493,6 +554,7 @@ def on_page_context(context: dict, *, page, config, nav) -> dict:
         blog_categories=_categories,
         blog_archives=_archives,
         blog_post=post,
+        reading=_reading_view(page, post) if post else None,
         blog_topic=_landing_by_source.get(page.file.src_uri),
         blog_series_posts=series_posts,
         blog_series_position=series_position,
