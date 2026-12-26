@@ -1,20 +1,42 @@
 {% extends "main.html" %}
+{% block extrahead %}
+  {{ super() }}
+  {% if blog_topic.redirect_url %}
+  {# Keep the old full listing as a fallback when scripts are disabled. #}
+  <script>
+    (() => {
+      const target = new URL({{ blog_topic.redirect_url | url | tojson }}, location.href);
+      target.search = location.search;
+      target.hash = location.hash;
+      location.replace(target.href);
+    })();
+  </script>
+  {% endif %}
+{% endblock %}
 {% block paper_content %}
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-directory-page" id="paper-content">
   <header class="paper-page-heading">
-    <a class="paper-small-link" href="{{ 'topics/' | url }}">← 专题</a>
-    {# Material's skip link targets the first heading of the original category index. #}
-    <h1{% if page.toc | first is defined %} id="{{ (page.toc | first).id | e }}" tabindex="-1"{% endif %}>{{ blog_topic.title | e }}</h1>
-    {% if blog_topic.description %}<p>{{ blog_topic.description | e }}</p>{% endif %}
-    {% if blog_topic.groups | length > 1 %}
-    <nav class="paper-links" aria-label="课程与系列目录">
-      {% for group in blog_topic.groups %}<a href="#group-{{ loop.index }}">{{ group.title | e }}</a>{% endfor %}
+    <nav class="paper-trail" aria-label="所在专题">
+      <a href="{{ 'topics/' | url }}">专题</a>
+      {% if blog_topic.parent_url and not blog_topic.redirect_url %}
+        <span aria-hidden="true">/</span>
+        <a href="{{ blog_topic.parent_url | url }}">{{ blog_topic.parent_title | e }}</a>
+      {% endif %}
     </nav>
-    {% endif %}
+    {# Preserve the old Markdown heading IDs and Material's skip links. #}
+    {% set heading = (page.toc | first).id if page.toc else {'cs': 'csdiylabing', 'technology': '_1'}.get(blog_topic.id) %}
+    <h1{% if heading %} id="{{ heading | e }}" tabindex="-1"{% endif %}>{{ blog_topic.title | e }}</h1>
+    {% if blog_topic.description and not blog_topic.parent_url %}<p>{{ blog_topic.description | e }}</p>{% endif %}
+    {{ directory(blog_topic, local=true) }}
   </header>
   {% for group in blog_topic.groups %}
-  <section class="paper-post-group" id="group-{{ loop.index }}" aria-labelledby="group-title-{{ loop.index }}">
-    <h2 id="group-title-{{ loop.index }}">{% if group.title == '其他文章' and loop.length == 1 %}全部文章{% else %}{{ group.title | e }}{% endif %}<span>{{ group.posts | length }} 篇</span></h2>
+  <section class="paper-post-group" id="{{ group.id | e }}" aria-labelledby="heading-{{ group.id | e }}">
+    {% set old = blog_topic.legacy_fragments.get(group.id) %}
+    {% if old %}<span class="paper-old-anchor" id="group-{{ old }}"></span><span class="paper-old-anchor" id="group-title-{{ old }}"></span>{% endif %}
+    <h2 id="heading-{{ group.id | e }}">
+      <a href="#{{ group.id | e }}">{{ '全部文章' if group.title == blog_topic.title and loop.length == 1 else group.title | e }}</a>
+      <span>{{ group.posts | length }} 篇</span>
+    </h2>
     {{ post_list(group.posts, show_year=true) }}
   </section>
   {% else %}<p class="paper-empty">还没有文章，慢慢写。</p>{% endfor %}

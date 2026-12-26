@@ -1,14 +1,29 @@
 {% extends "main.html" %}
 {% block paper_content %}
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-archive" id="paper-content">
   <header class="paper-page-heading">
     <h1>归档</h1>
-    <nav class="paper-links" aria-label="按年份或专题浏览">
-      {% for archive in blog_archives %}<a href="#year-{{ archive.year }}">{{ archive.year }}</a>{% endfor %}
-      <a href="{{ 'topics/' | url }}">专题</a>
-      <span>共 {{ posts_count }} 篇</span>
+    <nav class="paper-links" aria-label="按年份浏览" data-archive-years>
+      {% for archive in blog_archives %}<a href="#year-{{ archive.year }}">{{ archive.year }} 年 · {{ archive.posts | length }} 篇</a>{% endfor %}
     </nav>
+    <form class="paper-filters" aria-label="筛选文章" autocomplete="off" hidden>
+      <input type="search" name="keyword" aria-label="标题或系列关键词" placeholder="搜索标题或系列" maxlength="120">
+      <select name="year" aria-label="年份">
+        <option value="">全部年份</option>
+        {% for archive in blog_archives %}<option value="{{ archive.year }}">{{ archive.year }} 年</option>{% endfor %}
+      </select>
+      <select name="topic" aria-label="专题">
+        <option value="">全部专题</option>
+        {% for topic in blog_topics %}<option value="{{ topic.id }}">{{ topic.title | e }}</option>{% endfor %}
+      </select>
+      <div class="paper-filter-actions">
+        <select name="month" aria-label="月份" hidden><option value="">全部月份</option></select>
+        <span role="status" aria-atomic="true">共 {{ posts_count }} 篇</span>
+        <button type="reset" hidden>清除筛选</button>
+      </div>
+    </form>
   </header>
-  {% for archive in blog_archives %}{{ year_list(archive.year, archive.posts) }}{% endfor %}
+  {% for archive in blog_archives %}{{ year_list(archive.year, archive.posts, archive=true) }}{% endfor %}
+  <p class="paper-empty" data-archive-empty{% if posts_count %} hidden{% endif %}>没有符合条件的文章。</p>
 </div>
 {% endblock %}

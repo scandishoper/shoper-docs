@@ -8,7 +8,6 @@ No generated Markdown is written back into ``docs``.
 
 from __future__ import annotations
 
-from collections import OrderedDict
 from datetime import date, datetime
 from itertools import groupby, islice
 import json
@@ -17,6 +16,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from typing import Any
+from urllib.parse import urljoin
 
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File, Files, InclusionLevel
@@ -24,10 +24,10 @@ from mkdocs.utils.meta import get_data
 
 
 TOPICS = (
-    ("algorithms", "算法与题解", "从基础算法到竞赛题解，记录思路、推导与实现。"),
-    ("cs", "CS 自学", "沿着课程和书籍，慢慢建立对计算机的理解。"),
-    ("technology", "技术实践", "工具、开发与折腾，把学到的东西用起来。"),
-    ("life", "随笔与看法", "记录生活中的片段，也留下还在生长的想法。"),
+    ("algorithms", "算法与题解", "从基础算法到比赛题解，记下思路与实现。"),
+    ("cs", "CS 自学", "系统、网络、C++ 和数据库的自学笔记。"),
+    ("technology", "技术实践", "从搭博客到写 CMake，记录折腾工具的过程。"),
+    ("life", "随笔与看法", "大学生活的片段，还有写给自己的周记。"),
 )
 
 CATEGORIES = (
@@ -38,6 +38,42 @@ CATEGORIES = (
     ("views", "看法", "life"),
     ("blog", "生活随笔", "life"),
 )
+
+# Paths and learning order are editorial choices, independent of post dates.
+# Unlisted series get a stable, category-scoped fragment automatically.
+SERIES_IDS = {
+    "algo": {
+        "基础算法": "fundamentals",
+        "数据结构": "data-structures",
+        "数论": "number-theory",
+        "图论": "graphs",
+        "动态规划": "dynamic-programming",
+    },
+    "csdiy": {
+        "CSAPP": "csapp",
+        "CS 168": "cs168",
+        "CS106L": "cs106l",
+        "CMU 15-445": "cmu-15-445",
+    },
+    "blog": {"学期与杂谈": "reflections", "周记": "weekly"},
+}
+
+# Resolve old bookmarks against the last published order, even after a new
+# series appears. The category indexes did not all use the same numbering.
+LEGACY_FRAGMENTS = {
+    "algorithms": ("data-structures", "number-theory", "solutions", "fundamentals", "graphs", "dynamic-programming"),
+    "algo": ("data-structures", "number-theory", "fundamentals", "graphs", "dynamic-programming"),
+    "solutions": ("solutions",),
+    "cs": ("csapp", "cs168", "cmu-15-445", "cs106l"),
+    "technology": ("technology",),
+    "life": ("views", "reflections", "weekly"),
+    "views": ("views",),
+    "blog": ("reflections", "weekly"),
+}
+
+# Category indexes that already cover an entire topic have one public home.
+ALIASES = {"csdiy": "cs", "technology": "technology"}
+
 
 # A one-time migration of the old hand-maintained navigation. This never needs
 # extending: new posts can declare `series`/`order`, or live in a series folder.
@@ -187,14 +223,55 @@ def _series_sort(post: dict) -> tuple:
     return (post["order"] if post["order"] is not None else math.inf, post["date"], post["source"])
 
 
+def _series_id(category: str, series: str) -> str:
+    if not series:
+        return category
+    known = SERIES_IDS.get(category, {})
+    if series in known:
+        return known[series]
+    # Keep Unicode words readable and escape punctuation without conflating
+    # different names such as "C++", "C#" and "C".
+    slug = re.sub(r"[^\w-]|_", lambda match: f"_{ord(match[0]):x}_", series)
+    return f"{category}-{slug}"
+
+
 def _groups(posts: list[dict]) -> list[dict]:
-    groups: OrderedDict[str, list[dict]] = OrderedDict()
+    """Group one category by series, preserving newest-first for standalone posts."""
+    if not posts:
+        return []
+    series_order = list(SERIES_IDS.get(posts[0]["category_id"], {}))
+    groups: dict[str, list[dict]] = {}
     for post in posts:
-        groups.setdefault(post["series"] or "其他文章", []).append(post)
+        groups.setdefault(post["series"], []).append(post)
+    names = [name for name in series_order if name in groups]
+    names.extend(sorted(set(groups) - set(names) - {""}))
+    if "" in groups:
+        names.append("")
     return [
-        {"title": name, "posts": sorted(items, key=_series_sort) if name != "其他文章" else items}
-        for name, items in groups.items()
+        {
+            "id": groups[name][0]["group_id"],
+            "title": name or groups[name][0]["category"],
+            "is_series": bool(name),
+            "posts": sorted(groups[name], key=_series_sort) if name else groups[name],
+        }
+        for name in names
     ]
+
+
+def _mark_editions(posts: list[dict]) -> None:
+    # Group only same-day, same-title posts. Never merge their URLs, comments
+    # or search records. Avoid storing whole posts inside other posts.
+    for _, items in groupby(posts, key=lambda post: (post["date"], post["title"])):
+        matches = list(items)
+        if len(matches) < 2:
+            continue
+        editions = [
+            {"url": item["url"], "label": item["edition"] or item["category"] + "版"}
+            for item in matches
+        ]
+        for item, edition in zip(matches, editions):
+            item["editions"] = editions
+            item["list_title"] = f"{item['title']} · {edition['label']}"
 
 
 def _generated_page(files: Files, config, source: str, title: str, template: str) -> File:
@@ -238,6 +315,11 @@ def on_files(files: Files, *, config) -> Files:
         for key, title, _ in CATEGORIES
     }
 
+    category_urls = {
+        key: topic_files[ALIASES[key]].url if key in ALIASES else file.url
+        for key, file in category_files.items()
+    }
+
     for file, markdown, metadata in sources:
         path = PurePosixPath(file.src_uri)
         category_id = path.parts[0]
@@ -251,8 +333,14 @@ def on_files(files: Files, *, config) -> Files:
         text = re.sub(r"```.*?```|~~~.*?~~~", "", markdown, flags=re.S)
         reading_minutes = max(1, math.ceil(len(re.findall(r"[\u3400-\u9fff]", text)) / 400 + len(re.findall(r"\b[A-Za-z]+\b", text)) / 200))
         languages = set(re.findall(r"(?im)^\s*(?:`{3,}|~{3,})[ \t]*([a-z][\w+#.-]*)", markdown))
+        group_id = _series_id(category_id, series)
+        category_url = category_urls[category_id]
+        subtitle = str(metadata.get("subtitle") or "").strip()
         post = {
             "title": title,
+            "subtitle": subtitle,
+            "list_title": f"{title} · {subtitle}" if subtitle else title,
+            "edition": str(metadata.get("edition") or "").strip(),
             "url": file.url,
             "source": file.src_uri,
             "date": published.isoformat(),
@@ -261,7 +349,9 @@ def on_files(files: Files, *, config) -> Files:
             "year": published.year,
             "category": category_title,
             "category_id": category_id,
-            "category_url": category_files[category_id].url,
+            "category_url": category_url,
+            "group_id": group_id,
+            "series_url": f"{topic_files[topic_id].url}#{group_id}" if series else category_url,
             "topic": topic_title,
             "topic_id": topic_id,
             "topic_url": topic_files[topic_id].url,
@@ -276,13 +366,17 @@ def on_files(files: Files, *, config) -> Files:
     # Stable alphabetical/source tie-breakers make same-day builds reproducible.
     _posts.sort(key=lambda post: (post["title"], post["source"]))
     _posts.sort(key=lambda post: post["date"], reverse=True)
+    _mark_editions(_posts)
     _post_by_source = {post["source"]: post for post in _posts}
 
     for key, title, topic_id in CATEGORIES:
         posts = [post for post in _posts if post["category_id"] == key]
         category = {
             "id": key, "title": title, "description": topic_definitions[topic_id][1],
-            "url": category_files[key].url, "posts": posts, "groups": _groups(posts),
+            "url": category_urls[key],
+            "parent_url": topic_files[topic_id].url, "parent_title": topic_definitions[topic_id][0],
+            "redirect_url": category_urls[key] if key in ALIASES else None,
+            "posts": posts, "groups": _groups(posts),
             "count": len(posts), "topic_id": topic_id,
         }
         _categories.append(category)
@@ -290,11 +384,12 @@ def on_files(files: Files, *, config) -> Files:
 
     for key, title, description in TOPICS:
         posts = [post for post in _posts if post["topic_id"] == key]
+        categories = [category for category in _categories if category["topic_id"] == key]
         topic = {
             "id": key, "title": title, "description": description,
-            "url": topic_files[key].url, "posts": posts, "groups": _groups(posts),
-            "count": len(posts),
-            "categories": [category for category in _categories if category["topic_id"] == key],
+            "url": topic_files[key].url, "posts": posts, "count": len(posts),
+            "categories": categories,
+            "groups": [group for category in categories for group in category["groups"]],
         }
         _topics.append(topic)
         _landing_by_source[f"topics/{key}.md"] = topic
@@ -311,6 +406,11 @@ def on_files(files: Files, *, config) -> Files:
             "description": str(metadata.get("description") or ""),
             "url": file.url, "posts": posts, "groups": _groups(posts), "count": len(posts),
         }
+
+    for landing in _landing_by_source.values():
+        key = landing["id"]
+        fragments = LEGACY_FRAGMENTS.get(ALIASES.get(key, key), ())
+        landing["legacy_fragments"] = {slug: i for i, slug in enumerate(fragments, 1)}
 
     for year in sorted({post["year"] for post in _posts}, reverse=True):
         _archives.append({"year": year, "posts": [post for post in _posts if post["year"] == year]})
@@ -352,7 +452,18 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
         page.meta["description"] = landing["description"]
         page.meta["comments"] = False
         page.meta["search"] = {"exclude": True}
+        if landing.get("redirect_url") and config.get("site_url"):
+            page.canonical_url = urljoin(config["site_url"], landing["redirect_url"])
     return markdown
+
+
+def on_template_context(context: dict, *, template_name, config):
+    if template_name == "sitemap.xml":
+        context["pages"] = [
+            file for file in context["pages"]
+            if not _landing_by_source.get(file.src_uri, {}).get("redirect_url")
+        ]
+    return context
 
 
 def on_page_context(context: dict, *, page, config, nav) -> dict:
@@ -361,12 +472,9 @@ def on_page_context(context: dict, *, page, config, nav) -> dict:
         # Two posts can share both a headline and a publication date. Keep
         # their distinct links together on the short home index only.
         rows = groupby(_posts, key=lambda item: (item["date"], item["title"]))
-        context["home_posts"] = [
-            dict(next(items), alternatives=list(items))
-            for _, items in islice(rows, 12)
-        ]
+        context["home_posts"] = [next(items) for _, items in islice(rows, 12)]
     series_posts: list[dict] = []
-    previous = following = None
+    previous = following = series_position = None
     if post:
         if post["series"]:
             series_posts = sorted(
@@ -375,6 +483,8 @@ def on_page_context(context: dict, *, page, config, nav) -> dict:
             )
         siblings = series_posts or [candidate for candidate in _posts if candidate["category_id"] == post["category_id"]]
         position = siblings.index(post)
+        if series_posts:
+            series_position = position + 1
         previous = siblings[position - 1] if position > 0 else None
         following = siblings[position + 1] if position + 1 < len(siblings) else None
     context.update(
@@ -385,6 +495,7 @@ def on_page_context(context: dict, *, page, config, nav) -> dict:
         blog_post=post,
         blog_topic=_landing_by_source.get(page.file.src_uri),
         blog_series_posts=series_posts,
+        blog_series_position=series_position,
         blog_prev=previous,
         blog_next=following,
         posts_count=len(_posts),
@@ -406,6 +517,7 @@ def on_post_build(*, config):
         post = posts.get(entry["location"])
         if post:
             entry["article"] = {
-                key: post[key] for key in ("title", "date", "series", "category", "topic", "languages")
+                key: post[key] for key in ("date", "series", "category", "topic", "languages")
             }
+            entry["article"]["title"] = post["list_title"]
     path.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

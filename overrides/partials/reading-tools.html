@@ -18,14 +18,14 @@
       {% if blog_series_posts %}
       <nav class="paper-series" aria-label="系列文章">
         <strong>{{ blog_post.series | e }}
-          {% for post in blog_series_posts %}{% if post.url == blog_post.url %}<small>第 {{ loop.index }} / {{ loop.length }} 篇</small>{% endif %}{% endfor %}
+          <small>第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇</small>
         </strong>
         <ol class="paper-series__list">
           {% for post in blog_series_posts %}
-          <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.title | e }}</a></li>
+          <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.list_title | e }}</a></li>
           {% endfor %}
         </ol>
-        <a href="{{ blog_post.category_url | url }}">全部{{ blog_post.category | e }}文章 →</a>
+        <a href="{{ blog_post.series_url | url }}">查看{{ blog_post.series | e }}系列 →</a>
       </nav>
       {% endif %}
     </div>

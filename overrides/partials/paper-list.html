@@ -1,29 +1,66 @@
-{% macro post_list(posts, show_year=false, latest=false) %}
+{% macro post_list(posts, show_year=false, latest=false, home=false, archive=false) %}
 <ul class="paper-posts" role="list">
 {% for post in posts %}
-  <li class="paper-post-row">
+  <li class="paper-post-row"{% if archive %} data-topic="{{ post.topic_id }}" data-series="{{ post.series | e }}" data-category="{{ post.category | e }}"{% endif %}>
     <div class="paper-post-title">
-      <a href="{{ post.url | url }}">{{ post.title | e }}</a>
-      {%- if latest and loop.first %}<span class="paper-latest" role="img" aria-label="最新文章"></span>{% endif %}
-      {% if post.alternatives %}
+      {% if home and post.editions %}
+        {{ post.title | e }}
         <span class="paper-editions">
-          {% for entry in [post] + post.alternatives %}
-          <a href="{{ entry.url | url }}">{{ entry.category | e }}</a>
+          {% for edition in post.editions %}
+          <a href="{{ edition.url | url }}"{% if loop.first %} class="paper-post-link"{% endif %} aria-label="{{ post.title | e }} · {{ edition.label | e }}">{{ edition.label | e }}</a>
           {% endfor %}
         </span>
-      {% elif (loop.previtem and loop.previtem.title == post.title) or (loop.nextitem and loop.nextitem.title == post.title) %}
-        <small>{{ post.category | e }}</small>
+      {% else %}
+        {% if post.subtitle and not post.editions %}
+          {% set heading, divider, detail = post.title, ' · ', post.subtitle %}
+        {% else %}
+          {% set heading, divider, detail = post.list_title.partition('｜') %}
+        {% endif %}
+        <a class="paper-post-link" href="{{ post.url | url }}">{{ heading | e }}
+          {%- if detail %}<span class="paper-subtitle"><span>{{ divider }}</span>{{ detail | e }}</span>{% endif -%}
+        </a>
       {% endif %}
     </div>
-    <time datetime="{{ post.date | e }}">{{ post.date.replace('-', '.') if show_year else post.date_short }}</time>
+    <div class="paper-row-meta">
+      <time datetime="{{ post.date | e }}">{{ post.date.replace('-', '.') if show_year else post.date_short }}</time>
+      {% if latest and loop.first %}<span class="paper-latest" hidden>新</span>{% endif %}
+      {% if home and post.topic_id != 'life' and not post.editions %}
+        <a class="paper-origin" href="{{ post.series_url | url }}">{{ (post.series or post.category) | e }}</a>
+      {% endif %}
+    </div>
   </li>
 {% endfor %}
 </ul>
 {% endmacro %}
 
-{% macro year_list(year, posts, latest=false) %}
-<section class="paper-year" id="year-{{ year }}" aria-labelledby="year-title-{{ year }}">
-  <h2 id="year-title-{{ year }}">{{ year }}</h2>
-  {{ post_list(posts, latest=latest) }}
+{% macro year_list(year, posts, latest=false, home=false, archive=false) %}
+<section class="paper-year" id="year-{{ year }}" aria-labelledby="year-title-{{ year }}" data-year="{{ year }}">
+  <h2 id="year-title-{{ year }}">{{ year }}{% if archive %}<small data-year-count>{{ posts | length }} 篇</small>{% endif %}</h2>
+  {{ post_list(posts, latest=latest, home=home, archive=archive) }}
 </section>
+{% endmacro %}
+
+{% macro directory(topic, local=false) %}
+{% set series = topic.groups | selectattr('is_series') | list %}
+{% set multiple = topic.categories | length > 1 %}
+{% if multiple or (series and (not local or topic.groups | length > 1)) %}
+<dl class="paper-directory">
+  {% if multiple %}
+    <dt>分类</dt>
+    <dd class="paper-links">
+      {% for category in topic.categories %}
+        <a href="{{ category.url | url }}">{{ category.title | e }}<small>{{ category.count }} 篇</small></a>
+      {% endfor %}
+    </dd>
+  {% endif %}
+  {% if series %}
+    <dt>{{ '课程' if topic.id == 'cs' or topic.id == 'csdiy' else '系列' }}</dt>
+    <dd class="paper-links">
+      {% for group in series %}
+        <a href="{% if not local %}{{ topic.url | url }}{% endif %}#{{ group.id | e }}">{{ group.title | e }}</a>
+      {% endfor %}
+    </dd>
+  {% endif %}
+</dl>
+{% endif %}
 {% endmacro %}

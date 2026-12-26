@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% from "partials/paper-list.html" import post_list, year_list with context %}
+{% from "partials/paper-list.html" import post_list, year_list, directory with context %}
 {% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block tabs %}{% endblock %}
 {% block site_nav %}{% endblock %}
@@ -13,21 +13,43 @@
           {% set original = (page.toc | first) if starts_with_title and page.toc else none %}
           {% set title = blog_post.title %}
           <header class="paper-article-header">
-            {# A course H1 may extend the short index title with a lesson title. #}
-            {% if blog_post.series and original and original.title.startswith(title + '：') %}
-              <div class="paper-course">
-                <a href="{{ blog_post.category_url | url }}">{{ blog_post.series | e }}</a>
+            <nav class="paper-trail" aria-label="文章位置">
+              <a href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
+              {% if blog_post.category != blog_post.topic %}
                 <span aria-hidden="true">/</span>
-                {{ title.removeprefix(blog_post.series).strip() | e }}
-              </div>
-              {% set title = original.title.split('：', 1)[1] | striptags %}
-            {% endif %}
+                <a href="{{ blog_post.category_url | url }}">{{ blog_post.category | e }}</a>
+              {% endif %}
+              {% if blog_post.series %}
+                <span aria-hidden="true">/</span>
+                <a href="{{ blog_post.series_url | url }}">{{ blog_post.series | e }}</a>
+                {% if original and original.title.startswith(title + '：') and title.startswith(blog_post.series) %}
+                  <span aria-hidden="true">/</span>
+                  {{ title.removeprefix(blog_post.series).strip() | e }}
+                  {% set title = original.title.split('：', 1)[1] | striptags %}
+                {% endif %}
+              {% endif %}
+            </nav>
             <h1{% if original %} id="{{ original.id | e }}"{% endif %}>{% for part in title.split(' | ') %}{% if not loop.first %} <span class="paper-divider">|</span> {% endif %}{{ part | e }}{% endfor %}</h1>
             <div class="paper-meta">
               <time datetime="{{ blog_post.date }}">{{ blog_post.date.replace('-', '.') }}</time>
               <span aria-hidden="true">·</span>
               <span>{{ blog_post.reading_minutes }} 分钟</span>
+              {% if blog_series_posts | length > 1 %}
+                <span aria-hidden="true">·</span>
+                <span>系列第 {{ blog_series_position }} / {{ blog_series_posts | length }} 篇</span>
+              {% endif %}
             </div>
+            {% if blog_post.editions %}
+              <nav class="paper-versions" aria-label="文章版本">
+                {% for edition in blog_post.editions %}
+                  {% if edition.url == blog_post.url %}
+                    <span aria-current="page">{{ edition.label | e }}</span>
+                  {% else %}
+                    <a href="{{ edition.url | url }}">{{ edition.label | e }}</a>
+                  {% endif %}
+                {% endfor %}
+              </nav>
+            {% endif %}
             {% if blog_post.summary %}<p class="paper-lead">{{ blog_post.summary | e }}</p>{% endif %}
           </header>
           <div class="paper-body">
@@ -39,8 +61,8 @@
           </nav>
           {% if blog_prev or blog_next %}
           <nav class="paper-pagination" aria-label="继续阅读">
-            {% if blog_prev %}<a href="{{ blog_prev.url | url }}"><span>上一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_prev.title | e }}</a>{% endif %}
-            {% if blog_next %}<a href="{{ blog_next.url | url }}"><span>下一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_next.title | e }}</a>{% endif %}
+            {% if blog_prev %}<a href="{{ blog_prev.url | url }}"><span>上一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_prev.list_title | e }}</a>{% endif %}
+            {% if blog_next %}<a href="{{ blog_next.url | url }}"><span>下一篇{% if blog_post.series %} · {{ blog_post.series | e }}{% endif %}</span>{{ blog_next.list_title | e }}</a>{% endif %}
           </nav>
           {% endif %}
           {% include "partials/comments.html" %}

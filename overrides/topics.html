@@ -1,20 +1,14 @@
 {% extends "main.html" %}
 {% block paper_content %}
-<div class="paper-index" id="paper-content">
+<div class="paper-index paper-topics" id="paper-content">
   <header class="paper-page-heading"><h1>专题</h1></header>
   {% for topic in blog_topics %}
   <section class="paper-topic" aria-labelledby="topic-{{ topic.id }}">
-    <h2 id="topic-{{ topic.id }}"><a href="{{ topic.url | url }}">{{ topic.title | e }}</a><span>{{ topic.count }} 篇</span></h2>
+    <h2 id="topic-{{ topic.id }}">
+      <a href="{{ topic.url | url }}">{{ topic.title | e }}<span>{{ topic.count }} 篇 <span aria-hidden="true">→</span></span></a>
+    </h2>
     <p>{{ topic.description | e }}</p>
-    <nav class="paper-links" aria-label="{{ topic.title | e }}的分类与系列">
-      {% if topic.categories | length > 1 %}
-        {% for category in topic.categories %}<a href="{{ category.url | url }}">{{ category.title | e }}</a>{% endfor %}
-      {% endif %}
-      {% for group in topic.groups %}
-        {% if group.title != '其他文章' %}<a href="{{ topic.url | url }}#group-{{ loop.index }}">{{ group.title | e }}</a>{% endif %}
-      {% endfor %}
-      <a href="{{ topic.url | url }}">全部 <span aria-hidden="true">→</span></a>
-    </nav>
+    {{ directory(topic) }}
   </section>
   {% endfor %}
 </div>

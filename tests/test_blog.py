@@ -212,6 +212,84 @@ class AutomaticPublishingTests(unittest.TestCase):
         self.assertEqual(len(self.links("archive/")), 14)
         self.assertIn("algo/1/", self.links("archive/"))
 
+    def test_topic_order_and_old_bookmarks_do_not_follow_dates(self):
+        for index, series in enumerate(("基础算法", "数据结构", "数论", "图论", "动态规划"), 1):
+            self.write(
+                f"algo/note-{index}.md",
+                f"---\ntitle: Note {index}\nseries: {series}\ndate: 2026-01-0{index}\n---\n",
+            )
+        self.write("solutions/contest.md", "# 比赛题解\n")
+        self.write("views/essay.md", "# 我的看法\n")
+        self.write("blog/diary.md", "---\nseries: 周记\n---\n# 这周\n")
+        self.build()
+        expected = ["fundamentals", "data-structures", "number-theory", "graphs", "dynamic-programming"]
+        algorithms = self.html("topics/algorithms/")
+        self.assertEqual(self.links("topics/algorithms/"),
+                         [f"algo/note-{i}/" for i in range(1, 6)] + ["solutions/contest/"])
+        self.assertNotIn("其他文章", algorithms + self.html("topics/life/"))
+        self.assertIn('id="solutions"', algorithms)
+        self.assertIn('id="views"', self.html("topics/life/"))
+        self.assertNotIn('href="#group-', algorithms)
+        self.assertNotIn('#group-', self.html("topics/"))
+        for page, number in (("topics/algorithms/", 4), ("algo/", 3)):
+            directory = PostLinks(self.html(page), "https://example.test/" + page, "paper-directory")
+            self.assertEqual(directory.fragments, expected)
+            section = self.html(page).split('id="fundamentals"', 1)[1].split("</section>", 1)[0]
+            self.assertIn(f'id="group-{number}"', section)
+            self.assertIn(f'id="group-title-{number}"', section)
+
+    def test_course_links_preserve_aliases_and_series_position(self):
+        self.write("csdiy/index.md", "# Original CS\n")
+        self.write("csdiy/net.md", "---\ntitle: 转发\nseries: CS 168\norder: 1\n---\n")
+        self.write("csdiy/route.md", "---\ntitle: 路由\nseries: CS 168\norder: 2\n---\n")
+        self.write("csdiy/other.md", "---\ntitle: 另一门课\nseries: CS106L\n---\n")
+        self.write("technology/tools.md", "# 工具\n")
+        self.build()
+        sitemap = (self.site / "sitemap.xml").read_text("utf-8")
+        for old, canonical in (("csdiy/", "topics/cs/"), ("technology/", "topics/technology/")):
+            source = self.html(old)
+            self.assertIn(f'href="https://example.test/{canonical}"', source)
+            self.assertIn("location.replace(", source)
+            self.assertIn("target.hash = location.hash", source)
+            self.assertIn("target.search = location.search", source)
+            self.assertEqual(self.links(old), self.links(canonical))
+            self.assertNotIn(f"<loc>https://example.test/{old}</loc>", sitemap)
+            self.assertEqual(sitemap.count(f"<loc>https://example.test/{canonical}</loc>"), 1)
+        self.assertIn('id="cs168"', self.html("topics/cs/"))
+        self.assertIn('id="group-2"', self.html("topics/cs/"))
+        self.assertIn('href="cs/#cs168"', self.html("topics/"))
+        page = self.html("csdiy/net/")
+        self.assertIn('href="../../topics/cs/#cs168"', page)
+        self.assertIn("系列第 1 / 2 篇", page)
+        self.assertIn("系列第 2 / 2 篇", self.html("csdiy/route/"))
+        for path in ("", "archive/", "topics/", "csdiy/net/"):
+            self.assertTrue({"topics/", "archive/", "about/"}.issubset(self.links(path, "paper-nav")))
+        self.assertEqual(page.count("data-paper-search>"), 2)
+
+    def test_subtitles_editions_and_filter_data_use_the_same_public_posts(self):
+        self.write("csdiy/cpu.md", "---\ntitle: Chapter 4\nsubtitle: Y86-64\nseries: CSAPP\ndate: 2026-05-04\n---\n处理器。\n")
+        self.write("csdiy/hidden.md", "---\ntitle: Hidden\nsubtitle: Secret\ndraft: true\n---\n")
+        for folder, label in (("blog", "含前言"), ("views", "看法版")):
+            self.write(f"{folder}/essay.md", f"---\ntitle: 同名\nedition: {label}\ndate: 2025-05-05\n---\n正文。\n")
+        self.build()
+        archive = self.html("archive/")
+        self.assertIn('data-topic="cs" data-series="CSAPP"', archive)
+        self.assertIn('data-year-count>2 篇', archive)
+        self.assertIn('data-year-count>1 篇', archive)
+        for name in ("keyword", "topic", "year", "month"):
+            self.assertIn(f'name="{name}"', archive)
+        self.assertNotIn("Secret", archive)
+        self.assertIn("Y86-64", self.html(""))
+        self.assertIn("Y86-64", self.html("topics/cs/"))
+        self.assertEqual(self.links("blog/essay/", "paper-versions"), ["views/essay/"])
+        self.assertEqual(self.links("views/essay/", "paper-versions"), ["blog/essay/"])
+        index = json.loads((self.site / "search/search_index.json").read_text("utf-8"))
+        titles = {entry["location"]: entry["article"]["title"] for entry in index["docs"] if "article" in entry}
+        self.assertEqual(titles, {
+            "csdiy/cpu/": "Chapter 4 · Y86-64", "blog/essay/": "同名 · 含前言", "views/essay/": "同名 · 看法版",
+        })
+        self.assertEqual(self.titles("archive/"), titles)
+
     def test_dates_sort_chronologically_and_plain_markdown_has_fallbacks(self):
         self.write("algo/dotted-date.md", "---\ntitle: Dotted date\ndate: 2026.10.2\n---\nBody.\n")
         self.write("algo/iso-date.md", "---\ntitle: ISO date\ndate: 2026-09-30\n---\nBody.\n")
@@ -371,6 +449,16 @@ class DateParsingTests(unittest.TestCase):
         cls.hook = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = cls.hook
         spec.loader.exec_module(cls.hook)
+
+    def test_new_series_fragments_keep_distinct_names_and_categories(self):
+        slug = self.hook._series_id
+        self.assertEqual(slug("csdiy", "CS 168"), "cs168")
+        names = ["C++", "C#", "C", "C_2b__2b_", "课 程", "课程", "测试/名称", 'a#%"?']
+        fragments = [slug("csdiy", name) for name in names]
+        self.assertEqual(len(set(fragments)), len(names))
+        for fragment in fragments:
+            self.assertRegex(fragment, r"^[\w-]+$")
+        self.assertNotEqual(slug("views", "随笔"), slug("blog", "随笔"))
 
     def test_supported_dates_and_invalid_values(self):
         for value in ("2026.3.4", "2026-03-04", date(2026, 3, 4),

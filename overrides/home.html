@@ -2,11 +2,10 @@
 {% block paper_content %}
 <div class="paper-index paper-home" id="paper-content">
   <header class="paper-intro">
-    <h1 class="paper-sr-only">{{ config.site_name | e }}</h1>
     {{ page.content }}
   </header>
   {% for year, posts in home_posts | groupby("year") | reverse %}
-    {{ year_list(year, posts, loop.first) }}
+    {{ year_list(year, posts, loop.first, home=true) }}
   {% else %}
     <p class="paper-empty">还没有文章，慢慢写。</p>
   {% endfor %}
