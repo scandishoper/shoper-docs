@@ -60,7 +60,7 @@
     <a href="{{ '' | url }}">首页</a>
     <a href="{{ 'archive/' | url }}">归档</a>
     <a href="{{ 'topics/' | url }}">专题</a>
-    {% if blog_post and 'material/search' in config.plugins %}<button type="button" data-paper-search>搜索</button>{% endif %}
+    {% if blog_post and 'material/search' in config.plugins %}<button type="button" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>搜索</button>{% endif %}
     <a href="{{ 'link/' | url }}">友链</a>
     <a href="{{ 'comments/' | url }}">留言</a>
     <a href="https://github.com/scandishoper">GitHub</a>

@@ -3,7 +3,8 @@
 <div class="paper-index" id="paper-content">
   <header class="paper-page-heading">
     <a class="paper-small-link" href="{{ 'topics/' | url }}">← 专题</a>
-    <h1>{{ blog_topic.title | e }}</h1>
+    {# Material's skip link targets the first heading of the original category index. #}
+    <h1{% if page.toc | first is defined %} id="{{ (page.toc | first).id | e }}" tabindex="-1"{% endif %}>{{ blog_topic.title | e }}</h1>
     {% if blog_topic.description %}<p>{{ blog_topic.description | e }}</p>{% endif %}
     {% if blog_topic.groups | length > 1 %}
     <nav class="paper-links" aria-label="课程与系列目录">

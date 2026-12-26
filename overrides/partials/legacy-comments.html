@@ -2,7 +2,7 @@
 <ul class="{% if replies %}paper-legacy-replies{% else %}paper-legacy-list{% endif %}" role="list">
   {% for comment in comments %}
   <li>
-    {% if page.meta.get('legacy_archive', false) and not replies %}<p class="paper-legacy-source">来自 <a href="{{ comment.source_url | e }}">{{ comment.source_title | e }}</a></p>{% endif %}
+    {% if page.meta.get('legacy_archive', false) and not replies %}<p class="paper-legacy-source">来自 {{ comment.source_title | e }}</p>{% endif %}
     <article class="paper-legacy-comment" id="legacy-comment-{{ comment.id | e }}">
       <header class="paper-legacy-meta">
         <strong>{{ comment.author | e }}</strong>

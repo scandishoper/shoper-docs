@@ -20,8 +20,6 @@ theme:
         icon: paper/sun
         name: 切换浅色阅读
   features:
-    - search.suggest
-    - search.highlight
     - content.code.copy
     - navigation.top
 
@@ -72,6 +70,8 @@ markdown_extensions:
       line_spans: __span
       pygments_lang_class: true
   - pymdownx.inlinehilite
+  - pymdownx.tilde:
+      subscript: false
   - pymdownx.snippets
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
@@ -88,6 +88,7 @@ extra_javascript:
   - assets/javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - javascripts/paper.js
+  - javascripts/search.js
 
 extra:
   generator: false

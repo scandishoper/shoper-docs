@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections import OrderedDict
 from datetime import date, datetime
 from itertools import groupby, islice
+import json
 import math
 from pathlib import Path, PurePosixPath
 import re
@@ -249,6 +250,7 @@ def on_files(files: Files, *, config) -> Files:
         title = str(metadata.get("title") or "").strip() or _first_heading(markdown) or path.stem
         text = re.sub(r"```.*?```|~~~.*?~~~", "", markdown, flags=re.S)
         reading_minutes = max(1, math.ceil(len(re.findall(r"[\u3400-\u9fff]", text)) / 400 + len(re.findall(r"\b[A-Za-z]+\b", text)) / 200))
+        languages = set(re.findall(r"(?im)^\s*(?:`{3,}|~{3,})[ \t]*([a-z][\w+#.-]*)", markdown))
         post = {
             "title": title,
             "url": file.url,
@@ -267,6 +269,7 @@ def on_files(files: Files, *, config) -> Files:
             "series": series,
             "order": order,
             "reading_minutes": reading_minutes,
+            "languages": sorted(languages - {"text", "plain", "plaintext"}),
         }
         _posts.append(post)
 
@@ -387,3 +390,22 @@ def on_page_context(context: dict, *, page, config, nav) -> dict:
         posts_count=len(_posts),
     )
     return context
+
+
+@event_priority(-100)
+def on_post_build(*, config):
+    """Annotate only the pages Material actually wrote to its public index."""
+    path = Path(config["site_dir"]) / "search" / "search_index.json"
+    if "material/search" not in config.plugins or not path.is_file():
+        return
+    index = json.loads(path.read_text(encoding="utf-8"))
+    posts = {post["url"]: post for post in _posts}
+    for entry in index["docs"]:
+        # One record per page, followed by its individual section anchors.
+        # Never append content from drafts or pages excluded from search.
+        post = posts.get(entry["location"])
+        if post:
+            entry["article"] = {
+                key: post[key] for key in ("title", "date", "series", "category", "topic", "languages")
+            }
+    path.write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

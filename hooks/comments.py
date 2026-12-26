@@ -7,7 +7,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape
 import json
 from pathlib import Path
-from urllib.parse import quote, unquote, urlsplit
+from urllib.parse import unquote, urlsplit
 
 import bleach
 import markdown
@@ -101,7 +101,6 @@ def build_threads(records: list[dict]) -> list[dict]:
             "reply_to": "",
             "children": [],
             "source_title": SOURCE_TITLES.get(original, unquote(original.rstrip("/").split("/")[-1])),
-            "source_url": "https://blog.scandidreams.top" + quote(original, safe="/+()"),
         }
     by_id = {record["id"]: record for record in records}
     roots = []

@@ -166,6 +166,37 @@ class AutomaticPublishingTests(unittest.TestCase):
         # The existing path, including the old pN slug, remains the published URL.
         self.assertTrue((self.site / "algo/p1/index.html").is_file())
 
+    def test_search_metadata_is_public_and_attached_once_per_article(self):
+        self.write(
+            "csdiy/net.md",
+            "---\ntitle: 路由笔记\nseries: CS 168\ndate: 2026-12-13\n---\n"
+            "## 分组转发\n\n```c++\nint main() {}\n```\n\n## IPv4\n\n首部。\n",
+        )
+        self.write(
+            "blog/excluded.md",
+            "---\ntitle: Excluded from results\nsearch:\n  exclude: true\n---\nExcluded.\n",
+        )
+        self.build()
+        docs = json.loads((self.site / "search/search_index.json").read_text("utf-8"))["docs"]
+        posts = [item for item in docs if "article" in item]
+        self.assertEqual([item["location"] for item in posts], ["csdiy/net/"])
+        self.assertEqual(posts[0]["article"], {
+            "title": "路由笔记", "series": "CS 168", "date": "2026-12-13",
+            "category": "CS 自学", "topic": "CS 自学", "languages": ["c++"],
+        })
+        self.assertIn("csdiy/net/#ipv4", {item["location"] for item in docs})
+        self.assertNotIn("blog/excluded/", self.search_locations())
+        for path in ("", "csdiy/net/"):
+            self.assertIn('id="paper-search"', self.html(path))
+            self.assertIn('aria-controls="paper-search"', self.html(path))
+
+    def test_skip_link_targets_the_visible_category_heading(self):
+        self.write("csdiy/index.md", "# Old heading\n")
+        self.build()
+        category = self.html("csdiy/")
+        self.assertIn('href="#old-heading" class="md-skip"', category)
+        self.assertIn('<h1 id="old-heading" tabindex="-1">CS 自学</h1>', category)
+
     def test_short_home_index_keeps_both_editions_and_full_archive(self):
         for folder in ("blog", "views"):
             self.write(f"{folder}/essay.md", "---\ntitle: Two views\ndate: 2026-04-10\n---\n")

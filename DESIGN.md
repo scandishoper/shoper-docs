@@ -22,7 +22,8 @@
 - 首页和列表使用 `overrides/home.html`、`overrides/archive.html`、`overrides/partials/paper-list.html`。专题模板为 `overrides/topics.html` 和 `overrides/topic.html`。
 - 阅读页保留原始标题锚点、正文、元数据、上一篇和下一篇、历史评论及按需加载的 Giscus。目录与系列导航共用 `overrides/partials/reading-tools.html`，正文见 `overrides/main.html`。
 - 右上角的 Aa 可调节正文的字体与字号。阅读页把搜索入口放在页脚，首页与索引页在页首提供搜索。隐私偏好也可从页脚打开。
-- 视觉规范集中在 `docs/stylesheets/paper.css`，搜索、阅读设置、目录定位和代码复制增强在 `docs/javascripts/paper.js`。
+- 视觉规范集中在 `docs/stylesheets/paper.css`，阅读设置、目录定位和代码复制增强在 `docs/javascripts/paper.js`。
+- 搜索弹窗在 `overrides/partials/search.html`，交互与匹配逻辑在 `docs/javascripts/search.js`。使用 MkDocs 生成的公开索引，`hooks/blog.py` 为每篇已收录的文章补充日期、专题、系列和代码语言。中文按完整词组搜索，课程编号允许省略空格。
 
 ## 发布与缓存
 
