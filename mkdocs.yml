@@ -7,7 +7,7 @@ repo_url: https://github.com/scandishoper/shoper-docs
 theme:
   name: material
   custom_dir: overrides
-  favicon: assets/2026-3-20-1.jpg
+  favicon: assets/shoper-icon.svg
   language: zh
   font: false
   palette:
@@ -28,6 +28,7 @@ hooks:
   - hooks/blog.py
   - hooks/comments.py
   - hooks/assets.py
+  - hooks/media.py
 
 plugins:
   - search:
@@ -86,13 +87,15 @@ extra_css:
   - stylesheets/paper.css
 extra_javascript:
   - javascripts/privacy.js
-  - assets/javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - javascripts/paper.js
   - javascripts/search.js
 
 extra:
   reader_script: javascripts/reader.js
+  library_script: javascripts/library.js
+  gallery_script: javascripts/gallery.js
+  math_script: assets/javascripts/mathjax.js
+  share_image: assets/shoper-share.png
   generator: false
   analytics:
     provider: google

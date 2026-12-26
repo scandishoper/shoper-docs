@@ -1,4 +1,5 @@
 ---
+description: 回看原文下线后保留下来的旧站留言和讨论。其他留言仍在各自的文章和留言板里。
 title: 旧站评论存档
 comments: false
 legacy_archive: true

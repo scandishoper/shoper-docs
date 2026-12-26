@@ -1,4 +1,5 @@
 ---
+description: 我叫 shoper，在武汉科技大学读计算机。这里有博客的来历、几篇适合从头读的文章和联系我的方式。
 title: 关于
 comments: false
 ---

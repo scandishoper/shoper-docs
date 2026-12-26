@@ -20,6 +20,7 @@ import unittest
 from urllib.parse import unquote, urljoin, urlsplit
 
 import yaml
+from bs4 import BeautifulSoup
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -371,6 +372,63 @@ class AutomaticPublishingTests(unittest.TestCase):
             section = self.html(page).split('id="fundamentals"', 1)[1].split("</section>", 1)[0]
             self.assertIn(f'id="group-{number}"', section)
             self.assertIn(f'id="group-title-{number}"', section)
+
+    def test_article_descriptions_sharing_and_math_loading(self):
+        config = yaml.safe_load(self.config_path.read_text("utf-8"))
+        config["markdown_extensions"].append({"pymdownx.arithmatex": {"generic": True}})
+        config["extra"] = {"math_script_url": "math.js", "share_image": "cover.png"}
+        self.config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        self.write("algo/plain.md", "---\ntitle: 'C++ & 流'\ndate: 2026-01-10\nupdated: 2026-01-14\n"
+                   "description: '显式摘要含有 \"引号\"、<vector> 和 & 字符。'\nsummary: 正文导语\n---\n文章内容。\n")
+        self.write("algo/eq.md", "---\ntitle: 公式\ndate: 2026-01-11\nrss:\n"
+                   "  feed_description: 沿用已有的订阅摘要。\n---\n\n$x+1$\n")
+        self.write("blog/prose.md", "---\ntitle: 从正文提取\n---\n\n"
+                   "```text\n不要把这个代码块变成摘要\n```\n\n"
+                   "这是一篇略长一点的文章，应该从**第一段正文**提取可供分享的摘要。\n")
+        self.build()
+        plain = BeautifulSoup(self.html("algo/plain"), "html.parser")
+        meta = {el.get("name") or el.get("property"): el.get("content") for el in plain.find_all("meta")}
+        self.assertEqual(meta["description"], '显式摘要含有 "引号"、<vector> 和 & 字符。')
+        self.assertEqual(meta["description"], meta["og:description"])
+        self.assertEqual(meta["og:title"], "C++ & 流")
+        self.assertEqual(meta["og:image"], "https://example.test/cover.png")
+        self.assertEqual(meta["article:published_time"], "2026-01-10")
+        self.assertEqual(meta["article:modified_time"], "2026-01-14")
+        self.assertEqual(plain.select_one(".paper-lead").get_text(), "正文导语")
+        self.assertNotIn("tex-mml-chtml.js", str(plain))
+        formula = self.html("algo/eq")
+        self.assertIn('content="沿用已有的订阅摘要。"', formula)
+        self.assertIn("tex-mml-chtml.js", formula)
+        self.assertNotIn("article:modified_time", formula)
+        prose = BeautifulSoup(self.html("blog/prose"), "html.parser")
+        self.assertIn("第一段正文", prose.select_one("meta[name=description]")["content"])
+        self.assertNotIn("代码块", prose.select_one("meta[name=description]")["content"])
+        self.assertIsNone(prose.select_one(".paper-lead"))
+
+    def test_course_page_and_local_catalog_follow_published_posts(self):
+        config = yaml.safe_load(self.config_path.read_text("utf-8"))
+        config["extra"] = {"library_script_url": "library.js"}
+        self.config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        self.write("courses/cs168.md", "---\ntitle: 网络\ntemplate: course.html\n---\n# 网络\n")
+        self.write("reading.md", "---\ntitle: 我的阅读\ntemplate: reading.html\nnoindex: true\n"
+                   "search:\n  exclude: true\n---\n")
+        self.write("csdiy/z.md", "---\ntitle: 转发\nseries: CS 168\norder: 1\nreview: 选哪一跳？\n---\n")
+        self.write("csdiy/a.md", "---\ntitle: 路由\nseries: CS 168\norder: 2\n---\n")
+        self.write("csdiy/b.md", "---\ntitle: 未发布\nseries: CS 168\ndraft: true\n---\n")
+        self.build()
+        course = BeautifulSoup(self.html("courses/cs168"), "html.parser")
+        self.assertEqual([row["data-entry"] for row in course.select("li[data-entry]")],
+                         ["csdiy/z/", "csdiy/a/"])
+        self.assertIn("选哪一跳？", course.get_text())
+        self.assertIn('id="cs168"', self.html("topics/cs"))
+        self.assertIn('href="../../courses/cs168/"', self.html("csdiy/z"))
+        self.assertIn('data-article-key="csdiy/z/"', self.html("csdiy/z"))
+        shelf = self.html("reading")
+        self.assertIn('content="noindex,follow"', shelf)
+        self.assertIn('data-entry="csdiy/z/"', shelf)
+        self.assertNotIn("未发布", shelf)
+        self.assertNotIn("reading/", self.search_locations())
+        self.assertNotIn("/reading/", (self.site / "sitemap.xml").read_text("utf-8"))
 
     def test_course_links_preserve_aliases_and_series_position(self):
         self.write("csdiy/index.md", "# Original CS\n")

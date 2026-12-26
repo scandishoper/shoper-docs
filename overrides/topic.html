@@ -34,8 +34,12 @@
     {% set old = blog_topic.legacy_fragments.get(group.id) %}
     {% if old %}<span class="paper-old-anchor" id="group-{{ old }}"></span><span class="paper-old-anchor" id="group-title-{{ old }}"></span>{% endif %}
     <h2 id="heading-{{ group.id | e }}">
-      <a href="#{{ group.id | e }}">{{ '全部文章' if group.title == blog_topic.title and loop.length == 1 else group.title | e }}</a>
-      <span>{{ group.posts | length }} 篇</span>
+      {% if group.course_url %}
+        <a class="paper-course-entry" href="{{ group.course_url | url }}">{{ group.title | e }}<span>课程主页 →</span></a>
+      {% else %}
+        <a href="#{{ group.id | e }}">{{ '全部文章' if group.title == blog_topic.title and loop.length == 1 else group.title | e }}</a>
+        <span>{{ group.posts | length }} 篇</span>
+      {% endif %}
     </h2>
     {{ post_list(group.posts, show_year=true) }}
   </section>

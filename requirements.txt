@@ -7,3 +7,5 @@ mkdocs-rss-plugin
 mkdocs-redirects
 mkdocs-minify-plugin
 bleach>=6.2,<7
+beautifulsoup4>=4.12,<5
+Pillow>=11.3,<14

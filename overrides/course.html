@@ -1,0 +1,38 @@
+{% extends "main.html" %}
+{% block paper_content %}
+<div class="paper-index paper-course" id="paper-content" data-course>
+  <header class="paper-page-heading">
+    <nav class="paper-trail" aria-label="课程位置">
+      <a href="{{ 'topics/' | url }}">专题</a>
+      <span aria-hidden="true">/</span>
+      <a href="{{ 'topics/cs/' | url }}#{{ course.id | e }}">CS 自学</a>
+      {% include "partials/library-link.html" %}
+    </nav>
+    {{ page.content }}
+  </header>
+  <section aria-labelledby="route-title">
+    <div class="paper-route-head">
+      <h2 id="route-title">复习路线</h2>
+      <span data-course-summary>{{ course.posts | length }} 篇笔记</span>
+    </div>
+    <ol class="paper-route" role="list">
+      {% for post in course.posts %}
+        <li data-entry="{{ post.url | e }}">
+          <a href="{{ post.url | url }}">
+            <span class="paper-route-number" aria-hidden="true">{{ loop.index }}</span>
+            <div>
+              <h3>{{ post.list_title | e }}</h3>
+              {% if post.review %}<p>{{ post.review | e }}</p>{% endif %}
+              <div class="paper-route-meta"><time datetime="{{ post.date }}">{{ post.date.replace('-', '.') }}</time><span data-read-label hidden></span></div>
+            </div>
+          </a>
+        </li>
+      {% endfor %}
+    </ol>
+  </section>
+  <nav class="paper-index-links" aria-label="其他课程">
+    <a href="{{ 'topics/cs/' | url }}">← 全部 CS 笔记</a>
+    {% for group in courses if group.id != course.id %}<a href="{{ group.course_url | url }}">{{ group.title | e }}</a>{% endfor %}
+  </nav>
+</div>
+{% endblock %}

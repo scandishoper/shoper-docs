@@ -1,0 +1,23 @@
+{% if not page or page.meta.noindex or (blog_post and blog_post.protected) %}
+  <meta name="robots" content="noindex,follow">
+{% elif page.canonical_url %}
+  {% set title = blog_post.list_title if blog_post else (config.site_name ~ ' · 随笔与笔记' if page.is_homepage else page.title) %}
+  <meta property="og:type" content="{{ 'article' if blog_post else 'website' }}">
+  <meta property="og:site_name" content="{{ config.site_name | e }}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="{{ title | e }}">
+  <meta property="og:description" content="{{ paper_description | e }}">
+  <meta property="og:url" content="{{ page.canonical_url | e }}">
+  {% if config.extra.share_image and config.site_url %}
+    <meta property="og:image" content="{{ (config.site_url.rstrip('/') ~ '/' ~ config.extra.share_image) | e }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="shoper 的手写签名，计算机学习笔记与生活随笔">
+    <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  {% if blog_post %}
+    <meta property="article:published_time" content="{{ blog_post.date }}">
+    {% if blog_post.updated %}<meta property="article:modified_time" content="{{ blog_post.updated }}">{% endif %}
+    <meta property="article:section" content="{{ blog_post.topic | e }}">
+  {% endif %}
+{% endif %}

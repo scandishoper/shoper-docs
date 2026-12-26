@@ -1,4 +1,5 @@
 ---
+description: 这里收着朋友们的博客和我常读的站点。想交换友链，也可以在这里留下博客名称、网址和一句简介。
 title: 友链
 comments: true
 friends:

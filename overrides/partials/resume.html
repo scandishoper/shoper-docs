@@ -1,0 +1,10 @@
+{% if config.extra.library_script_url and not blog_post.protected %}
+  <p class="paper-local-status" role="status"></p>
+  <div class="paper-resume" hidden>
+    <button type="button" data-resume>
+      <strong>继续上次阅读</strong><span data-percent></span>
+      <span class="paper-resume-section"></span>
+    </button>
+    <button type="button" data-restart title="清除此文的进度">从头读</button>
+  </div>
+{% endif %}

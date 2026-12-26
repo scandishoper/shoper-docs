@@ -40,7 +40,8 @@ summary: 一句话介绍这篇文章，按需填写。
 - 省略 `title` 时，依次取正文第一个一级标题或文件名。正文开头的一级标题会合并到页头，原有锚点保留。建议正文从 `##` 开始，依次使用 `###` 和 `####`。
 - 用 `subtitle` 补一行副标题。比如给 `CSAPP 第四章` 配上 `subtitle: Y86-64 处理器体系结构`。首页、专题、搜索和文章页都会显示这两部分。已有的 `主标题｜副标题` 写法在阅读页也会分行。
 - `date` 可省略：先取文件在 Git 中首次提交的日期，没有提交记录时取文件修改日期。建议显式填写 `YYYY-MM-DD`，固定发布日期；旧文章的日期格式仍兼容。
-- `summary` 可省略：只有显式填写时才展示摘要，不会自动截取正文；也兼容 `description`。
+- `summary` 是可选的正文导语。只想给网页和分享卡片写摘要时，用 `description`。网页摘要依次选用 `description`、`summary`、`rss.feed_description`，都没有时从正文提取，跳过代码块、公式和表格。
+- `review` 可填写一句适合复习时自问的问题。只有对应的课程主页会展示这句话。
 - `draft: true` 标记草稿：不会生成文章页面，也不会进入首页、专题、归档或搜索。发布时删除此项或改为 `false`。
 - 文章默认开启评论；需要关闭时填写 `comments: false`，也可显式写 `comments: true`。
 - 系列文章可填写 `series: CSAPP`，再通过数字 `order: 2` 指定系列中的顺序。数字越小越靠前；没有 `order` 的文章排在其后，按日期从早到晚排列。普通文章无需填写。
@@ -71,8 +72,15 @@ notice:
 
 - 首页和归档按发布日期排列。首页展示最近 12 行，最新一篇在发布日起的 7 天内显示“新”，按北京时间计算。
 - 归档可以组合筛选年份、月份、专题和标题或系列关键词。选定年份后可选择当年有文章的月份。筛选条件保存在网址里，例如 [2026 年的 CS 168 笔记](https://blog.shoper.work/archive/?year=2026&topic=cs&keyword=CS168)。要搜索正文，请用页首的放大镜。
-- 专题按知识顺序排列。分享系列时可以直接复制分组标题的链接，例如 [CS 168](https://blog.shoper.work/topics/cs/#cs168) 和 [数据结构](https://blog.shoper.work/topics/algorithms/#data-structures)。新系列自动获得链接，展示顺序和自定义短地址在 `hooks/blog.py` 的 `SERIES_IDS` 中维护。
+- 专题按知识顺序排列。分享系列时可以直接复制分组标题的链接，例如 [CS 168](https://blog.shoper.work/courses/cs168/) 和 [数据结构](https://blog.shoper.work/topics/algorithms/#data-structures)。新系列自动获得链接，展示顺序和自定义短地址在 `hooks/blog.py` 的 `SERIES_IDS` 中维护。
 - 已有文章的文件位置、网址和评论保持不变。旧分类首页 `/csdiy/` 和 `/technology/` 会转到对应专题。后续若移动或重命名文章，网址会随之变化。
+
+## 维护课程和插图
+
+- [CS 自学](https://blog.shoper.work/topics/cs/) 保留原来的分类和章节锚点。四门课的介绍与资料在 `docs/courses/` 下。课程文件的名称与 `SERIES_IDS["csdiy"]` 中的短地址一致，模板为 `course.html`。
+- 增加章节时，在 `docs/csdiy/` 下照常写文章，填写已有的 `series` 和学习顺序 `order` 即可。课程主页、目录和前后篇共用这个顺序。没有主页的新系列仍会指向专题里的分组。
+- 图文教程优先用 Markdown 的相对路径引用本站原图，把关键信息写在方括号中。构建后会自动设置图片宽高和延迟加载。大小合适的图片还会生成 WebP 预览。点击无外链的插图可查看原图，用左右方向键切换，按 Esc 返回。
+- 段内公式用 `$...$`，独立公式的两行 `$$` 各占一行。列表中的独立公式和上下两行分隔符一起缩进四个空格。
 
 ## 阅读长笔记
 
@@ -80,6 +88,9 @@ notice:
 - 阅读设置在页首的 Aa 中。字号和字体会保存在当前浏览器，点击“恢复默认设置”可以同时重置字体、字号和代码偏好。随笔默认宋体，技术笔记默认黑体。
 - 代码围栏尽量标注实际语言。编译命令用 `bash`，构建脚本用 `cmake`，C++ 用 `cpp`，GNU 汇编用 `gas`，普通输出用 `text`。超过 36 行的代码默认显示约 14 行预览，仍可复制整段。各代码块可以单独切换换行或展开阅读。
 - 宽表格在表格区域内左右滑动，长表格在表内上下滚动时保留表头。文章内跳转和分享仍使用原小节的链接。
+- 用标题下方的书签收藏文章。在首页、归档或阅读设置里打开[我的阅读](https://blog.shoper.work/reading/)，可以续读、移除单条记录、撤销移除，或者暂停记录。清空阅读记录会保留收藏。
+- 进度按正文位置估算，翻到文末即算读完。打开普通文章链接时可选择是否恢复进度，点击续读链接会直接定位。目录和搜索结果优先定位到你指定的章节。
+- 记录只保存在当前浏览器的本站存储中，不会跨浏览器或跨设备同步。清除浏览器站点数据会同时清除收藏和进度。禁用脚本或存储时仍可浏览正文。
 
 ## 本地预览
 
@@ -105,12 +116,19 @@ python -m mkdocs serve
 
 ## 检查与发布
 
+日常预览只需安装 `requirements.txt`。下面的发布检查还需要 Playwright 和 Chrome。没有安装 Chrome 时可先运行 `python -m playwright install chromium`，Windows 也可以用 `$env:BROWSER_CHANNEL = "msedge"` 选择 Edge。
+
 ```bash
+python -m pip install "playwright>=1.48,<2"
 python -m unittest discover -s tests
-python -m mkdocs build
+CI=true python -m mkdocs build --strict
+python scripts/check_site.py
+python scripts/check_browser.py
 ```
 
-文章检查完成后，按平时的方式提交并推送到 `main`。现有 GitHub Actions 会自动构建并部署到 GitHub Pages。
+PowerShell 下先执行 `$env:CI = "true"`，再执行 `python -m mkdocs build --strict`。正式构建使用 Git 历史生成日期，新增的 Markdown 文件需先有本地提交。无需推送即可在本机检查。
+
+推送到 `main` 后，GitHub Actions 在发布前检查生成的网页、站内链接、锚点、图片、重复文章、分享信息和常见的公式或 Markdown 标记残留。随后在 320 像素宽的浏览器中实测主要页面、各类长文、搜索、收藏和续读。检查通过后，直接用 MkDocs 的发布依赖 `ghp-import` 发布已验证的 `site/`。外部资源不参与自动检查，新加的外链和复杂公式仍需人工确认。
 
 自动索引逻辑位于 `hooks/blog.py`，在构建过程中扫描文章并生成列表，无需把生成的列表复制回 Markdown。日常写文章只需维护文章本身。
 

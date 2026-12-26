@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from itertools import groupby, islice
-from html import unescape
+from html import escape, unescape
 import json
 import math
 from pathlib import Path, PurePosixPath
@@ -19,6 +19,7 @@ import subprocess
 from typing import Any
 from urllib.parse import urljoin, urlsplit
 
+from markupsafe import escape as escape_attribute
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File, Files, InclusionLevel
 from mkdocs.utils.meta import get_data
@@ -39,6 +40,15 @@ CATEGORIES = (
     ("views", "看法", "life"),
     ("blog", "生活随笔", "life"),
 )
+
+PAGE_DESCRIPTIONS = {
+    "topics.md": "按专题找文章，从算法与题解、CS 自学、技术实践和生活随笔进入各个系列。",
+    "archive.md": "按时间翻阅 shoper 的全部文章，可以按年份、月份和专题缩小范围。",
+    "algo/index.md": "算法笔记，从基础算法、数据结构到图论、数论和动态规划。",
+    "solutions/index.md": "比赛和练习中的题解，记录读题、推导、实现和复盘的过程。",
+    "views/index.md": "我对大学生活、学习选择和参加竞赛的一些想法。",
+    "blog/index.md": "周记和日常随笔，记下在学校里经历的小事和当时的心情。",
+}
 
 # Paths and learning order are editorial choices, independent of post dates.
 # Unlisted series get a stable, category-scoped fragment automatically.
@@ -253,6 +263,7 @@ def _groups(posts: list[dict]) -> list[dict]:
             "id": groups[name][0]["group_id"],
             "title": name or groups[name][0]["category"],
             "is_series": bool(name),
+            "course_url": groups[name][0].get("course_url"),
             "posts": sorted(groups[name], key=_series_sort) if name else groups[name],
         }
         for name in names
@@ -341,6 +352,8 @@ def on_files(files: Files, *, config) -> Files:
         languages = set(re.findall(r"(?im)^\s*(?:`{3,}|~{3,})[ \t]*([a-z][\w+#.-]*)", markdown))
         group_id = _series_id(category_id, series)
         category_url = category_urls[category_id]
+        course = files.get_file_from_path(f"courses/{group_id}.md") if category_id == "csdiy" and series else None
+        series_url = f"{topic_files[topic_id].url}#{group_id}" if series else category_url
         subtitle = str(metadata.get("subtitle") or "").strip()
         post = {
             "title": title,
@@ -358,11 +371,14 @@ def on_files(files: Files, *, config) -> Files:
             "category_id": category_id,
             "category_url": category_url,
             "group_id": group_id,
-            "series_url": f"{topic_files[topic_id].url}#{group_id}" if series else category_url,
+            "series_url": course.url if course else series_url,
+            "course_url": course.url if course else None,
             "topic": topic_title,
             "topic_id": topic_id,
             "topic_url": topic_files[topic_id].url,
-            "summary": str(metadata.get("summary") or metadata.get("description") or "").strip(),
+            "summary": str(metadata.get("summary") or "").strip(),
+            "review": str(metadata.get("review") or "").strip(),
+            "protected": bool(metadata.get("password") or metadata.get("password_file")),
             "series": series,
             "order": order,
             "reading_minutes": reading_minutes,
@@ -452,11 +468,10 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     if post:
         page.meta["title"] = post["title"]
         page.meta["date"] = post["date"]
-        page.meta.setdefault("description", post["summary"])
     elif landing:
         page.meta["template"] = "topic.html"
         page.meta["title"] = landing["title"]
-        page.meta["description"] = landing["description"]
+        page.meta["description"] = PAGE_DESCRIPTIONS.get(page.file.src_uri, landing["description"])
         page.meta["comments"] = False
         page.meta["search"] = {"exclude": True}
         if landing.get("redirect_url") and config.get("site_url"):
@@ -491,7 +506,7 @@ def on_template_context(context: dict, *, template_name, config):
     if template_name == "sitemap.xml":
         context["pages"] = [
             file for file in context["pages"]
-            if not _landing_by_source.get(file.src_uri, {}).get("redirect_url")
+            if file.src_uri != "reading.md" and not _landing_by_source.get(file.src_uri, {}).get("redirect_url")
         ]
     return context
 
@@ -556,8 +571,57 @@ def _reading_view(page, post: dict) -> dict:
     }
 
 
+def _plain_text(fragment: str) -> str:
+    """Discard formatting, without joining words split by block-level tags."""
+    fragment = re.sub(r"</?(?:p|li|[ou]l|div|pre|td|th|tr|br|blockquote|h[1-6])\b[^>]*>", " ", fragment, flags=re.I)
+    text = unescape(re.sub(r"<[^>]+>", "", fragment)).replace("\u200b", "")
+    return " ".join(text.split())
+
+
+def _description(page, post: dict | None, config) -> str:
+    """Descriptions are independent of the optional lead paragraph."""
+    meta = page.meta
+    if post and post["protected"]:
+        return post["list_title"]
+    rss = meta.get("rss")
+    for value in (meta.get("description"), meta.get("summary"),
+                  rss.get("feed_description") if isinstance(rss, dict) else None):
+        if value and str(value).strip():
+            return " ".join(str(value).split())
+    if not post:
+        return PAGE_DESCRIPTIONS.get(page.file.src_uri) or config.get("site_description") or page.title or config["site_name"]
+
+    # Skip examples and formula source, even in a post that opens with code.
+    content = re.sub(r"<(pre|script|style|table|svg)\b[^>]*>.*?</\1>", "", page.content, flags=re.S | re.I)
+    content = re.sub(r'<(span|div) class="arithmatex">.*?</\1>', "", content, flags=re.S)
+    paragraphs = (_plain_text(p) for p in re.findall(r"<p\b[^>]*>(.*?)</p>", content, re.S))
+    excerpt = " ".join(islice((p for p in paragraphs if len(p) > 8), 4))
+    if len(excerpt) < 22:
+        headings = re.findall(r"<h[2-6]\b[^>]*>(.*?)</h[2-6]>", content, re.S)
+        topics = "、".join(_plain_text(h).rstrip("¶") for h in headings[:4])
+        excerpt = " · ".join(filter(None, [post["list_title"], topics or excerpt or post["category"]]))
+    if len(excerpt) <= 126:
+        return excerpt
+    endings = list(re.finditer(r"[。？！…]", excerpt[:126]))
+    if endings and endings[-1].end() >= 40:
+        return excerpt[:endings[-1].end()]
+    return excerpt[:120].rstrip(" ，。、,") + "…"
+
+
 def on_page_context(context: dict, *, page, config, nav) -> dict:
     post = _post_by_source.get(page.file.src_uri)
+    description = _description(page, post, config)
+    # Material renders the description attribute without its own escape filter.
+    page.meta["description"] = escape_attribute(description)
+    context["paper_description"] = description
+    context["has_math"] = 'class="arithmatex"' in page.content
+    if page.meta.get("template") == "course.html":
+        groups = _landing_by_source["topics/cs.md"]["groups"]
+        courses = [group for group in groups if group["course_url"]]
+        course = next((group for group in courses if group["course_url"] == page.url), None)
+        if not course:
+            raise ValueError(f"{page.file.src_uri}: no published notes match this course ID")
+        context.update(course=course, courses=courses)
     if page.is_homepage:
         # Two posts can share both a headline and a publication date. Keep
         # their distinct links together on the short home index only.
@@ -605,6 +669,9 @@ def on_post_build(*, config):
     for entry in index["docs"]:
         # One record per page, followed by its individual section anchors.
         # Never append content from drafts or pages excluded from search.
+        # Keep searchable code and punctuation, discard only formatting.
+        # Material consumes escaped HTML, including literal C++ angle brackets.
+        entry["text"] = escape(_plain_text(entry.get("text", "")), quote=False)
         post = posts.get(entry["location"])
         if post:
             entry["article"] = {

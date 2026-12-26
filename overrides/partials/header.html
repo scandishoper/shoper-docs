@@ -1,5 +1,5 @@
 {% macro destinations() %}
-  <a href="{{ 'topics/' | url }}"{% if page and page.url == 'topics/' %} aria-current="page"{% elif blog_topic %} aria-current="location"{% endif %}>专题</a>
+  <a href="{{ 'topics/' | url }}"{% if page and page.url == 'topics/' %} aria-current="page"{% elif blog_topic or course %} aria-current="location"{% endif %}>专题</a>
   <a href="{{ 'archive/' | url }}"{% if page and page.url == 'archive/' %} aria-current="page"{% endif %}>归档</a>
   <a href="{{ 'about/' | url }}"{% if page and page.url == 'about/' %} aria-current="page"{% endif %}>关于</a>
 {% endmacro %}
@@ -35,4 +35,7 @@
     {% endif %}
     {% if 'material/search' in config.plugins %}{% include "partials/search.html" %}{% endif %}
   </div>
+  {% if blog_post and not blog_post.protected and config.extra.library_script_url %}
+    <div class="paper-progress" role="progressbar" aria-label="正文阅读进度" aria-valuenow="0" hidden><span></span></div>
+  {% endif %}
 </header>

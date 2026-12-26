@@ -1,4 +1,5 @@
 ---
+description: 给 shoper 留言，聊聊最近在学的东西，或告诉我博客里有哪些地方需要更正。
 title: 留言板
 comments: true
 guestbook: true

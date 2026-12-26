@@ -43,7 +43,7 @@
             <li><a href="{{ post.url | url }}"{% if post.url == blog_post.url %} aria-current="page"{% endif %}>{{ post.list_title | e }}</a></li>
             {% endfor %}
           </ol>
-          <a class="paper-series-all" href="{{ blog_post.series_url | url }}">查看 {{ blog_post.series | e }} 系列 →</a>
+          <a class="paper-series-all" href="{{ blog_post.series_url | url }}">查看 {{ blog_post.series | e }} {{ "课程主页" if blog_post.course_url else "系列" }} →</a>
         </nav>
       </div>
       {% endif %}
@@ -69,6 +69,7 @@
         <label class="paper-preference" hidden><input type="checkbox" name="fold" checked>折叠长代码</label>
       {% endif %}
       <button type="button" class="paper-restore">恢复默认设置</button>
+      {% include "partials/library-link.html" %}
     </div>
   </details>
 </div>

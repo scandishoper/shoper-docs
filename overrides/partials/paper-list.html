@@ -57,7 +57,7 @@
     <dt>{{ '课程' if topic.id == 'cs' or topic.id == 'csdiy' else '系列' }}</dt>
     <dd class="paper-links">
       {% for group in series %}
-        <a href="{% if not local %}{{ topic.url | url }}{% endif %}#{{ group.id | e }}">{{ group.title | e }}</a>
+        <a href="{% if group.course_url and not local %}{{ group.course_url | url }}{% else %}{% if not local %}{{ topic.url | url }}{% endif %}#{{ group.id | e }}{% endif %}">{{ group.title | e }}</a>
       {% endfor %}
     </dd>
   {% endif %}

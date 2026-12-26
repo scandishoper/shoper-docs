@@ -1,0 +1,42 @@
+{% extends "main.html" %}
+{% block paper_content %}
+<div class="paper-index paper-library" id="paper-content" data-library>
+  <header class="paper-page-heading">
+    <h1>我的阅读</h1>
+    <p>进度和收藏只保存在这个浏览器里。清空阅读记录会保留收藏。</p>
+  </header>
+  <noscript><p class="paper-empty">打开浏览器的 JavaScript 后，即可查看这台设备上的记录。</p></noscript>
+  <p class="paper-empty" data-storage-error role="status" hidden>浏览器无法访问本地存储。你仍可正常浏览全部文章。</p>
+  <div data-library-tools hidden>
+    <div class="paper-library-views" role="group" aria-label="阅读列表">
+      <button type="button" data-view="recent" aria-pressed="true">最近阅读 <span></span></button>
+      <button type="button" data-view="saved" aria-pressed="false">我的收藏 <span></span></button>
+    </div>
+    <div class="paper-library-message" hidden>
+      <span role="status"></span>
+      <button type="button" data-undo>撤销</button>
+    </div>
+    <ol class="paper-shelf" role="list" aria-label="文章列表"></ol>
+    <p class="paper-empty" data-empty></p>
+    <div class="paper-history-options">
+      <label><input type="checkbox" data-remember>记住阅读进度</label>
+      <button type="button" data-clear>清空阅读记录</button>
+    </div>
+  </div>
+  <template id="paper-catalog">
+    {% for post in blog_posts if not post.protected %}
+    <li data-entry="{{ post.url | e }}">
+      <a href="{{ post.url | url }}">
+        <span class="paper-shelf-title">{{ post.list_title | e }}</span>
+        <span class="paper-shelf-detail">{{ (post.series or post.category) | e }}<span data-read-label></span></span>
+      </a>
+      <button type="button" data-remove></button>
+    </li>
+    {% endfor %}
+  </template>
+  <nav class="paper-index-links" aria-label="找篇文章">
+    <a href="{{ 'topics/cs/' | url }}">浏览课程 →</a>
+    <a href="{{ 'archive/' | url }}">全部文章 →</a>
+  </nav>
+</div>
+{% endblock %}

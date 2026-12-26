@@ -2,7 +2,7 @@
 {% block paper_content %}
 <div class="paper-index paper-archive" id="paper-content">
   <header class="paper-page-heading">
-    <h1>归档</h1>
+    <div class="paper-archive-heading"><h1>归档</h1>{% include "partials/library-link.html" %}</div>
     <nav class="paper-links" aria-label="按年份浏览" data-archive-years>
       {% for archive in blog_archives %}<a href="#year-{{ archive.year }}">{{ archive.year }} 年 · {{ archive.posts | length }} 篇</a>{% endfor %}
     </nav>

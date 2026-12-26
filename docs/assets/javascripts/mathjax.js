@@ -12,6 +12,25 @@ window.MathJax = {
         }
       });
       MathJax.startup.defaultReady();
+    },
+    pageReady: async () => {
+      await MathJax.startup.defaultPageReady();
+      await document.fonts.ready;
+      if (!window.ResizeObserver) return;
+      const observer = new ResizeObserver(entries => {
+        for (const { target } of entries) {
+          if (target.scrollWidth > target.clientWidth + 2) {
+            target.tabIndex = 0;
+            target.setAttribute("role", "region");
+            target.setAttribute("aria-label", "长公式，可左右滚动");
+          } else {
+            target.removeAttribute("tabindex");
+            target.removeAttribute("role");
+            target.removeAttribute("aria-label");
+          }
+        }
+      });
+      document.querySelectorAll(".paper-body .arithmatex").forEach(box => observer.observe(box));
     }
   }
 };

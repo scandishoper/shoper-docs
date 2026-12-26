@@ -6,6 +6,10 @@
   {%- endif %}
 {%- endmacro %}
 {% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% elif blog_post %}<title>{{ blog_post.list_title | e }} · {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}{% endblock %}
+{% block extrahead %}
+  {{ super() }}
+  {% include "partials/share.html" %}
+{% endblock %}
 {% block analytics %}
   {# Material's default parameters access storage before its error handler.
      Denying local storage must not break reading, copying or preferences. #}
@@ -50,6 +54,7 @@
             <h1{% if reading.title_id %} id="{{ reading.title_id | e }}"{% endif %}>{{ heading(reading.title) }}
               {%- if reading.subtitle %}<span class="paper-heading-detail">{{ heading(reading.subtitle) }}</span>{% endif -%}
             </h1>
+            <div class="paper-meta-row">
             <div class="paper-meta">
               <time datetime="{{ blog_post.date }}">{{ blog_post.date.replace('-', '.') }}</time>
               {% if reading.blocks %}
@@ -60,6 +65,9 @@
                 <span>约 {{ blog_post.reading_minutes }} 分钟</span>
               {% endif %}
             </div>
+            {% include "partials/bookmark.html" %}
+            </div>
+            {% include "partials/resume.html" %}
             {% if blog_post.updated or page.meta.notice %}
               <aside class="paper-notice" aria-label="阅读提示">
                 {% if blog_post.updated %}<span>更新于 <time datetime="{{ blog_post.updated }}">{{ blog_post.updated.replace('-', '.') }}</time></span>{% endif %}
@@ -88,6 +96,7 @@
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="{{ blog_post.topic_url | url }}">{{ blog_post.topic | e }}</a>
             {% if blog_post.category != blog_post.topic %}<a href="{{ blog_post.category_url | url }}">{{ blog_post.category | e }}</a>{% endif %}
+            {% include "partials/library-link.html" %}
           </nav>
           {% if blog_prev or blog_next %}
           <nav class="paper-pagination" aria-label="继续阅读">
@@ -111,7 +120,17 @@
 {% endblock %}
 {% block scripts %}
   {{ super() }}
+  {% if has_math and config.extra.math_script_url %}
+    <script src="{{ config.extra.math_script_url | url }}"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  {% endif %}
+  {% if config.extra.gallery_script_url and page and '<img ' in page.content %}
+    <script src="{{ config.extra.gallery_script_url | url }}"></script>
+  {% endif %}
   {% if config.extra.reader_script_url and (blog_post or (page and '<pre' in page.content)) %}
     <script src="{{ config.extra.reader_script_url | url }}"></script>
+  {% endif %}
+  {% if config.extra.library_script_url and page and (blog_post or page.is_homepage or course or page.meta.template == 'reading.html') %}
+    <script src="{{ config.extra.library_script_url | url }}"></script>
   {% endif %}
 {% endblock %}

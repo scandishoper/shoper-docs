@@ -3,7 +3,13 @@
 <div class="paper-index paper-home" id="paper-content">
   <header class="paper-intro">
     {{ page.content }}
+    {% include "partials/library-link.html" %}
   </header>
+  {% if config.extra.library_script_url %}
+    <div class="paper-continue" hidden data-base="{{ '' | url }}" data-paths='{{ blog_posts | rejectattr("protected") | map(attribute="url") | list | tojson }}'>
+      <a><span>继续阅读</span><strong></strong><small></small></a>
+    </div>
+  {% endif %}
   {% for year, posts in home_posts | groupby("year") | reverse %}
     {{ year_list(year, posts, loop.first, home=true) }}
   {% else %}

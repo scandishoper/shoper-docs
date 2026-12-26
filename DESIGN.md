@@ -29,6 +29,13 @@
 - 视觉规范集中在 `docs/stylesheets/paper.css`。`docs/javascripts/reader.js` 处理目录、代码、表格和阅读偏好，只在文章或含代码块的页面引入。`docs/javascripts/paper.js` 保留公共交互及 Material 复制目标的修正。
 - 搜索弹窗在 `overrides/partials/search.html`，交互与匹配逻辑在 `docs/javascripts/search.js`。使用 MkDocs 生成的公开索引，`hooks/blog.py` 为每篇已收录的文章补充日期、专题、系列和代码语言。中文按完整词组搜索，课程编号允许省略空格。
 
+## 课程与本地阅读记录
+
+- 课程主页由 `overrides/course.html` 渲染。课程简介、资料链接和有序笔记列表共用单栏版心。每一项包含文章标题、可选的复习问题、日期和本地进度。原有的专题分组与旧锚点继续可用。
+- `docs/javascripts/library.js` 在首页、课程页、文章和“我的阅读”按需加载。阅读记录、收藏和暂停状态保存在本站的 `paper:reading:v1`。保存章节锚点、段落序号和段内相对位置，正文末尾之后的翻页导航和留言不计入进度。
+- `overrides/reading.html` 用本次构建的公开文章目录匹配本地记录。只链接到当前仍在公开目录里的文章。它不进入搜索索引和站点地图。
+- `hooks/media.py` 处理正文的本地位图。仅在文件体积有明显节省时生成缩略图，原图保留为后备地址。`docs/javascripts/gallery.js` 提供可用键盘操作的大图查看器。
+
 ## 历史内容与站点入口
 
 - `overrides/main.html` 在文章日期下方显示可选的 `updated` 和 `notice`。`hooks/blog.py` 只接受明确填写的修订日期，排版和迁移不更新此日期。
@@ -41,4 +48,6 @@
 
 `hooks/assets.py` 为本地 CSS 和 JavaScript 生成带内容哈希的文件名，避免 CDN 返回上个版本的资源。MkDocs 与 Material 版本由 `requirements.txt` 固定。
 
-发布前运行单元测试与严格构建，检查桌面、手机、深色模式、搜索、目录、阅读设置和代码复制。
+`overrides/partials/share.html` 为可索引页面生成分享信息。文章修改日期只使用作者明确设置的 `updated`。首页和文章共用一张 1200 × 630 的签名图。公式渲染库仅在含有数学标记时加载，搜索在输入查询时才请求索引。
+
+正式构建后运行 `scripts/check_site.py` 和 `scripts/check_browser.py`。浏览器检查在本地读取构建文件，屏蔽第三方请求。改动阅读器时还要检查桌面、深色模式、目录、阅读设置、公式排版和代码复制。

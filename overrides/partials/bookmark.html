@@ -1,0 +1,8 @@
+{% if config.extra.library_script_url and not blog_post.protected %}
+  <div class="paper-reading-actions" data-article-key="{{ blog_post.url | e }}" data-title="{{ blog_post.list_title | e }}">
+    <button class="paper-bookmark" type="button" aria-pressed="false" aria-label="收藏文章" title="收藏文章" hidden>
+      <svg aria-hidden="true" width="18" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M5 3h14v18l-7-4.5L5 21z"/></svg>
+      <span>收藏</span>
+    </button>
+  </div>
+{% endif %}
