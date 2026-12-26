@@ -50,26 +50,25 @@
       
     
     
-      <link rel="stylesheet" href="../stylesheets/paper.1d186eb6023a.css">
+      <link rel="stylesheet" href="../stylesheets/paper.7243f6ced9f0.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
   
+  <script>
+    try { window.localStorage.getItem("paper:size"); }
+    catch {
+      window.__md_get = () => null;
+      window.__md_set = () => {};
+    }
+  </script>
   
   
-      
-  
-
-
-  
+    
   
 
 <script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-8JQ8PJF435"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-8JQ8PJF435",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-8JQ8PJF435",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
   
-    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
-  
-
-    
 
     
   </head>
@@ -118,7 +117,7 @@
 
       
       
-      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>
+      <button class="paper-search-button" type="button" aria-label="搜索文章" aria-haspopup="dialog" aria-controls="paper-search" hidden data-paper-search>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" aria-hidden="true"><circle cx="10.6" cy="10.6" r="7.5"/><path d="m16 16 5 5"/></svg>
       </button>
       
@@ -183,17 +182,20 @@
         
           
           <div class="paper-body"><h1 id="shoper">你好，我是 shoper。<a class="headerlink" href="#shoper" title="此章节的链接">&para;</a></h1>
-<p>一名 24 级、28 届本科计算机专业学生。</p>
-<p>这个博客记录我的算法学习、实用工具和 CS 自学笔记，也收集学习历程中的想法与生活里的片段。</p>
-<h2 id="_1">保持联系<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<p>欢迎交流学习问题或提出建议。</p>
+<p>我在武汉科技大学读计算机，2024 级，预计 2028 年毕业。</p>
+<p>刚开始写博客时，我常把做过的算法题和容易忘的写法记下来。现在我在学计算机系统、网络和 C++，写笔记时也喜欢从一个具体的问题讲起。下次复习，顺着这个问题就能把一整章串起来。</p>
+<h2 id="start">从这里读起<a class="headerlink" href="#start" title="此章节的链接">&para;</a></h2>
 <ul>
-<li><a href="https://github.com/scandishoper">GitHub</a></li>
-<li>QQ 群：<code>963401049</code></li>
-<li><a href="../link/">朋友们的博客</a></li>
+<li><a href="../csdiy/p69/">一张转发表是怎么来的？</a> 从路由器的一次查表，回顾 CS 168 的路由课。</li>
+<li><a href="../csdiy/p70/">从 p[5000] 到 free(buf)</a> 跟着一行 C 代码，理清虚拟内存和地址翻译。</li>
+<li><a href="../technology/p71/">CMake 复习笔记</a> 从一条 g++ 命令，走到多目录的 C++ 工程。</li>
 </ul>
+<p>想看写代码以外的事，可以从<a href="../blog/p28/">大一上总述</a>读起。我也把一些没想明白的事和当时的心情留在了这里。</p>
+<h2 id="_1">保持联系<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
+<p>文章里有没讲清楚或写错的地方，欢迎在那篇文章下方告诉我。也可以来<a href="../comments/">留言板</a>聊聊，或加入 QQ 群 <code>963401049</code>。</p>
+<p><a href="https://github.com/scandishoper">我的 GitHub</a> · <a href="../link/">朋友们的博客</a></p>
 <h2 id="_2">关于这里<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
-<p>博客内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可，代码部分采用 <a href="https://opensource.org/license/mit">MIT License</a>。</p>
+<p>本站用 <a href="https://github.com/scandishoper/shoper-docs">MkDocs Material</a> 搭建。博客内容采用 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> 许可，代码部分采用 <a href="https://opensource.org/license/mit">MIT License</a>。</p>
 <p>Stay hungry, stay foolish.</p></div>
           
         
@@ -216,102 +218,60 @@
       
 <footer class="paper-footer">
   <nav aria-label="页脚">
-    <a href="..">首页</a>
-    <a href="../archive/">归档</a>
-    <a href="../topics/">专题</a>
-    
-    <a href="../link/">友链</a>
-    <a href="../comments/">留言</a>
-    <a href="https://github.com/scandishoper">GitHub</a>
-    <a href="../feed_rss_created.xml">RSS</a>
-    <a href="#__consent">隐私偏好</a>
+    <div role="group" aria-label="站内导航">
+      <a href="..">首页</a>
+      <a href="../topics/">专题</a>
+      <a href="../archive/">归档</a>
+      <a href="./">关于</a>
+      <button type="button" aria-haspopup="dialog" aria-controls="paper-search" hidden data-paper-search>搜索</button>
+    </div>
+    <div role="group" aria-label="交流与订阅">
+      <a href="../link/">友链</a>
+      <a href="../comments/">留言</a>
+      <a href="https://github.com/scandishoper">GitHub</a>
+      <a href="../feed_rss_created.xml">RSS</a>
+      <button type="button" aria-haspopup="dialog" aria-controls="__consent" data-paper-privacy hidden>隐私偏好</button>
+    </div>
   </nav>
+  
+    <div class="paper-consent-prompt" hidden>
+      <span>允许用 Google Analytics 统计访问量吗？</span>
+      <div>
+        <button type="button" data-analytics-choice="no">拒绝</button>
+        <button type="button" data-analytics-choice="yes">允许</button>
+      </div>
+    </div>
+    <p class="paper-privacy-result" role="status"></p>
+    <noscript>浏览器关闭了脚本，本站不会加载访问统计。</noscript>
+  
 </footer>
+
+  <dialog id="__consent" class="paper-privacy" aria-labelledby="privacy-title" data-property="G-8JQ8PJF435">
+    <form>
+      <div class="paper-privacy-heading">
+        <h2 id="privacy-title">隐私偏好</h2>
+        <button type="button" aria-label="关闭隐私偏好" data-privacy-close autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <label><input type="checkbox" id="__settings" name="analytics" aria-describedby="analytics-help">允许访问统计</label>
+      <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
+      <h3>GitHub 讨论区</h3>
+      <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
+      <p>选择保存在此浏览器，可随时修改。</p>
+      <div class="paper-privacy-actions">
+        <button type="button" data-analytics-choice="no">拒绝统计</button>
+        <button type="submit">保存偏好</button>
+      </div>
+    </form>
+  </dialog>
+
 
     </div>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-    
-      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
-        <div class="md-consent__overlay"></div>
-        <aside class="md-consent__inner">
-          <form class="md-consent__form md-grid md-typeset" name="consent">
-            
-
-
-
-<h4>关于访问统计</h4>
-<p>可选择允许匿名访问统计，帮助我了解哪些文章更有用。拒绝不会影响阅读。</p>
-<input class="md-toggle" type="checkbox" id="__settings" >
-<div class="md-consent__settings">
-  <ul class="task-list">
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="analytics" checked>
-      <span class="task-list-indicator"></span>
-      Google Analytics
-    </label>
-  </li>
-
-      
-    
-    
-      
-        
-  
-  
-    
-    
-  
-  <li class="task-list-item">
-    <label class="task-list-control">
-      <input type="checkbox" name="github" checked>
-      <span class="task-list-indicator"></span>
-      GitHub
-    </label>
-  </li>
-
-      
-    
-    
-  </ul>
-</div>
-<div class="md-consent__controls">
-  
-    
-      <button class="md-button md-button--primary">同意</button>
-    
-    
-    
-  
-    
-    
-      <button type="reset" class="md-button md-button--primary">拒绝</button>
-    
-    
-  
-    
-    
-    
-      <label class="md-button" for="__settings">管理设定</label>
-    
-  
-</div>
-          </form>
-        </aside>
-      </div>
-      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
     
     
       
@@ -322,13 +282,15 @@
   
       <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
       
+        <script src="../javascripts/privacy.cb3b1f6f69e9.js"></script>
+      
         <script src="../assets/javascripts/mathjax.71dd5a51821e.js"></script>
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../javascripts/paper.90d223532f68.js"></script>
+        <script src="../javascripts/paper.6e0d96acde77.js"></script>
       
-        <script src="../javascripts/search.dd11ac40039f.js"></script>
+        <script src="../javascripts/search.36e78fc3745f.js"></script>
       
     
   

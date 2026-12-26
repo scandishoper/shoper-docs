@@ -9,6 +9,23 @@
     fresh.hidden = age < 0 || age >= 7;
   }
 
+  // A moved article can be suggested even if the search index is offline.
+  const recovered = document.querySelector(".paper-recovered");
+  if (recovered) {
+    const root = new URL(recovered.dataset.siteRoot, location.href).pathname;
+    if (location.pathname.startsWith(root)) {
+      try {
+        const path = "/" + decodeURIComponent(location.pathname.slice(root.length))
+          .replace(/(?:\/index\.html|\/)?$/, "/");
+        for (const link of recovered.querySelectorAll("[data-old-path]")) {
+          if (link.dataset.oldPath !== path) continue;
+          link.hidden = recovered.hidden = false;
+          break;
+        }
+      } catch { /* A malformed URL still has the normal recovery links. */ }
+    }
+  }
+
   // Filter the rendered archive, without downloading the full-text search index.
   const filters = document.querySelector(".paper-filters");
   if (filters) {
@@ -124,29 +141,98 @@
     requestAnimationFrame(repairCodeCopyTargets);
   }
 
+  // A retired emoji CDN should leave a readable original shortcode.
+  for (const image of document.querySelectorAll("img.paper-legacy-emoji")) {
+    const fallback = () => image.replaceWith(document.createTextNode(image.alt));
+    if (image.complete && !image.naturalWidth) fallback();
+    else image.addEventListener("error", fallback, { once: true });
+  }
+
+  // The archive is plain HTML. A bookmarked reply may be inside a closed
+  // disclosure, including on visits through Back/Forward.
+  const archive = document.querySelector("details#legacy-comments");
+  if (archive) {
+    function showArchivedComment() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !archive.contains(target)) return;
+      archive.open = true;
+      target.scrollIntoView({ block: "start" });
+    }
+    // Also reopen when a reader follows the same fragment twice.
+    document.querySelector(".paper-archive-jump")?.addEventListener("click", () => { archive.open = true; });
+    showArchivedComment();
+    window.addEventListener("hashchange", showArchivedComment);
+  }
+
   const comments = document.querySelector("[data-paper-comments]");
   if (comments) {
-    const button = comments.querySelector("button");
+    const button = comments.querySelector("[data-load-discussion]");
     const status = comments.querySelector("[role=status]");
     const container = comments.querySelector(".giscus");
     const theme = () => document.body.dataset.mdColorScheme === "slate" ? "transparent_dark" : "light";
+    const frame = () => container.querySelector("iframe.giscus-frame");
+    const origin = "https://giscus.app";
+    let loading = false;
+    let timeout;
+
+    function syncTheme() {
+      frame()?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, origin);
+    }
+    function finish(loaded) {
+      if (!loading) return;
+      loading = false;
+      clearTimeout(timeout);
+      container.removeAttribute("aria-busy");
+      if (!loaded) container.replaceChildren();
+      button.disabled = false;
+      button.setAttribute("aria-expanded", String(loaded));
+      button.textContent = loaded ? "收起讨论" : "重新加载";
+      status.textContent = loaded ? "" : "暂时无法加载讨论，可以重试或前往 GitHub。";
+      if (loaded) syncTheme();
+    }
+
+    // A successful client.js response does not mean the embedded discussion
+    // loaded. Wait for the frame's first size message before reporting success.
+    window.addEventListener("message", event => {
+      if (!loading || event.origin !== origin || !event.source || event.source !== frame()?.contentWindow) return;
+      if (event.data?.giscus?.resizeHeight > 0) finish(true);
+    });
+    button.hidden = false;
     button.addEventListener("click", () => {
-      if (container.querySelector("script")) return;
+      if (loading) return;
+      if (frame()) {
+        container.hidden = !container.hidden;
+        button.setAttribute("aria-expanded", String(!container.hidden));
+        button.textContent = container.hidden ? "重新展开" : "收起讨论";
+        if (!container.hidden) syncTheme();
+        return;
+      }
+      try {
+        window.localStorage.getItem("giscus-session");
+      } catch {
+        status.textContent = "浏览器已限制本地存储，请直接前往 GitHub 讨论区。";
+        return;
+      }
+      loading = true;
+      container.setAttribute("aria-busy", "true");
       button.disabled = true;
-      button.textContent = "正在加载评论…";
+      button.textContent = "加载中…";
+      status.textContent = "正在连接 GitHub 讨论区…";
       const script = document.createElement("script");
-      script.src = "https://giscus.app/client.js";
+      script.src = origin + "/client.js";
       script.async = true;
       script.crossOrigin = "anonymous";
-      const attributes = { repo: "scandishoper/shoper-docs", "repo-id": "R_kgDORRSjbg", category: "General", "category-id": "DIC_kwDORRSjbs4C2iWN", mapping: "pathname", strict: "0", "reactions-enabled": "1", "emit-metadata": "0", "input-position": "bottom", theme: theme(), lang: "zh-CN" };
-      Object.entries(attributes).forEach(([key, value]) => script.setAttribute(`data-${key}`, value));
-      script.addEventListener("load", () => { button.hidden = true; status.textContent = "评论由 GitHub Discussions 提供。"; });
-      script.addEventListener("error", () => { script.remove(); button.disabled = false; button.textContent = "重试加载评论"; status.textContent = "评论暂时无法加载，也可以通过下方链接前往 GitHub 交流。"; });
+      const attributes = {
+        repo: "scandishoper/shoper-docs", "repo-id": "R_kgDORRSjbg", category: "General",
+        "category-id": "DIC_kwDORRSjbs4C2iWN", mapping: "pathname", strict: "0",
+        "reactions-enabled": "1", "emit-metadata": "0", "input-position": "top",
+        theme: theme(), lang: "zh-CN"
+      };
+      Object.entries(attributes).forEach(([key, value]) => script.setAttribute("data-" + key, value));
+      script.addEventListener("error", () => { if (container.contains(script)) finish(false); });
+      timeout = setTimeout(() => finish(false), 20000);
       container.appendChild(script);
     });
-    new MutationObserver(() => {
-      const frame = container.querySelector("iframe.giscus-frame");
-      frame?.contentWindow?.postMessage({ giscus: { setConfig: { theme: theme() } } }, "https://giscus.app");
-    }).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
+    new MutationObserver(syncTheme).observe(document.body, { attributes: true, attributeFilter: ["data-md-color-scheme"] });
   }
 })();

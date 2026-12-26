@@ -190,7 +190,20 @@
     update();
   }
 
-  triggers.forEach(trigger => trigger.addEventListener("click", () => open(trigger)));
+  const recovery = document.querySelector(".paper-recovery-search");
+  if (recovery) {
+    recovery.hidden = false;
+    const input = recovery.elements.q;
+    recovery.addEventListener("submit", event => {
+      event.preventDefault();
+      query.value = input.value.trim();
+      open(input);
+    });
+  }
+  for (const trigger of triggers) {
+    trigger.hidden = false;
+    trigger.addEventListener("click", () => open(trigger));
+  }
   dialog.querySelector("[data-paper-search-close]").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", event => {
     if (event.target === dialog || event.target.closest("a")) dialog.close();
@@ -219,7 +232,7 @@
 
   document.addEventListener("keydown", event => {
     if (event.isComposing || event.ctrlKey || event.metaKey || event.altKey ||
-        document.querySelector(".paper-code-view[open]")) return;
+        document.querySelector(".paper-code-view[open], .paper-privacy[open]")) return;
     if (!dialog.open) {
       if (!["/", "s", "f"].includes(event.key) ||
           event.target.isContentEditable || event.target.matches("textarea, select, input:not([type=radio], [type=checkbox])")) return;
@@ -242,7 +255,7 @@
     const terms = patterns(params.get("h").slice(0, 160));
     if (terms.length) highlight(document.querySelector(".paper-body"), new RegExp(terms.map(t => t.source).join("|"), "giu"));
   }
-  if (params.has("q")) {
+  if (params.has("q") && !document.querySelector(".paper-privacy[open]")) {
     query.value = params.get("q").slice(0, 160);
     open();
   }
