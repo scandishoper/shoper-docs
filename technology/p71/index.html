@@ -1,0 +1,1874 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="记录计算机学习，也记录生活中的想法。">
+      
+      
+        <meta name="author" content="shoper">
+      
+      
+        <link rel="canonical" href="https://blog.shoper.work/technology/p71/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../p43/">
+      
+      
+        
+      
+      
+        <link rel="alternate" type="application/rss+xml" title="RSS 订阅" href="../../feed_rss_created.xml">
+        <link rel="alternate" type="application/rss+xml" title="已更新内容的 RSS 订阅" href="../../feed_rss_updated.xml">
+      
+      <link rel="icon" href="../../assets/2026-3-20-1.jpg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>CMake 复习笔记｜从一条 g++ 命令到多目录 C++ 工程 - shoper</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-8JQ8PJF435"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-8JQ8PJF435",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-8JQ8PJF435",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>if("undefined"!=typeof __md_analytics){var consent=__md_get("__consent");consent&&consent.analytics&&__md_analytics()}</script>
+  
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cmake-g-c" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <header class="md-header paper-header paper-header--reading" data-md-component="header">
+  <div class="md-header__inner">
+    <a class="paper-wordmark" href="../.." aria-label="shoper 首页">
+      <img src="../../assets/shoper.svg" width="305" height="130" alt="shoper">
+    </a>
+    <div class="md-header__title" data-md-component="header-title" hidden><div class="md-header__ellipsis"><span data-md-component="header-topic">shoper</span></div></div>
+    
+      
+
+
+<div class="paper-tools">
+  
+  <details class="paper-toc" name="reader-tool">
+    <summary aria-label="目录">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 5h.4M3 12h.4M3 19h.4M8 5h13M8 12h13M8 19h13"/></svg>
+      <span>目录</span>
+    </summary>
+    <div class="paper-menu">
+      
+      <nav aria-label="本文目录">
+        <strong>本文目录</strong>
+        
+<ul class="paper-toc-list">
+
+  <li><a href="#start">01 从一条 g++ 命令写出 CMakeLists.txt</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_1">第一次拆文件</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#cli">02 命令行每天怎么用</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_2">最常用的两条命令</a>
+    
+  </li>
+
+  <li><a href="#_3">先认清用的是哪一类生成器</a>
+    
+  </li>
+
+  <li><a href="#_4">命令速查</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#model">03 CMake 在什么时候做什么</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_5">从翻译单元到目标</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#project">04 把 BFS 做成主程序和测试共用的库</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#1-cmakeliststxt">文件 1 根目录的 CMakeLists.txt</a>
+    
+  </li>
+
+  <li><a href="#2-graphcmakeliststxt">文件 2 graph/CMakeLists.txt</a>
+    
+  </li>
+
+  <li><a href="#3-graphincludegraphshortest_pathhpp">文件 3 graph/include/graph/shortest_path.hpp</a>
+    
+  </li>
+
+  <li><a href="#4-graphsrcshortest_pathcpp">文件 4 graph/src/shortest_path.cpp</a>
+    
+  </li>
+
+  <li><a href="#5-appmaincpp">文件 5 app/main.cpp</a>
+    
+  </li>
+
+  <li><a href="#6-testsgraph_testcpp">文件 6 tests/graph_test.cpp</a>
+    
+  </li>
+
+  <li><a href="#_6">构建并验证</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#scope">05 PRIVATE、PUBLIC、INTERFACE 到底给谁用</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#include-cmake">把一行 include 反推回 CMake</a>
+    
+  </li>
+
+  <li><a href="#_7">静态库的一个细节</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#language">06 CMake 脚本语法速查</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_8">命令、参数和注释</a>
+    
+  </li>
+
+  <li><a href="#_9">变量名、变量值与缓存</a>
+    
+  </li>
+
+  <li><a href="#_10">先分清路径的起点</a>
+    
+  </li>
+
+  <li><a href="#_11">列表和字符串</a>
+    
+  </li>
+
+  <li><a href="#_12">条件、循环和数值计算</a>
+    
+  </li>
+
+  <li><a href="#_13">函数、宏和子目录的作用域</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#targets">07 给目标加源码、路径、编译选项和宏</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_14">文件归谁编译</a>
+    
+  </li>
+
+  <li><a href="#_15">从编译命令反查写法</a>
+    
+  </li>
+
+  <li><a href="#c">C++ 标准和警告</a>
+    
+  </li>
+
+  <li><a href="#_16">配置时取值和生成时取值</a>
+    
+  </li>
+
+  <li><a href="#configure_file">用 configure_file 生成版本头文件</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#libs">08 库和第三方依赖怎么接</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_17">先看手里有什么</a>
+    
+  </li>
+
+  <li><a href="#_18">静态库、动态库、纯头文件库</a>
+    
+  </li>
+
+  <li><a href="#cmake">使用现成的 CMake 包</a>
+    
+  </li>
+
+  <li><a href="#_19">只有头文件和预编译库</a>
+    
+  </li>
+
+  <li><a href="#windows">Windows 动态库为什么链接成功还打不开</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#outputs">09 构建产物、测试和安装</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#bin">想让程序统一出现在 bin 目录</a>
+    
+  </li>
+
+  <li><a href="#_20">跑一个测试和跑一组测试</a>
+    
+  </li>
+
+  <li><a href="#_21">安装到项目内的临时目录</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#debug">10 出错先看停在哪一步</a>
+    
+<ul class="paper-toc-sub">
+
+  <li><a href="#_22">常用的三种排查动作</a>
+    
+  </li>
+
+  <li><a href="#_23">手动制造两个错误，记住排查方向</a>
+    
+  </li>
+
+</ul>
+
+  </li>
+
+  <li><a href="#recall">11 合上笔记，能不能重新写出来</a>
+    
+  </li>
+
+</ul>
+
+      </nav>
+      
+      
+    </div>
+  </details>
+  
+  <details class="paper-font" name="reader-tool" hidden>
+    <summary aria-label="阅读设置">Aa</summary>
+    <div class="paper-menu">
+      <fieldset>
+        <legend>字号</legend>
+        
+        <label><input type="radio" name="size" value="small">小</label>
+        
+        <label><input type="radio" name="size" value="normal" checked>标准</label>
+        
+        <label><input type="radio" name="size" value="large">大</label>
+        
+      </fieldset>
+      <fieldset>
+        <legend>字体</legend>
+        <label><input type="radio" name="face" value="serif" checked>宋体</label>
+        <label><input type="radio" name="face" value="sans">黑体</label>
+      </fieldset>
+    </div>
+  </details>
+</div>
+    
+    
+      <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换深色阅读"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换深色阅读" for="__palette_1" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65"><path d="M20.7 14.3A9.12 9.12 0 0 1 9.8 3.4a9.05 9.05 0 1 0 10.9 10.9Z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换浅色阅读"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换浅色阅读" for="__palette_0" hidden>
+        <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-linecap="round" stroke-width="1.65"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v1m0 18v1M2 12h1m18 0h1M5 5l.7.7m12.6 12.6.7.7M5 19l.7-.7M18.3 5.7 19 5"/></svg>
+      </label>
+    
+  
+</form>
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
+      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
+      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+      <div class="md-search__suggest" data-md-component="search-suggest"></div>
+    </form>
+    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+  </div>
+</div>
+  </div>
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+          
+<div class="md-content paper-shell" data-md-component="content">
+  
+    <div class="paper-reading">
+      <article class="paper-article md-typeset" id="paper-content">
+        
+          
+          
+          
+          <header class="paper-article-header">
+            
+            
+            <h1 id="cmake-g-c">CMake 复习笔记｜从一条 g++ 命令到多目录 C++ 工程</h1>
+            <div class="paper-meta">
+              <time datetime="2026-12-26">2026.12.26</time>
+              <span aria-hidden="true">·</span>
+              <span>22 分钟</span>
+            </div>
+            
+          </header>
+          <div class="paper-body">
+            
+<p>写算法题时，我通常只关心一个文件。把 <code>main.cpp</code> 拆成 <code>main.cpp</code> 和 <code>solve.cpp</code> 后，编译命令多了一个文件名。再把算法提取成库，让主程序和测试共用，就得回答三个问题。<strong>哪些文件一起编译？哪个程序链接哪个库？使用这个库的人还需要知道什么？</strong></p>
+<p>这三个问题分别对应 CMake 里的<strong>源文件、目标和使用要求</strong>。记住它们的关系，即使忘了某条命令，也知道该去哪里查。</p>
+<p>本文使用 CMake 3.20 及以上版本和 C++17。主例只依赖标准库，命令默认从各示例的根目录执行。第一次练习按第 1～4 节走，以后从下表直接跳转。</p>
+<table>
+<thead>
+<tr>
+<th>我现在想做什么</th>
+<th>去哪里查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>从一条编译命令写出最小工程</td>
+<td><a href="#start">01 · 单文件与多文件</a></td>
+</tr>
+<tr>
+<td>配置、构建、运行、清理，切换 Debug 和 Release</td>
+<td><a href="#cli">02 · 命令行</a></td>
+</tr>
+<tr>
+<td>区分编译和链接，理解 target 与依赖</td>
+<td><a href="#model">03 · 构建流程</a></td>
+</tr>
+<tr>
+<td>复制一份能跑的多目录项目，带静态库和测试</td>
+<td><a href="#project">04 · 完整工程</a></td>
+</tr>
+<tr>
+<td>选择 <code>PRIVATE</code>、<code>PUBLIC</code>、<code>INTERFACE</code></td>
+<td><a href="#scope">05 · 依赖传播</a></td>
+</tr>
+<tr>
+<td>查变量、路径、引号、列表、字符串、判断、循环、函数</td>
+<td><a href="#language">06 · 脚本语法</a></td>
+</tr>
+<tr>
+<td>加源码、头文件、编译选项、宏、生成的配置文件</td>
+<td><a href="#targets">07 · 目标配置</a></td>
+</tr>
+<tr>
+<td>静态库、动态库、纯头文件库、第三方包</td>
+<td><a href="#libs">08 · 库和依赖</a></td>
+</tr>
+<tr>
+<td>指定产物目录、筛选测试、安装</td>
+<td><a href="#outputs">09 · 输出和交付</a></td>
+</tr>
+<tr>
+<td>头文件找不到、链接失败、DLL 缺失、缓存没变</td>
+<td><a href="#debug">10 · 排错</a></td>
+</tr>
+<tr>
+<td>凭记忆重写一个工程</td>
+<td><a href="#recall">11 · 速查与练习</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="start">01　从一条 g++ 命令写出 CMakeLists.txt<a class="headerlink" href="#start" title="此章节的链接">&para;</a></h2>
+<p>假设程序只有一个入口文件。用 GCC 直接构建时，我会写下这条命令。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>main.cpp<span class="w"> </span>-o<span class="w"> </span>app
+</span></code></pre></div>
+<p>在同一目录新建 <code>CMakeLists.txt</code>。注意文件名中的大写字母和 <code>Lists</code> 末尾的 <code>s</code>。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.20</span><span class="p">)</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">project</span><span class="p">(</span><span class="s">FirstApp</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>语句</th>
+<th>读成一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmake_minimum_required(VERSION 3.20)</code></td>
+<td>要求 CMake 至少为 3.20，同时以该版本的策略行为为基准</td>
+</tr>
+<tr>
+<td><code>project(FirstApp LANGUAGES CXX)</code></td>
+<td>工程叫 FirstApp，启用 C++，检测相应的编译器</td>
+</tr>
+<tr>
+<td><code>add_executable(app main.cpp)</code></td>
+<td>用 <code>main.cpp</code> 创建名为 <code>app</code> 的可执行目标</td>
+</tr>
+<tr>
+<td><code>target_compile_features(app PRIVATE cxx_std_17)</code></td>
+<td>app 至少需要 C++17，编译器默认已满足时可能不再显式加标准选项</td>
+</tr>
+</tbody>
+</table>
+<p><code>FirstApp</code> 是整个项目的名字，<code>app</code> 才是拿来构建、链接、设置属性的<strong>目标名</strong>。一个项目能有好几个目标。</p>
+<h3 id="_1">第一次拆文件<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h3>
+<p>把求解过程放进 <code>solve.cpp</code>，在 <code>solve.hpp</code> 中写声明。三个文件放在同一目录。</p>
+<p><strong><code>main.cpp</code></strong></p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"solve.hpp"</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">solve</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="p">}</span>
+</span></code></pre></div>
+<p><strong><code>solve.hpp</code></strong></p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="cp">#pragma once</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kt">int</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">);</span>
+</span></code></pre></div>
+<p><strong><code>solve.cpp</code></strong></p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">"solve.hpp"</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>手动编译时要把两个源文件都交给编译器。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>main.cpp<span class="w"> </span>solve.cpp<span class="w"> </span>-o<span class="w"> </span>app
+</span></code></pre></div>
+<p>对应的 <code>CMakeLists.txt</code> 只需改动 <code>add_executable</code> 那一行。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.20</span><span class="p">)</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">project</span><span class="p">(</span><span class="s">FirstApp</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">main.cpp</span><span class="w"> </span><span class="s">solve.cpp</span><span class="p">)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>#include "solve.hpp"</code> 让编译器看见函数声明。把 <code>solve.cpp</code> 列为源文件，才会把函数实现编译进这个程序。头文件也可以列出来，方便 IDE 展示，通常不需要把它当作独立的编译单元。</p>
+<p><strong>动手验证</strong>　先跑出 <code>12</code>。随后只从 <code>add_executable</code> 里删掉 <code>solve.cpp</code>，再构建一次。头文件还在，编译器知道怎样调用 <code>solve</code>，链接器却找不到它的定义。把源文件加回来再继续。</p>
+<h2 id="cli">02　命令行每天怎么用<a class="headerlink" href="#cli" title="此章节的链接">&para;</a></h2>
+<h3 id="_2">最常用的两条命令<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--parallel<span class="w"> </span><span class="m">4</span>
+</span></code></pre></div>
+<p>第一条读取 <code>-S</code> 指定的源码目录，向 <code>-B</code> 指定的构建目录写入缓存和构建规则。<code>.</code> 代表当前目录，<code>build</code> 不存在时会自动创建。第二条在这个构建目录中调用实际的构建工具，最多并行安排 4 个任务。</p>
+<p>编译完成后要单独运行程序。对于上一节的 <code>app</code>，常见路径如下。</p>
+<table>
+<thead>
+<tr>
+<th>环境</th>
+<th>运行命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux / macOS，普通 Ninja 或 Makefiles</td>
+<td><code>./build/app</code></td>
+</tr>
+<tr>
+<td>Windows PowerShell，普通 Ninja 或 MinGW Makefiles</td>
+<td><code>.\build\app.exe</code></td>
+</tr>
+<tr>
+<td>Windows PowerShell，Visual Studio，Debug</td>
+<td><code>.\build\Debug\app.exe</code></td>
+</tr>
+</tbody>
+</table>
+<p>这些路径假设目标在根目录创建，且没有自定义产物路径。<code>cmake --build</code> 只负责构建，不会替你运行主程序。</p>
+<h3 id="_3">先认清用的是哪一类生成器<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h3>
+<p><strong>生成器</strong>（generator）决定 CMake 生成哪种构建系统。用 <code>cmake --help</code> 查看当前机器支持的生成器，列表中的星号标出默认项。下面几组命令按环境选用，别在同一个构建目录中来回切换。</p>
+<p><strong>单配置</strong>，例如 Ninja、Unix Makefiles、MinGW Makefiles。配置时就选定构建类型。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-debug<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-debug
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-release<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Release
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-release
+</span></code></pre></div>
+<p>Windows 上已经装了 MinGW 和 <code>mingw32-make</code>，也可以这样写。前提是终端能找到相应工具。</p>
+<div class="language-powershell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">cmake</span> <span class="n">-S</span> <span class="p">.</span> <span class="n">-B</span> <span class="n">build-mingw</span> <span class="n">-G</span> <span class="s2">"MinGW Makefiles"</span> <span class="n">-DCMAKE_BUILD_TYPE</span><span class="p">=</span><span class="n">Debug</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">cmake</span> <span class="p">-</span><span class="n">-build</span> <span class="n">build-mingw</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="p">.\</span><span class="n">build-mingw</span><span class="p">\</span><span class="n">app</span><span class="p">.</span><span class="n">exe</span>
+</span></code></pre></div>
+<p><strong>多配置</strong>，例如 Visual Studio、Xcode、Ninja Multi-Config。一个构建目录保存多套配置，构建时再选。下面用 Ninja Multi-Config 演示，使用它需要安装 Ninja。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-multi<span class="w"> </span>-G<span class="w"> </span><span class="s2">"Ninja Multi-Config"</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-multi<span class="w"> </span>--config<span class="w"> </span>Debug
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-multi<span class="w"> </span>--config<span class="w"> </span>Release
+</span></code></pre></div>
+<p><code>CMAKE_BUILD_TYPE</code> 适用于单配置生成器，留空时不能假定就是 Debug。多配置生成器用 <code>--config</code>，后续运行测试和安装时也要选择同一配置。</p>
+<h3 id="_4">命令速查<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>目的</th>
+<th>命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>查看版本与可选生成器</td>
+<td><code>cmake --version</code>、<code>cmake --help</code></td>
+</tr>
+<tr>
+<td>建立或更新构建规则</td>
+<td><code>cmake -S . -B build</code></td>
+</tr>
+<tr>
+<td>配置时设置一个布尔变量</td>
+<td><code>cmake -S . -B build -DBUILD_TESTING=ON</code></td>
+</tr>
+<tr>
+<td>只构建 app 和它的依赖</td>
+<td><code>cmake --build build --target app</code></td>
+</tr>
+<tr>
+<td>打印实际编译、链接命令</td>
+<td><code>cmake --build build --verbose</code></td>
+</tr>
+<tr>
+<td>先清理产物再构建</td>
+<td><code>cmake --build build --clean-first</code></td>
+</tr>
+<tr>
+<td>只清理构建产物</td>
+<td><code>cmake --build build --target clean</code></td>
+</tr>
+<tr>
+<td>只查看已有缓存中的常用选项和帮助</td>
+<td><code>cmake -N -LH build</code></td>
+</tr>
+<tr>
+<td>查看某条命令的本机文档</td>
+<td><code>cmake --help-command target_link_libraries</code></td>
+</tr>
+<tr>
+<td>查看某个变量的本机文档</td>
+<td><code>cmake --help-variable CMAKE_BUILD_TYPE</code></td>
+</tr>
+<tr>
+<td>执行不需要构建目标的脚本</td>
+<td><code>cmake -P practice.cmake</code></td>
+</tr>
+</tbody>
+</table>
+<p>改了 <code>.cpp</code>，通常直接 <code>cmake --build build</code> 即可。改了 <code>CMakeLists.txt</code>，常见生成器会在构建时自动重新生成规则，也可以主动再跑一次配置。换编译器、生成器或移动整个项目时，优先使用新的构建目录。<code>clean</code> 会保留 <code>CMakeCache.txt</code>，因此无法解决生成器冲突。</p>
+<p>参考 <a href="https://cmake.org/cmake/help/v3.20/manual/cmake.1.html">CMake 命令行手册</a>。</p>
+<h2 id="model">03　CMake 在什么时候做什么<a class="headerlink" href="#model" title="此章节的链接">&para;</a></h2>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>CMakeLists.txt
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>    │  配置，读取脚本，查找工具，建立目标关系
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>    ▼
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>构建目录，保存 CMakeCache.txt 等文件
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>    │  生成
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>    ▼
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>build.ninja / Makefile / IDE 工程文件
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a>    │  cmake --build 调用实际构建工具
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a>    ▼
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a>编译源文件 → 归档或链接 → 库和程序
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>时机</th>
+<th>在做什么</th>
+<th>对应语法或工具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置 configure</td>
+<td>执行脚本、判断条件、查找包、建立目标关系</td>
+<td><code>set</code>、<code>if</code>、<code>find_package</code>、<code>message</code></td>
+</tr>
+<tr>
+<td>生成 generate</td>
+<td>将目标关系写成选定构建工具能执行的规则</td>
+<td><code>$&lt;CONFIG:Debug&gt;</code> 等生成器表达式</td>
+</tr>
+<tr>
+<td>构建 build</td>
+<td>调用编译器、归档器、链接器等工具，更新过期的文件</td>
+<td><code>cmake --build</code></td>
+</tr>
+<tr>
+<td>测试 test</td>
+<td>启动已注册的测试程序并收集结果</td>
+<td><code>ctest</code></td>
+</tr>
+<tr>
+<td>安装 install</td>
+<td>按规则把需要交付的文件复制到指定位置</td>
+<td><code>cmake --install</code></td>
+</tr>
+</tbody>
+</table>
+<p>通常第一条 <code>cmake -S . -B build</code> 同时完成配置和生成。<code>message(STATUS ...)</code> 在配置时打印，应用程序里的 <code>std::cout</code> 在运行时打印。分清这两个时机，调试时就知道该重跑哪条命令。</p>
+<h3 id="_5">从翻译单元到目标<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
+<p>以两个源文件为例，GCC 可以分三步完成工作。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-c<span class="w"> </span>main.cpp<span class="w"> </span>-o<span class="w"> </span>main.o
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>g++<span class="w"> </span>-std<span class="o">=</span>c++17<span class="w"> </span>-c<span class="w"> </span>solve.cpp<span class="w"> </span>-o<span class="w"> </span>solve.o
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>g++<span class="w"> </span>main.o<span class="w"> </span>solve.o<span class="w"> </span>-o<span class="w"> </span>app
+</span></code></pre></div>
+<p>每个 <code>.cpp</code> 连同预处理展开后的头文件构成一个翻译单元。两份实现分别编译为目标文件，最后链接成程序。CMake 里的 <strong>target</strong> 比这里的 <code>.o</code> 范围更广，可以是可执行程序、静态库、动态库，甚至是只携带使用要求的一组配置。</p>
+<p>如果把普通、具有外部链接的非 <code>inline</code> 函数定义直接放进头文件，两个源文件都包含它，链接时可能报告重复定义。<code>#pragma once</code> 只管同一个翻译单元内的重复包含。常见修复是把声明留在头文件，定义放进一个 <code>.cpp</code>。确实需要头文件定义时，再按语言规则考虑 <code>inline</code>。</p>
+<p>下一步把 <code>solve.cpp</code> 独立成库。以下写法替换第 1 节中的目标定义，文件位置保持不变。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">solver</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="s">solve.cpp</span><span class="p">)</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">solver</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}"</span><span class="p">)</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">solver</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">solver</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>app</code> 链接 <code>solver</code> 后，CMake 知道要先准备好库才能完成最终链接，也知道使用它要带上哪些编译要求。若测试程序也需要求解函数，再让测试链接 <code>solver</code> 即可。不要又把 <code>solve.cpp</code> 复制到每个使用者的源文件列表中。</p>
+<h2 id="project">04　把 BFS 做成主程序和测试共用的库<a class="headerlink" href="#project" title="此章节的链接">&para;</a></h2>
+<p>新建一个空目录，按下面的结构放好六个文件。这一节可以独立运行。给定一张有向无权图，<code>min_edges</code> 返回最短路径经过的边数，无法到达时返回空的 <code>std::optional</code>。顶点编号约定在 <code>[0, g.size())</code> 内。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>cmake-graph-demo/
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a>├── CMakeLists.txt
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a>├── app/
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>│   └── main.cpp
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>├── graph/
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a>│   ├── CMakeLists.txt
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>│   ├── include/
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a>│   │   └── graph/
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a>│   │       └── shortest_path.hpp
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a>│   └── src/
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a>│       └── shortest_path.cpp
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>└── tests/
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>    └── graph_test.cpp
+</span></code></pre></div>
+<p>项目里有三个构建目标。两个可执行程序各有自己的 <code>main</code>，都依赖同一个静态库。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>graph_demo  ───┐
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>               ├──&gt; graph  ──&gt; 公开头文件目录、C++17 要求
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>graph_test  ───┘
+</span></code></pre></div>
+<h3 id="1-cmakeliststxt">文件 1　根目录的 <code>CMakeLists.txt</code><a class="headerlink" href="#1-cmakeliststxt" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.20</span><span class="p">)</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">project</span><span class="p">(</span><span class="s">GraphDemo</span><span class="w"> </span><span class="s">VERSION</span><span class="w"> </span><span class="s">1.0.0</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_EXTENSIONS</span><span class="w"> </span><span class="s">OFF</span><span class="p">)</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="nb">option</span><span class="p">(</span><span class="s">GRAPH_TRACE</span><span class="w"> </span><span class="s2">"Print each visited vertex"</span><span class="w"> </span><span class="s">OFF</span><span class="p">)</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="nb">add_subdirectory</span><span class="p">(</span><span class="s">graph</span><span class="p">)</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">app/main.cpp</span><span class="p">)</span>
+</span><span id="__span-16-10"><a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span>
+</span><span id="__span-16-11"><a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a>
+</span><span id="__span-16-12"><a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="nb">include</span><span class="p">(</span><span class="s">CTest</span><span class="p">)</span>
+</span><span id="__span-16-13"><a id="__codelineno-16-13" name="__codelineno-16-13" href="#__codelineno-16-13"></a><span class="nb">if</span><span class="p">(</span><span class="s">BUILD_TESTING</span><span class="p">)</span>
+</span><span id="__span-16-14"><a id="__codelineno-16-14" name="__codelineno-16-14" href="#__codelineno-16-14"></a><span class="w">    </span><span class="nb">add_executable</span><span class="p">(</span><span class="s">graph_test</span><span class="w"> </span><span class="s">tests/graph_test.cpp</span><span class="p">)</span>
+</span><span id="__span-16-15"><a id="__codelineno-16-15" name="__codelineno-16-15" href="#__codelineno-16-15"></a><span class="w">    </span><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">graph_test</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span>
+</span><span id="__span-16-16"><a id="__codelineno-16-16" name="__codelineno-16-16" href="#__codelineno-16-16"></a><span class="w">    </span><span class="nb">add_test</span><span class="p">(</span><span class="s">NAME</span><span class="w"> </span><span class="s">graph_shortest_path</span><span class="w"> </span><span class="s">COMMAND</span><span class="w"> </span><span class="s">graph_test</span><span class="p">)</span>
+</span><span id="__span-16-17"><a id="__codelineno-16-17" name="__codelineno-16-17" href="#__codelineno-16-17"></a><span class="nb">endif</span><span class="p">()</span>
+</span><span id="__span-16-18"><a id="__codelineno-16-18" name="__codelineno-16-18" href="#__codelineno-16-18"></a>
+</span><span id="__span-16-19"><a id="__codelineno-16-19" name="__codelineno-16-19" href="#__codelineno-16-19"></a><span class="nb">install</span><span class="p">(</span><span class="s">TARGETS</span><span class="w"> </span><span class="s">graph_demo</span><span class="w"> </span><span class="s">RUNTIME</span><span class="w"> </span><span class="s">DESTINATION</span><span class="w"> </span><span class="s">bin</span><span class="p">)</span>
+</span></code></pre></div>
+<p>根目录负责把各部分接起来。<code>add_subdirectory(graph)</code> 会立即处理 <code>graph/CMakeLists.txt</code>，返回时库目标已经创建。<code>include(CTest)</code> 提供默认开启的 <code>BUILD_TESTING</code> 选项。<code>graph_test</code> 是可执行目标名，<code>graph_shortest_path</code> 是在 CTest 中登记的测试名。</p>
+<h3 id="2-graphcmakeliststxt">文件 2　<code>graph/CMakeLists.txt</code><a class="headerlink" href="#2-graphcmakeliststxt" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="s">src/shortest_path.cpp</span><span class="p">)</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PUBLIC</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/include"</span>
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="p">)</span>
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="nb">if</span><span class="p">(</span><span class="s">GRAPH_TRACE</span><span class="p">)</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">    </span><span class="nb">target_compile_definitions</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">GRAPH_TRACE=1</span><span class="p">)</span>
+</span><span id="__span-17-10"><a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="nb">endif</span><span class="p">()</span>
+</span></code></pre></div>
+<p>读这几行时把自己放在 <code>graph/</code> 子目录中。这里的 <code>src/shortest_path.cpp</code> 从该目录出发，<code>CMAKE_CURRENT_SOURCE_DIR</code> 指向该目录的绝对路径。根目录无须知道库的内部源文件名。</p>
+<h3 id="3-graphincludegraphshortest_pathhpp">文件 3　<code>graph/include/graph/shortest_path.hpp</code><a class="headerlink" href="#3-graphincludegraphshortest_pathhpp" title="此章节的链接">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="cp">#pragma once</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstddef&gt;</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;optional&gt;</span>
+</span><span id="__span-18-4"><a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+</span><span id="__span-18-5"><a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a>
+</span><span id="__span-18-6"><a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">graph</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-18-7"><a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="k">using</span><span class="w"> </span><span class="n">Graph</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="p">;</span>
+</span><span id="__span-18-8"><a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a>
+</span><span id="__span-18-9"><a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">min_edges</span><span class="p">(</span>
+</span><span id="__span-18-10"><a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Graph</span><span class="o">&amp;</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">goal</span><span class="p">);</span>
+</span><span id="__span-18-11"><a id="__codelineno-18-11" name="__codelineno-18-11" href="#__codelineno-18-11"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="4-graphsrcshortest_pathcpp">文件 4　<code>graph/src/shortest_path.cpp</code><a class="headerlink" href="#4-graphsrcshortest_pathcpp" title="此章节的链接">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;graph/shortest_path.hpp&gt;</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;queue&gt;</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a>
+</span><span id="__span-19-4"><a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="cp">#ifdef GRAPH_TRACE</span>
+</span><span id="__span-19-5"><a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-19-6"><a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="cp">#endif</span>
+</span><span id="__span-19-7"><a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a>
+</span><span id="__span-19-8"><a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="k">namespace</span><span class="w"> </span><span class="nn">graph</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-9"><a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">min_edges</span><span class="p">(</span>
+</span><span id="__span-19-10"><a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">Graph</span><span class="o">&amp;</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="w"> </span><span class="n">goal</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-11"><a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">optional</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">dist</span><span class="p">(</span><span class="n">g</span><span class="p">.</span><span class="n">size</span><span class="p">());</span>
+</span><span id="__span-19-12"><a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">queue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="kt">size_t</span><span class="o">&gt;</span><span class="w"> </span><span class="n">q</span><span class="p">;</span>
+</span><span id="__span-19-13"><a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">    </span><span class="n">dist</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">start</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-19-14"><a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">    </span><span class="n">q</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">start</span><span class="p">);</span>
+</span><span id="__span-19-15"><a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a>
+</span><span id="__span-19-16"><a id="__codelineno-19-16" name="__codelineno-19-16" href="#__codelineno-19-16"></a><span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">q</span><span class="p">.</span><span class="n">empty</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-17"><a id="__codelineno-19-17" name="__codelineno-19-17" href="#__codelineno-19-17"></a><span class="w">        </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">q</span><span class="p">.</span><span class="n">front</span><span class="p">();</span>
+</span><span id="__span-19-18"><a id="__codelineno-19-18" name="__codelineno-19-18" href="#__codelineno-19-18"></a><span class="w">        </span><span class="n">q</span><span class="p">.</span><span class="n">pop</span><span class="p">();</span>
+</span><span id="__span-19-19"><a id="__codelineno-19-19" name="__codelineno-19-19" href="#__codelineno-19-19"></a><span class="cp">#ifdef GRAPH_TRACE</span>
+</span><span id="__span-19-20"><a id="__codelineno-19-20" name="__codelineno-19-20" href="#__codelineno-19-20"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"visit "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">u</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-19-21"><a id="__codelineno-19-21" name="__codelineno-19-21" href="#__codelineno-19-21"></a><span class="cp">#endif</span>
+</span><span id="__span-19-22"><a id="__codelineno-19-22" name="__codelineno-19-22" href="#__codelineno-19-22"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">u</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">goal</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">dist</span><span class="p">[</span><span class="n">u</span><span class="p">];</span>
+</span><span id="__span-19-23"><a id="__codelineno-19-23" name="__codelineno-19-23" href="#__codelineno-19-23"></a>
+</span><span id="__span-19-24"><a id="__codelineno-19-24" name="__codelineno-19-24" href="#__codelineno-19-24"></a><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">g</span><span class="p">[</span><span class="n">u</span><span class="p">])</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-19-25"><a id="__codelineno-19-25" name="__codelineno-19-25" href="#__codelineno-19-25"></a><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dist</span><span class="p">.</span><span class="n">at</span><span class="p">(</span><span class="n">v</span><span class="p">).</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+</span><span id="__span-19-26"><a id="__codelineno-19-26" name="__codelineno-19-26" href="#__codelineno-19-26"></a><span class="w">            </span><span class="n">dist</span><span class="p">[</span><span class="n">v</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">dist</span><span class="p">[</span><span class="n">u</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-19-27"><a id="__codelineno-19-27" name="__codelineno-19-27" href="#__codelineno-19-27"></a><span class="w">            </span><span class="n">q</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">v</span><span class="p">);</span>
+</span><span id="__span-19-28"><a id="__codelineno-19-28" name="__codelineno-19-28" href="#__codelineno-19-28"></a><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-19-29"><a id="__codelineno-19-29" name="__codelineno-19-29" href="#__codelineno-19-29"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-19-30"><a id="__codelineno-19-30" name="__codelineno-19-30" href="#__codelineno-19-30"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">nullopt</span><span class="p">;</span>
+</span><span id="__span-19-31"><a id="__codelineno-19-31" name="__codelineno-19-31" href="#__codelineno-19-31"></a><span class="p">}</span>
+</span><span id="__span-19-32"><a id="__codelineno-19-32" name="__codelineno-19-32" href="#__codelineno-19-32"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="5-appmaincpp">文件 5　<code>app/main.cpp</code><a class="headerlink" href="#5-appmaincpp" title="此章节的链接">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;graph/shortest_path.hpp&gt;</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+</span><span id="__span-20-4"><a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-20-5"><a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">graph</span><span class="o">::</span><span class="n">Graph</span><span class="w"> </span><span class="n">g</span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{}};</span>
+</span><span id="__span-20-6"><a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">graph</span><span class="o">::</span><span class="n">min_edges</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">);</span>
+</span><span id="__span-20-7"><a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-20-8"><a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"0 -&gt; 3: "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="o">*</span><span class="n">d</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="sc">'\n'</span><span class="p">;</span>
+</span><span id="__span-20-9"><a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="p">}</span>
+</span></code></pre></div>
+<h3 id="6-testsgraph_testcpp">文件 6　<code>tests/graph_test.cpp</code><a class="headerlink" href="#6-testsgraph_testcpp" title="此章节的链接">&para;</a></h3>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;graph/shortest_path.hpp&gt;</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a>
+</span><span id="__span-21-4"><a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-5"><a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">graph</span><span class="o">::</span><span class="n">Graph</span><span class="w"> </span><span class="n">g</span><span class="p">{{</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{</span><span class="mi">3</span><span class="p">},</span><span class="w"> </span><span class="p">{}};</span>
+</span><span id="__span-21-6"><a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">graph</span><span class="o">::</span><span class="n">min_edges</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">2u</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-7"><a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expected distance 2</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+</span><span id="__span-21-8"><a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-21-9"><a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-21-10"><a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">graph</span><span class="o">::</span><span class="n">min_edges</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0u</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-11"><a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expected distance 0</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+</span><span id="__span-21-12"><a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-21-13"><a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-21-14"><a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">graph</span><span class="o">::</span><span class="n">min_edges</span><span class="p">(</span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">).</span><span class="n">has_value</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-21-15"><a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">        </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"expected no path</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+</span><span id="__span-21-16"><a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+</span><span id="__span-21-17"><a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-21-18"><a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-21-19"><a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="p">}</span>
+</span></code></pre></div>
+<p>每条失败分支返回非零值，CTest 据此判断失败。这里特意用了显式判断，即使 Release 配置定义了 <code>NDEBUG</code>，三个检查仍然会执行。</p>
+<h3 id="_6">构建并验证<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h3>
+<p>用单配置 Ninja 演示，没有 Ninja 时可以把 <code>-G Ninja</code> 换成已经安装的单配置生成器。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-G<span class="w"> </span>Ninja<span class="w"> </span>-DCMAKE_BUILD_TYPE<span class="o">=</span>Debug
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<p>Windows PowerShell 运行 <code>.\build\graph_demo.exe</code>，Linux 或 macOS 运行 <code>./build/graph_demo</code>。应输出 <code>0 -&gt; 3: 2</code>。CTest 显示 <strong>1/1 通过</strong>，因为只注册了一个测试程序，里面检查了三种情况。</p>
+<p>使用多配置生成器时，先在单独目录配置。例如已安装 Ninja 时可执行下面三条命令。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build-multi<span class="w"> </span>-G<span class="w"> </span><span class="s2">"Ninja Multi-Config"</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build-multi<span class="w"> </span>--config<span class="w"> </span>Debug
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build-multi<span class="w"> </span>-C<span class="w"> </span>Debug<span class="w"> </span>--output-on-failure
+</span></code></pre></div>
+<p>想确认到底访问了哪些顶点，可以只改一个开关。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DGRAPH_TRACE<span class="o">=</span>ON
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--verbose
+</span></code></pre></div>
+<p>再运行主程序，标准错误流会多出 <code>visit 0</code>、<code>visit 1</code>、<code>visit 2</code>、<code>visit 3</code>。恢复默认行为时显式传 <code>-DGRAPH_TRACE=OFF</code>，再构建一次。</p>
+<p>这里有两层同名开关。命令行的 <code>-DGRAPH_TRACE=ON</code> 写入 CMake 缓存，<code>if(GRAPH_TRACE)</code> 读取它。<code>target_compile_definitions</code> 再把 <code>GRAPH_TRACE=1</code> 交给 C++ 预处理器。如果省略这条命令，C++ 源文件就看不到这个宏。</p>
+<h2 id="scope">05　PRIVATE、PUBLIC、INTERFACE 到底给谁用<a class="headerlink" href="#scope" title="此章节的链接">&para;</a></h2>
+<p>读一句 <code>target_link_libraries(graph_demo PRIVATE graph)</code>。从左往右，<strong>graph_demo 使用 graph</strong>。讨论可见性时，左边是当前目标，右边是它依赖的库。</p>
+<p>对头文件目录、编译宏、编译选项和语言特性，可以直接套用下表。</p>
+<table>
+<thead>
+<tr>
+<th>关键字</th>
+<th>当前目标编译时使用</th>
+<th>链接当前目标的使用者也获得</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PRIVATE</code></td>
+<td>是</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>PUBLIC</code></td>
+<td>是</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>INTERFACE</code></td>
+<td>否</td>
+<td>是</td>
+</tr>
+</tbody>
+</table>
+<p>最实用的判断方法是先打开库的公开头文件，再问一句，<strong>别人只写一行 <code>#include</code>，需要哪些条件才能编译？</strong></p>
+<ul>
+<li><code>graph/include</code> 要用 <code>PUBLIC</code>。库的实现、主程序和测试都包含同一份公开头文件。</li>
+<li><code>cxx_std_17</code> 要用 <code>PUBLIC</code>。公开函数的返回类型含有 C++17 的 <code>std::optional</code>。若只有实现文件用到 C++17 特性，公开接口无需它，就可以改用 <code>PRIVATE</code>。</li>
+<li><code>GRAPH_TRACE=1</code> 用 <code>PRIVATE</code>。只有库实现里的日志代码关心它。</li>
+<li><code>graph_demo</code> 通过 <code>PRIVATE</code> 链接 <code>graph</code>，仍然能拿到 <code>graph</code> 声明的公开头文件路径和 C++17 要求。这个 <code>PRIVATE</code> 限定的是 <code>graph_demo</code> 继续向外提供什么。</li>
+<li>没有自己要编译的源文件、只提供头文件的库，通常用 <code>INTERFACE</code> 携带要求。</li>
+</ul>
+<h3 id="include-cmake">把一行 include 反推回 CMake<a class="headerlink" href="#include-cmake" title="此章节的链接">&para;</a></h3>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a>磁盘上的文件     graph/include/graph/shortest_path.hpp
+</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a>编译器搜索目录   graph/include/
+</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a>代码中的路径                   graph/shortest_path.hpp
+</span></code></pre></div>
+<p>如果把 <code>target_include_directories</code> 中的 <code>PUBLIC</code> 改成 <code>PRIVATE</code>，库仍能找到头文件，编译主程序时就会报错。这是观察“使用要求怎样沿依赖传播”最直接的实验。</p>
+<h3 id="_7">静态库的一个细节<a class="headerlink" href="#_7" title="此章节的链接">&para;</a></h3>
+<p>假设 <code>graph</code> 的实现调用了 <code>helper</code> 库，公开头文件里没有用到 helper 的类型。两个目标均已创建。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">helper</span><span class="p">)</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>graph_demo</code> 不会通过 <code>graph</code> 自动获得 <code>helper</code> 的头文件路径和编译宏。但普通静态库归档时不会把另一个普通库直接并进去。最终链接可执行文件时，CMake 仍会保留所需的 <code>helper</code> 链接依赖。<strong>编译要求是否传递</strong>和<strong>最终链接还需哪些库</strong>是两件事。</p>
+<p>如果 <code>graph</code> 的公开头文件还包含 <code>helper</code> 的头文件，使用者也需要这些头文件目录，这时通常改成 <code>target_link_libraries(graph PUBLIC helper)</code>。</p>
+<p>参考 <a href="https://cmake.org/cmake/help/v3.20/manual/cmake-buildsystem.7.html">构建系统与使用要求</a>、<a href="https://cmake.org/cmake/help/v3.20/command/target_link_libraries.html">链接依赖</a>及<a href="https://cmake.org/cmake/help/v3.20/policy/CMP0099.html">静态库私有依赖策略</a>。</p>
+<h2 id="language">06　CMake 脚本语法速查<a class="headerlink" href="#language" title="此章节的链接">&para;</a></h2>
+<p>想单独试变量、判断、列表和函数，可以把下面的小片段放进 <code>practice.cmake</code>，首行写 <code>cmake_minimum_required(VERSION 3.20)</code>，运行 <code>cmake -P practice.cmake</code>。<code>project</code>、<code>add_library</code>、<code>add_executable</code> 这类创建工程和目标的命令要放回 <code>CMakeLists.txt</code>，走常规配置流程。</p>
+<h3 id="_8">命令、参数和注释<a class="headerlink" href="#_8" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="c"># 单行注释</span>
+</span><span id="__span-27-2"><a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="nb">set</span><span class="p">(</span><span class="s">name</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span><span class="w">                </span><span class="c"># 参数之间用空白分隔</span>
+</span><span id="__span-27-3"><a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="nb">set</span><span class="p">(</span><span class="s">title</span><span class="w"> </span><span class="s2">"Graph Demo"</span><span class="p">)</span><span class="w">        </span><span class="c"># 整体作为一个参数</span>
+</span><span id="__span-27-4"><a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"name=${name}, title=${title}"</span><span class="p">)</span>
+</span><span id="__span-27-5"><a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a>
+</span><span id="__span-27-6"><a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="c">#[[</span>
+</span><span id="__span-27-7"><a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="c">多行注释可以放在这里。</span>
+</span><span id="__span-27-8"><a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="c">]]</span>
+</span><span id="__span-27-9"><a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s s-Multiline">[[literal: ${name}]]</span><span class="p">)</span>
+</span></code></pre></div>
+<ul>
+<li>命令名不区分大小写，通常写小写。变量名区分大小写，<code>name</code> 和 <code>NAME</code> 是两个变量。</li>
+<li>一条调用可以跨行，参数用空白分隔，无须逗号和行末分号。</li>
+<li><code>"..."</code> 保留一个参数，并展开变量。<code>[[...]]</code> 保留原文，最后一行会原样打印 <code>${name}</code>。</li>
+<li>CMake 里的分号常用作列表元素分隔符。写路径时优先用正斜杠，如 <code>"D:/C++ Projects/graph"</code>。</li>
+</ul>
+<h3 id="_9">变量名、变量值与缓存<a class="headerlink" href="#_9" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">SOURCES</span><span class="w"> </span><span class="s">main.cpp</span><span class="w"> </span><span class="s">solve.cpp</span><span class="p">)</span>
+</span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="nb">set</span><span class="p">(</span><span class="s">COPY_OF_SOURCES</span><span class="w"> </span><span class="o">${</span><span class="nv">SOURCES</span><span class="o">}</span><span class="p">)</span>
+</span><span id="__span-28-3"><a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"files=${SOURCES}"</span><span class="p">)</span><span class="w">     </span><span class="c"># files=main.cpp;solve.cpp</span>
+</span><span id="__span-28-4"><a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="nb">unset</span><span class="p">(</span><span class="s">COPY_OF_SOURCES</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>set(SOURCES ...)</code> 的第一个参数是要写入的<strong>变量名</strong>。<code>${SOURCES}</code> 表示先取出它的<strong>值</strong>。<code>list(APPEND SOURCES io.cpp)</code> 传变量名，因为它需要修改这个列表。</p>
+<table>
+<thead>
+<tr>
+<th>写法</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>set(NAME value)</code></td>
+<td>在当前作用域设置普通变量</td>
+</tr>
+<tr>
+<td><code>set(NAME value PARENT_SCOPE)</code></td>
+<td>写入直接上层作用域，当前层的绑定不随之改变</td>
+</tr>
+<tr>
+<td><code>set(MAX_N 1000 CACHE STRING "Graph limit")</code></td>
+<td>缓存可配置的值，通常保留用户先前的设置</td>
+</tr>
+<tr>
+<td><code>option(GRAPH_TRACE "Trace BFS" OFF)</code></td>
+<td>声明布尔选项，通常创建 BOOL 缓存项</td>
+</tr>
+<tr>
+<td><code>${NAME}</code></td>
+<td>先查普通变量，未绑定时再查同名缓存项</td>
+</tr>
+<tr>
+<td><code>$CACHE{NAME}</code></td>
+<td>直接读取缓存项</td>
+</tr>
+<tr>
+<td><code>$ENV{PATH}</code></td>
+<td>读取当前进程的环境变量</td>
+</tr>
+<tr>
+<td><code>unset(NAME)</code> / <code>unset(NAME CACHE)</code></td>
+<td>分别移除普通变量绑定或缓存项</td>
+</tr>
+</tbody>
+</table>
+<p><strong>为什么改了默认值还不生效？</strong> 配置时输入的 <code>-DGRAPH_TRACE=ON</code> 保存在相应构建目录的 <code>CMakeCache.txt</code>。之后把 <code>option</code> 的默认值改成 <code>OFF</code>，已有缓存仍可能是 <code>ON</code>。显式传 <code>-DGRAPH_TRACE=OFF</code>，或用 <code>cmake -S . -B build -U GRAPH_TRACE</code> 移除该缓存项并重新读取默认值。普通的 <code>set(GRAPH_TRACE ON)</code> 还可能遮住同名缓存值。</p>
+<h3 id="_10">先分清路径的起点<a class="headerlink" href="#_10" title="此章节的链接">&para;</a></h3>
+<p>假设从 <code>D:/work/demo</code> 执行 <code>cmake -S . -B build</code>，当前正在处理第 4 节里 <code>graph/CMakeLists.txt</code>。</p>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>此时的值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CMAKE_SOURCE_DIR</code></td>
+<td><code>D:/work/demo</code>，整个构建树最顶层的源码目录</td>
+</tr>
+<tr>
+<td><code>CMAKE_BINARY_DIR</code></td>
+<td><code>D:/work/demo/build</code>，最顶层的构建目录</td>
+</tr>
+<tr>
+<td><code>PROJECT_SOURCE_DIR</code></td>
+<td><code>D:/work/demo</code>，当前适用的 <code>project()</code> 对应的源码目录</td>
+</tr>
+<tr>
+<td><code>PROJECT_BINARY_DIR</code></td>
+<td><code>D:/work/demo/build</code>，当前项目的构建目录</td>
+</tr>
+<tr>
+<td><code>CMAKE_CURRENT_SOURCE_DIR</code></td>
+<td><code>D:/work/demo/graph</code>，当前处理的源码目录</td>
+</tr>
+<tr>
+<td><code>CMAKE_CURRENT_BINARY_DIR</code></td>
+<td><code>D:/work/demo/build/graph</code>，对应的构建目录</td>
+</tr>
+<tr>
+<td><code>CMAKE_CURRENT_LIST_DIR</code></td>
+<td><code>D:/work/demo/graph</code>，当前执行的清单文件所在目录</td>
+</tr>
+<tr>
+<td><code>PROJECT_NAME</code> / <code>PROJECT_VERSION</code></td>
+<td><code>GraphDemo</code> / <code>1.0.0</code></td>
+</tr>
+</tbody>
+</table>
+<p>如果子目录自己又调用了 <code>project()</code>，它的 <code>PROJECT_SOURCE_DIR</code> 可以变化。<code>include(cmake/Warnings.cmake)</code> 进入模块时，<code>CMAKE_CURRENT_LIST_DIR</code> 跟着文件改变，<code>CMAKE_CURRENT_SOURCE_DIR</code> 仍指向调用方正在处理的源码目录。子模块引用自己的源码时，通常从 <code>CMAKE_CURRENT_SOURCE_DIR</code> 出发。生成的文件优先放在 <code>CMAKE_CURRENT_BINARY_DIR</code> 下。</p>
+<h3 id="_11">列表和字符串<a class="headerlink" href="#_11" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">files</span><span class="w"> </span><span class="s">main.cpp</span><span class="w"> </span><span class="s">solve.cpp</span><span class="p">)</span>
+</span><span id="__span-29-2"><a id="__codelineno-29-2" name="__codelineno-29-2" href="#__codelineno-29-2"></a><span class="nb">list</span><span class="p">(</span><span class="s">APPEND</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s">io.cpp</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+</span><span id="__span-29-3"><a id="__codelineno-29-3" name="__codelineno-29-3" href="#__codelineno-29-3"></a><span class="nb">list</span><span class="p">(</span><span class="s">REMOVE_DUPLICATES</span><span class="w"> </span><span class="s">files</span><span class="p">)</span>
+</span><span id="__span-29-4"><a id="__codelineno-29-4" name="__codelineno-29-4" href="#__codelineno-29-4"></a><span class="nb">list</span><span class="p">(</span><span class="s">LENGTH</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s">count</span><span class="p">)</span>
+</span><span id="__span-29-5"><a id="__codelineno-29-5" name="__codelineno-29-5" href="#__codelineno-29-5"></a><span class="nb">list</span><span class="p">(</span><span class="s">GET</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s">0</span><span class="w"> </span><span class="s">first</span><span class="p">)</span>
+</span><span id="__span-29-6"><a id="__codelineno-29-6" name="__codelineno-29-6" href="#__codelineno-29-6"></a><span class="nb">list</span><span class="p">(</span><span class="s">GET</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s">-1</span><span class="w"> </span><span class="s">last</span><span class="p">)</span>
+</span><span id="__span-29-7"><a id="__codelineno-29-7" name="__codelineno-29-7" href="#__codelineno-29-7"></a><span class="nb">list</span><span class="p">(</span><span class="s">JOIN</span><span class="w"> </span><span class="s">files</span><span class="w"> </span><span class="s2">", "</span><span class="w"> </span><span class="s">readable</span><span class="p">)</span>
+</span><span id="__span-29-8"><a id="__codelineno-29-8" name="__codelineno-29-8" href="#__codelineno-29-8"></a>
+</span><span id="__span-29-9"><a id="__codelineno-29-9" name="__codelineno-29-9" href="#__codelineno-29-9"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"${count} files: ${readable}"</span><span class="p">)</span>
+</span><span id="__span-29-10"><a id="__codelineno-29-10" name="__codelineno-29-10" href="#__codelineno-29-10"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"first=${first}, last=${last}"</span><span class="p">)</span>
+</span><span id="__span-29-11"><a id="__codelineno-29-11" name="__codelineno-29-11" href="#__codelineno-29-11"></a>
+</span><span id="__span-29-12"><a id="__codelineno-29-12" name="__codelineno-29-12" href="#__codelineno-29-12"></a><span class="nb">string</span><span class="p">(</span><span class="s">REPLACE</span><span class="w"> </span><span class="s2">".cpp"</span><span class="w"> </span><span class="s2">".o"</span><span class="w"> </span><span class="s">obj</span><span class="w"> </span><span class="s2">"${first}"</span><span class="p">)</span>
+</span><span id="__span-29-13"><a id="__codelineno-29-13" name="__codelineno-29-13" href="#__codelineno-29-13"></a><span class="nb">string</span><span class="p">(</span><span class="s">TOUPPER</span><span class="w"> </span><span class="s2">"graph"</span><span class="w"> </span><span class="s">upper</span><span class="p">)</span>
+</span><span id="__span-29-14"><a id="__codelineno-29-14" name="__codelineno-29-14" href="#__codelineno-29-14"></a><span class="nb">string</span><span class="p">(</span><span class="s">FIND</span><span class="w"> </span><span class="s2">"${first}"</span><span class="w"> </span><span class="s2">".cpp"</span><span class="w"> </span><span class="s">pos</span><span class="p">)</span>
+</span><span id="__span-29-15"><a id="__codelineno-29-15" name="__codelineno-29-15" href="#__codelineno-29-15"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"${obj}, ${upper}, ${pos}"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>输出的三行有效信息如下。</p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a>3 files: main.cpp, solve.cpp, io.cpp
+</span><span id="__span-30-2"><a id="__codelineno-30-2" name="__codelineno-30-2" href="#__codelineno-30-2"></a>first=main.cpp, last=io.cpp
+</span><span id="__span-30-3"><a id="__codelineno-30-3" name="__codelineno-30-3" href="#__codelineno-30-3"></a>main.o, GRAPH, 4
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>语法</th>
+<th>记忆点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>追加元素</td>
+<td><code>list(APPEND files a.cpp b.cpp)</code></td>
+<td>改原变量</td>
+</tr>
+<tr>
+<td>删除指定值</td>
+<td><code>list(REMOVE_ITEM files test.cpp)</code></td>
+<td>删除所有匹配项</td>
+</tr>
+<tr>
+<td>删除指定位置</td>
+<td><code>list(REMOVE_AT files 0)</code></td>
+<td>从 0 开始</td>
+</tr>
+<tr>
+<td>排序或倒序</td>
+<td><code>list(SORT files)</code>、<code>list(REVERSE files)</code></td>
+<td>改原变量</td>
+</tr>
+<tr>
+<td>查找元素</td>
+<td><code>list(FIND files main.cpp idx)</code></td>
+<td>找不到返回 -1</td>
+</tr>
+<tr>
+<td>拼接字符串</td>
+<td><code>string(CONCAT out "lib" "graph")</code></td>
+<td>结果变量放在前面</td>
+</tr>
+<tr>
+<td>取子串</td>
+<td><code>string(SUBSTRING "graph" 1 3 out)</code></td>
+<td>从下标 1 取 3 个字节，结果为 <code>rap</code></td>
+</tr>
+<tr>
+<td>去掉首尾空白</td>
+<td><code>string(STRIP "  abc  " out)</code></td>
+<td>结果为 <code>abc</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>${files}</code> 不加引号时，带分号的列表通常展开成多个参数。<code>"${files}"</code> 则保持为一个参数。可以用下面的函数观察区别。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="nb">function</span><span class="p">(</span><span class="s">show_count</span><span class="p">)</span>
+</span><span id="__span-31-2"><a id="__codelineno-31-2" name="__codelineno-31-2" href="#__codelineno-31-2"></a><span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"argc=${ARGC}"</span><span class="p">)</span>
+</span><span id="__span-31-3"><a id="__codelineno-31-3" name="__codelineno-31-3" href="#__codelineno-31-3"></a><span class="nb">endfunction</span><span class="p">()</span>
+</span><span id="__span-31-4"><a id="__codelineno-31-4" name="__codelineno-31-4" href="#__codelineno-31-4"></a>
+</span><span id="__span-31-5"><a id="__codelineno-31-5" name="__codelineno-31-5" href="#__codelineno-31-5"></a><span class="nb">set</span><span class="p">(</span><span class="s">items</span><span class="w"> </span><span class="s">a</span><span class="w"> </span><span class="s">b</span><span class="w"> </span><span class="s">c</span><span class="p">)</span>
+</span><span id="__span-31-6"><a id="__codelineno-31-6" name="__codelineno-31-6" href="#__codelineno-31-6"></a><span class="nb">show_count</span><span class="p">(</span><span class="o">${</span><span class="nv">items</span><span class="o">}</span><span class="p">)</span><span class="w">     </span><span class="c"># argc=3</span>
+</span><span id="__span-31-7"><a id="__codelineno-31-7" name="__codelineno-31-7" href="#__codelineno-31-7"></a><span class="nb">show_count</span><span class="p">(</span><span class="s2">"${items}"</span><span class="p">)</span><span class="w">   </span><span class="c"># argc=1</span>
+</span></code></pre></div>
+<h3 id="_12">条件、循环和数值计算<a class="headerlink" href="#_12" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">mode</span><span class="w"> </span><span class="s">Debug</span><span class="p">)</span>
+</span><span id="__span-32-2"><a id="__codelineno-32-2" name="__codelineno-32-2" href="#__codelineno-32-2"></a><span class="nb">set</span><span class="p">(</span><span class="s">files</span><span class="w"> </span><span class="s">main.cpp</span><span class="w"> </span><span class="s">solve.cpp</span><span class="p">)</span>
+</span><span id="__span-32-3"><a id="__codelineno-32-3" name="__codelineno-32-3" href="#__codelineno-32-3"></a>
+</span><span id="__span-32-4"><a id="__codelineno-32-4" name="__codelineno-32-4" href="#__codelineno-32-4"></a><span class="nb">if</span><span class="p">(</span><span class="s">mode</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">"Debug"</span><span class="w"> </span><span class="s">AND</span><span class="w"> </span><span class="s2">"solve.cpp"</span><span class="w"> </span><span class="s">IN_LIST</span><span class="w"> </span><span class="s">files</span><span class="p">)</span>
+</span><span id="__span-32-5"><a id="__codelineno-32-5" name="__codelineno-32-5" href="#__codelineno-32-5"></a><span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"debug with solver"</span><span class="p">)</span>
+</span><span id="__span-32-6"><a id="__codelineno-32-6" name="__codelineno-32-6" href="#__codelineno-32-6"></a><span class="nb">elseif</span><span class="p">(</span><span class="s">mode</span><span class="w"> </span><span class="s">STREQUAL</span><span class="w"> </span><span class="s2">"Release"</span><span class="p">)</span>
+</span><span id="__span-32-7"><a id="__codelineno-32-7" name="__codelineno-32-7" href="#__codelineno-32-7"></a><span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"release"</span><span class="p">)</span>
+</span><span id="__span-32-8"><a id="__codelineno-32-8" name="__codelineno-32-8" href="#__codelineno-32-8"></a><span class="nb">else</span><span class="p">()</span>
+</span><span id="__span-32-9"><a id="__codelineno-32-9" name="__codelineno-32-9" href="#__codelineno-32-9"></a><span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">WARNING</span><span class="w"> </span><span class="s2">"unknown configuration"</span><span class="p">)</span>
+</span><span id="__span-32-10"><a id="__codelineno-32-10" name="__codelineno-32-10" href="#__codelineno-32-10"></a><span class="nb">endif</span><span class="p">()</span>
+</span><span id="__span-32-11"><a id="__codelineno-32-11" name="__codelineno-32-11" href="#__codelineno-32-11"></a>
+</span><span id="__span-32-12"><a id="__codelineno-32-12" name="__codelineno-32-12" href="#__codelineno-32-12"></a><span class="nb">foreach</span><span class="p">(</span><span class="s">file</span><span class="w"> </span><span class="s">IN</span><span class="w"> </span><span class="s">LISTS</span><span class="w"> </span><span class="s">files</span><span class="p">)</span>
+</span><span id="__span-32-13"><a id="__codelineno-32-13" name="__codelineno-32-13" href="#__codelineno-32-13"></a><span class="w">    </span><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"source=${file}"</span><span class="p">)</span>
+</span><span id="__span-32-14"><a id="__codelineno-32-14" name="__codelineno-32-14" href="#__codelineno-32-14"></a><span class="nb">endforeach</span><span class="p">()</span>
+</span><span id="__span-32-15"><a id="__codelineno-32-15" name="__codelineno-32-15" href="#__codelineno-32-15"></a>
+</span><span id="__span-32-16"><a id="__codelineno-32-16" name="__codelineno-32-16" href="#__codelineno-32-16"></a><span class="nb">set</span><span class="p">(</span><span class="s">total</span><span class="w"> </span><span class="s">0</span><span class="p">)</span>
+</span><span id="__span-32-17"><a id="__codelineno-32-17" name="__codelineno-32-17" href="#__codelineno-32-17"></a><span class="nb">foreach</span><span class="p">(</span><span class="s">i</span><span class="w"> </span><span class="s">RANGE</span><span class="w"> </span><span class="s">1</span><span class="w"> </span><span class="s">3</span><span class="p">)</span>
+</span><span id="__span-32-18"><a id="__codelineno-32-18" name="__codelineno-32-18" href="#__codelineno-32-18"></a><span class="w">    </span><span class="nb">math</span><span class="p">(</span><span class="s">EXPR</span><span class="w"> </span><span class="s">total</span><span class="w"> </span><span class="s2">"${total} + ${i}"</span><span class="p">)</span>
+</span><span id="__span-32-19"><a id="__codelineno-32-19" name="__codelineno-32-19" href="#__codelineno-32-19"></a><span class="nb">endforeach</span><span class="p">()</span>
+</span><span id="__span-32-20"><a id="__codelineno-32-20" name="__codelineno-32-20" href="#__codelineno-32-20"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"sum=${total}"</span><span class="p">)</span><span class="w">    </span><span class="c"># 6</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>判断</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>布尔开关</td>
+<td><code>if(GRAPH_TRACE)</code>，常用真值 <code>ON / TRUE / 1</code>，假值 <code>OFF / FALSE / 0</code></td>
+</tr>
+<tr>
+<td>变量是否已定义</td>
+<td><code>if(DEFINED NAME)</code>，与“值为真”含义不同</td>
+</tr>
+<tr>
+<td>字符串相等 / 正则</td>
+<td><code>if(mode STREQUAL "Debug")</code>、<code>if(name MATCHES "^graph")</code></td>
+</tr>
+<tr>
+<td>数字比较</td>
+<td><code>EQUAL</code>、<code>LESS</code>、<code>GREATER</code>、<code>LESS_EQUAL</code>、<code>GREATER_EQUAL</code></td>
+</tr>
+<tr>
+<td>版本比较</td>
+<td><code>if(CMAKE_VERSION VERSION_GREATER_EQUAL "3.20")</code></td>
+</tr>
+<tr>
+<td>文件存在 / 目标已定义</td>
+<td><code>if(EXISTS "${path}")</code>、<code>if(TARGET graph)</code></td>
+</tr>
+<tr>
+<td>逻辑组合</td>
+<td><code>NOT</code>、<code>AND</code>、<code>OR</code>，混合时加括号，不能依赖短路求值</td>
+</tr>
+</tbody>
+</table>
+<p><code>foreach(i RANGE 1 3)</code> 包含终点 3。<code>foreach(x IN ITEMS a b)</code> 直接列值。<code>while(条件) ... endwhile()</code> 可以配合 <code>break()</code> 和 <code>continue()</code>，别忘了在循环内更新条件。</p>
+<h3 id="_13">函数、宏和子目录的作用域<a class="headerlink" href="#_13" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="nb">function</span><span class="p">(</span><span class="s">make_label</span><span class="w"> </span><span class="s">out</span><span class="w"> </span><span class="s">prefix</span><span class="p">)</span>
+</span><span id="__span-33-2"><a id="__codelineno-33-2" name="__codelineno-33-2" href="#__codelineno-33-2"></a><span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="s">local_name</span><span class="w"> </span><span class="s2">"${prefix}_demo"</span><span class="p">)</span>
+</span><span id="__span-33-3"><a id="__codelineno-33-3" name="__codelineno-33-3" href="#__codelineno-33-3"></a><span class="w">    </span><span class="nb">set</span><span class="p">(</span><span class="o">${</span><span class="nv">out</span><span class="o">}</span><span class="w"> </span><span class="s2">"${local_name}"</span><span class="w"> </span><span class="s">PARENT_SCOPE</span><span class="p">)</span>
+</span><span id="__span-33-4"><a id="__codelineno-33-4" name="__codelineno-33-4" href="#__codelineno-33-4"></a><span class="nb">endfunction</span><span class="p">()</span>
+</span><span id="__span-33-5"><a id="__codelineno-33-5" name="__codelineno-33-5" href="#__codelineno-33-5"></a>
+</span><span id="__span-33-6"><a id="__codelineno-33-6" name="__codelineno-33-6" href="#__codelineno-33-6"></a><span class="nb">make_label</span><span class="p">(</span><span class="s">label</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span>
+</span><span id="__span-33-7"><a id="__codelineno-33-7" name="__codelineno-33-7" href="#__codelineno-33-7"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"${label}"</span><span class="p">)</span><span class="w">    </span><span class="c"># graph_demo</span>
+</span></code></pre></div>
+<p><code>out</code> 是形参，收到字符串 <code>label</code>，所以 <code>set(${out} ...)</code> 最后写入调用方的变量 <code>label</code>。函数用 <code>ARGC</code> 读取总参数个数，用 <code>ARGV0</code> 读取第一个实参，用 <code>ARGN</code> 读取形参之外的其余实参。</p>
+<table>
+<thead>
+<tr>
+<th>用法</th>
+<th>作用域</th>
+<th>适合做什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function(...) ... endfunction()</code></td>
+<td>有自己的普通变量作用域</td>
+<td>封装可复用逻辑，避免临时变量泄漏</td>
+</tr>
+<tr>
+<td><code>macro(...) ... endmacro()</code></td>
+<td>没有额外变量作用域，形参做文本替换</td>
+<td>确实要直接操作调用方上下文时使用</td>
+</tr>
+<tr>
+<td><code>include(path/to/file.cmake)</code></td>
+<td>在调用方变量作用域中执行文件</td>
+<td>加载通用函数、选项、查找模块</td>
+</tr>
+<tr>
+<td><code>add_subdirectory(graph)</code></td>
+<td>以父目录当前变量值初始化子目录作用域</td>
+<td>组织独立的库和子工程</td>
+</tr>
+</tbody>
+</table>
+<p><strong>区分三种“宏”</strong>　<code>macro()</code> 定义 CMake 脚本命令。<code>cmake -DNAME=value</code> 设置 CMake 缓存值。<code>target_compile_definitions</code> 才是把预处理宏传给 C++ 编译器的常用入口。</p>
+<p>语法细节见 <a href="https://cmake.org/cmake/help/v3.20/manual/cmake-language.7.html">CMake 语言手册</a>、<a href="https://cmake.org/cmake/help/v3.20/command/set.html">set</a>、<a href="https://cmake.org/cmake/help/v3.20/command/list.html">list</a> 和 <a href="https://cmake.org/cmake/help/v3.20/command/string.html">string</a>。</p>
+<h2 id="targets">07　给目标加源码、路径、编译选项和宏<a class="headerlink" href="#targets" title="此章节的链接">&para;</a></h2>
+<p>下面是可以单独选用的写法。<strong>先创建目标，再设置属性。</strong> 同名目标在一个工程里只创建一次，示例中的替换方案不要全部叠加。</p>
+<h3 id="_14">文件归谁编译<a class="headerlink" href="#_14" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-34-1"><a id="__codelineno-34-1" name="__codelineno-34-1" href="#__codelineno-34-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">STATIC</span><span class="p">)</span>
+</span><span id="__span-34-2"><a id="__codelineno-34-2" name="__codelineno-34-2" href="#__codelineno-34-2"></a><span class="nb">target_sources</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PRIVATE</span>
+</span><span id="__span-34-3"><a id="__codelineno-34-3" name="__codelineno-34-3" href="#__codelineno-34-3"></a><span class="w">    </span><span class="s">src/shortest_path.cpp</span>
+</span><span id="__span-34-4"><a id="__codelineno-34-4" name="__codelineno-34-4" href="#__codelineno-34-4"></a><span class="w">    </span><span class="s">src/components.cpp</span>
+</span><span id="__span-34-5"><a id="__codelineno-34-5" name="__codelineno-34-5" href="#__codelineno-34-5"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>假设新加了 <code>src/components.cpp</code>，这段可以替换原来的 <code>add_library</code>。普通实现文件通常用 <code>PRIVATE</code>。把 <code>.cpp</code> 声明为 <code>PUBLIC</code> 还会让它出现在使用者的接口源文件中，可能导致重复编译。</p>
+<p>已有教程中也常见下面两种自动收集写法。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-35-1"><a id="__codelineno-35-1" name="__codelineno-35-1" href="#__codelineno-35-1"></a><span class="nb">aux_source_directory</span><span class="p">(</span><span class="s">src</span><span class="w"> </span><span class="s">sources</span><span class="p">)</span>
+</span><span id="__span-35-2"><a id="__codelineno-35-2" name="__codelineno-35-2" href="#__codelineno-35-2"></a><span class="nb">file</span><span class="p">(</span><span class="s">GLOB_RECURSE</span><span class="w"> </span><span class="s">sources</span><span class="w"> </span><span class="s">CONFIGURE_DEPENDS</span>
+</span><span id="__span-35-3"><a id="__codelineno-35-3" name="__codelineno-35-3" href="#__codelineno-35-3"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>两行是备选方式，第二条会改写 <code>sources</code>。<code>aux_source_directory</code> 收集指定目录里的源文件。<code>GLOB</code> 按模式匹配，<code>GLOB_RECURSE</code> 继续向下搜索。<code>CONFIGURE_DEPENDS</code> 会让构建系统检查匹配结果的变化，存在额外成本和生成器兼容性问题。我通常显式列出源码，这样代码评审时能看出新文件属于哪个目标，也不容易把临时程序或测试入口一起编进去。见 <a href="https://cmake.org/cmake/help/v3.20/command/file.html#filesystem">file 的官方说明</a>。</p>
+<h3 id="_15">从编译命令反查写法<a class="headerlink" href="#_15" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>手写 GCC 命令时的意图</th>
+<th>CMake 目标写法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-Iinclude</code>，查找头文件</td>
+<td><code>target_include_directories(graph PUBLIC include)</code></td>
+</tr>
+<tr>
+<td><code>-DGRAPH_TRACE=1</code>，定义预处理宏</td>
+<td><code>target_compile_definitions(graph PRIVATE GRAPH_TRACE=1)</code></td>
+</tr>
+<tr>
+<td><code>-Wall -Wextra</code>，启用警告</td>
+<td><code>target_compile_options(graph PRIVATE -Wall -Wextra)</code></td>
+</tr>
+<tr>
+<td>至少使用 C++17</td>
+<td><code>target_compile_features(graph PUBLIC cxx_std_17)</code></td>
+</tr>
+<tr>
+<td>链接已经创建的 graph 库</td>
+<td><code>target_link_libraries(graph_demo PRIVATE graph)</code></td>
+</tr>
+<tr>
+<td>向链接步骤传选项</td>
+<td><code>target_link_options(graph_demo PRIVATE ...)</code>，按工具链选择具体参数</td>
+</tr>
+</tbody>
+</table>
+<p>这些写法表达同一意图，最终生成的命令由工具链决定。<code>include_directories</code>、<code>add_definitions</code>、<code>add_compile_options</code> 等目录级命令在老项目里常见。如果一项要求只属于一个库，优先用 <code>target_*</code>，读者能一眼看到作用对象。</p>
+<h3 id="c">C++ 标准和警告<a class="headerlink" href="#c" title="此章节的链接">&para;</a></h3>
+<p>希望后面创建的所有目标默认使用 C++17，可以把以下三行放在 <code>project()</code> 后、创建第一个目标之前。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-36-1"><a id="__codelineno-36-1" name="__codelineno-36-1" href="#__codelineno-36-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_STANDARD</span><span class="w"> </span><span class="s">17</span><span class="p">)</span>
+</span><span id="__span-36-2"><a id="__codelineno-36-2" name="__codelineno-36-2" href="#__codelineno-36-2"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_STANDARD_REQUIRED</span><span class="w"> </span><span class="s">ON</span><span class="p">)</span>
+</span><span id="__span-36-3"><a id="__codelineno-36-3" name="__codelineno-36-3" href="#__codelineno-36-3"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_CXX_EXTENSIONS</span><span class="w"> </span><span class="s">OFF</span><span class="p">)</span>
+</span></code></pre></div>
+<p>这些变量为<strong>之后创建的目标</strong>初始化属性。<code>STANDARD_REQUIRED</code> 避免在标准不可用时悄悄回退到更旧的标准，<code>EXTENSIONS OFF</code> 请求关闭编译器专用语言扩展模式。若公开头文件需要 C++17，仍建议像第 4 节那样用 <code>target_compile_features(graph PUBLIC cxx_std_17)</code> 把要求告诉使用者。</p>
+<p>警告选项也可以封装成函数，只应用到自己维护的目标。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-37-1"><a id="__codelineno-37-1" name="__codelineno-37-1" href="#__codelineno-37-1"></a><span class="nb">function</span><span class="p">(</span><span class="s">enable_warnings</span><span class="w"> </span><span class="s">target</span><span class="p">)</span>
+</span><span id="__span-37-2"><a id="__codelineno-37-2" name="__codelineno-37-2" href="#__codelineno-37-2"></a><span class="w">    </span><span class="nb">if</span><span class="p">(</span><span class="s">MSVC</span><span class="p">)</span>
+</span><span id="__span-37-3"><a id="__codelineno-37-3" name="__codelineno-37-3" href="#__codelineno-37-3"></a><span class="w">        </span><span class="nb">target_compile_options</span><span class="p">(</span><span class="o">${</span><span class="nv">target</span><span class="o">}</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">/W4</span><span class="p">)</span>
+</span><span id="__span-37-4"><a id="__codelineno-37-4" name="__codelineno-37-4" href="#__codelineno-37-4"></a><span class="w">    </span><span class="nb">elseif</span><span class="p">(</span><span class="s">CMAKE_CXX_COMPILER_ID</span><span class="w"> </span><span class="s">MATCHES</span><span class="w"> </span><span class="s2">"^(GNU|Clang|AppleClang)$"</span><span class="p">)</span>
+</span><span id="__span-37-5"><a id="__codelineno-37-5" name="__codelineno-37-5" href="#__codelineno-37-5"></a><span class="w">        </span><span class="nb">target_compile_options</span><span class="p">(</span><span class="o">${</span><span class="nv">target</span><span class="o">}</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">-Wall</span><span class="w"> </span><span class="s">-Wextra</span><span class="w"> </span><span class="s">-Wpedantic</span><span class="p">)</span>
+</span><span id="__span-37-6"><a id="__codelineno-37-6" name="__codelineno-37-6" href="#__codelineno-37-6"></a><span class="w">    </span><span class="nb">endif</span><span class="p">()</span>
+</span><span id="__span-37-7"><a id="__codelineno-37-7" name="__codelineno-37-7" href="#__codelineno-37-7"></a><span class="nb">endfunction</span><span class="p">()</span>
+</span><span id="__span-37-8"><a id="__codelineno-37-8" name="__codelineno-37-8" href="#__codelineno-37-8"></a>
+</span><span id="__span-37-9"><a id="__codelineno-37-9" name="__codelineno-37-9" href="#__codelineno-37-9"></a><span class="nb">enable_warnings</span><span class="p">(</span><span class="s">graph</span><span class="p">)</span>
+</span><span id="__span-37-10"><a id="__codelineno-37-10" name="__codelineno-37-10" href="#__codelineno-37-10"></a><span class="nb">enable_warnings</span><span class="p">(</span><span class="s">graph_demo</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="_16">配置时取值和生成时取值<a class="headerlink" href="#_16" title="此章节的链接">&para;</a></h3>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-38-1"><a id="__codelineno-38-1" name="__codelineno-38-1" href="#__codelineno-38-1"></a><span class="nb">target_compile_definitions</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PRIVATE</span>
+</span><span id="__span-38-2"><a id="__codelineno-38-2" name="__codelineno-38-2" href="#__codelineno-38-2"></a><span class="w">    </span><span class="s2">"$&lt;$&lt;CONFIG:Debug&gt;:GRAPH_DEBUG=1&gt;"</span>
+</span><span id="__span-38-3"><a id="__codelineno-38-3" name="__codelineno-38-3" href="#__codelineno-38-3"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>由内向外读，<code>$&lt;CONFIG:Debug&gt;</code> 在 Debug 配置下为真，外层表达式在条件成立时产生 <code>GRAPH_DEBUG=1</code>。这段可以同时用于单配置和多配置生成器。</p>
+<table>
+<thead>
+<tr>
+<th>记号</th>
+<th>何时、怎么用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>${VAR}</code></td>
+<td>执行脚本时展开普通变量或缓存变量</td>
+</tr>
+<tr>
+<td><code>$ENV{VAR}</code></td>
+<td>执行脚本时读取环境变量</td>
+</tr>
+<tr>
+<td><code>$&lt;CONFIG&gt;</code></td>
+<td>生成器表达式，表示相应的构建配置</td>
+</tr>
+<tr>
+<td><code>$&lt;TARGET_FILE:graph_demo&gt;</code></td>
+<td>可执行程序的完整路径，包含平台后缀和配置目录</td>
+</tr>
+<tr>
+<td><code>$&lt;TARGET_FILE_DIR:graph_demo&gt;</code></td>
+<td>该产物所在目录</td>
+</tr>
+</tbody>
+</table>
+<p>生成器表达式只在支持它的参数位置求值。<code>message(STATUS "$&lt;CONFIG&gt;")</code> 打印的是表达式原文。可以用 <code>file(GENERATE OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/config-$&lt;CONFIG&gt;.txt" CONTENT "$&lt;CONFIG&gt;")</code> 查看生成结果。详见<a href="https://cmake.org/cmake/help/v3.20/manual/cmake-generator-expressions.7.html">生成器表达式手册</a>。</p>
+<h3 id="configure_file">用 configure_file 生成版本头文件<a class="headerlink" href="#configure_file" title="此章节的链接">&para;</a></h3>
+<p>已有 <code>project(GraphDemo VERSION 1.0.0 ...)</code> 时，可以在源码树添加 <code>version.hpp.in</code>。</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-39-1"><a id="__codelineno-39-1" name="__codelineno-39-1" href="#__codelineno-39-1"></a><span class="cp">#pragma once</span>
+</span><span id="__span-39-2"><a id="__codelineno-39-2" name="__codelineno-39-2" href="#__codelineno-39-2"></a><span class="cp">#define APP_VERSION "@PROJECT_VERSION@"</span>
+</span><span id="__span-39-3"><a id="__codelineno-39-3" name="__codelineno-39-3" href="#__codelineno-39-3"></a><span class="cp">#cmakedefine01 GRAPH_TRACE</span>
+</span></code></pre></div>
+<p>在根目录创建 <code>graph_demo</code> 后，让 CMake 根据模板生成头文件，并把生成目录加入搜索路径。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-40-1"><a id="__codelineno-40-1" name="__codelineno-40-1" href="#__codelineno-40-1"></a><span class="nb">configure_file</span><span class="p">(</span>
+</span><span id="__span-40-2"><a id="__codelineno-40-2" name="__codelineno-40-2" href="#__codelineno-40-2"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/version.hpp.in"</span>
+</span><span id="__span-40-3"><a id="__codelineno-40-3" name="__codelineno-40-3" href="#__codelineno-40-3"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_BINARY_DIR}/generated/version.hpp"</span>
+</span><span id="__span-40-4"><a id="__codelineno-40-4" name="__codelineno-40-4" href="#__codelineno-40-4"></a><span class="w">    </span><span class="s">@ONLY</span>
+</span><span id="__span-40-5"><a id="__codelineno-40-5" name="__codelineno-40-5" href="#__codelineno-40-5"></a><span class="p">)</span>
+</span><span id="__span-40-6"><a id="__codelineno-40-6" name="__codelineno-40-6" href="#__codelineno-40-6"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">PRIVATE</span>
+</span><span id="__span-40-7"><a id="__codelineno-40-7" name="__codelineno-40-7" href="#__codelineno-40-7"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_BINARY_DIR}/generated"</span><span class="p">)</span>
+</span></code></pre></div>
+<p>主程序可以 <code>#include &lt;version.hpp&gt;</code> 并打印 <code>APP_VERSION</code>。<code>@ONLY</code> 限制变量替换使用 <code>@变量名@</code> 形式。<code>#cmakedefine01</code> 会生成值为 0 或 1 的宏，判断时要用 <code>#if GRAPH_TRACE</code>。第 4 节的库实现只有开关开启时才定义宏，所以那里使用 <code>#ifdef GRAPH_TRACE</code>。不要混用这两种约定。参见 <a href="https://cmake.org/cmake/help/v3.20/command/configure_file.html">configure_file</a>。</p>
+<h2 id="libs">08　库和第三方依赖怎么接<a class="headerlink" href="#libs" title="此章节的链接">&para;</a></h2>
+<h3 id="_17">先看手里有什么<a class="headerlink" href="#_17" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>手上的东西</th>
+<th>从哪里入手</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自己维护的几个实现文件</td>
+<td><code>add_library(name STATIC ...)</code> 或 <code>SHARED</code></td>
+</tr>
+<tr>
+<td>只有头文件的模板库</td>
+<td><code>add_library(name INTERFACE)</code></td>
+</tr>
+<tr>
+<td>带 CMakeLists.txt 的子工程源码</td>
+<td><code>add_subdirectory(...)</code>，再链接它提供的目标</td>
+</tr>
+<tr>
+<td>已安装并提供 CMake 配置的包</td>
+<td><code>find_package(... CONFIG REQUIRED)</code>，再链接导入目标</td>
+</tr>
+<tr>
+<td>只有头文件和编译好的库文件</td>
+<td>创建 <code>IMPORTED</code> 目标，设置位置和头文件目录</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_18">静态库、动态库、纯头文件库<a class="headerlink" href="#_18" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>示例</th>
+<th>会生成什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>静态库</td>
+<td><code>add_library(graph STATIC graph.cpp)</code></td>
+<td>归档文件，常见 <code>.a</code> 或 <code>.lib</code></td>
+</tr>
+<tr>
+<td>动态库</td>
+<td><code>add_library(graph SHARED graph.cpp)</code></td>
+<td>Windows 常见 <code>.dll</code>，Linux 常见 <code>.so</code>，macOS 常见 <code>.dylib</code></td>
+</tr>
+<tr>
+<td>纯接口库</td>
+<td><code>add_library(headers INTERFACE)</code></td>
+<td>只传递使用要求，本例不产生库文件</td>
+</tr>
+<tr>
+<td>对象库</td>
+<td><code>add_library(parts OBJECT part.cpp)</code></td>
+<td>编译出目标文件，供其他目标复用，不单独归档</td>
+</tr>
+</tbody>
+</table>
+<p>省略 <code>STATIC</code> 和 <code>SHARED</code> 时，<code>add_library(graph graph.cpp)</code> 根据 <code>BUILD_SHARED_LIBS</code> 选择，未设置时通常为静态库。第 4 节显式指定了 <code>STATIC</code>，仅在命令行传 <code>-DBUILD_SHARED_LIBS=ON</code> 不会把它变成动态库。</p>
+<p>纯头文件库可以这样组织。假设 <code>include/</code> 和 <code>main.cpp</code> 在当前源码目录下。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-41-1"><a id="__codelineno-41-1" name="__codelineno-41-1" href="#__codelineno-41-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">headers</span><span class="w"> </span><span class="s">INTERFACE</span><span class="p">)</span>
+</span><span id="__span-41-2"><a id="__codelineno-41-2" name="__codelineno-41-2" href="#__codelineno-41-2"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">headers</span><span class="w"> </span><span class="s">INTERFACE</span>
+</span><span id="__span-41-3"><a id="__codelineno-41-3" name="__codelineno-41-3" href="#__codelineno-41-3"></a><span class="w">    </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/include"</span><span class="p">)</span>
+</span><span id="__span-41-4"><a id="__codelineno-41-4" name="__codelineno-41-4" href="#__codelineno-41-4"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">headers</span><span class="w"> </span><span class="s">INTERFACE</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span><span id="__span-41-5"><a id="__codelineno-41-5" name="__codelineno-41-5" href="#__codelineno-41-5"></a>
+</span><span id="__span-41-6"><a id="__codelineno-41-6" name="__codelineno-41-6" href="#__codelineno-41-6"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">main.cpp</span><span class="p">)</span>
+</span><span id="__span-41-7"><a id="__codelineno-41-7" name="__codelineno-41-7" href="#__codelineno-41-7"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">headers</span><span class="p">)</span>
+</span></code></pre></div>
+<p>这里没有实际的 <code>headers.a</code> 需要链接。<code>target_link_libraries</code> 还负责让 <code>app</code> 获得 <code>headers</code> 的使用要求。</p>
+<h3 id="cmake">使用现成的 CMake 包<a class="headerlink" href="#cmake" title="此章节的链接">&para;</a></h3>
+<p>以下例子假设当前目录已经创建 <code>app</code> 目标，且本机已安装提供 <code>fmtConfig.cmake</code> 或 <code>fmt-config.cmake</code> 的 fmt 库。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-42-1"><a id="__codelineno-42-1" name="__codelineno-42-1" href="#__codelineno-42-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">fmt</span><span class="w"> </span><span class="s">CONFIG</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+</span><span id="__span-42-2"><a id="__codelineno-42-2" name="__codelineno-42-2" href="#__codelineno-42-2"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">fmt::fmt</span><span class="p">)</span>
+</span></code></pre></div>
+<p><code>CONFIG</code> 指定查找包自己提供的配置文件，<code>REQUIRED</code> 表示找不到就终止配置。<code>fmt::fmt</code> 是包提供的目标名，具体名字要查该库文档。仅写 <code>find_package</code> 通常不会自动下载安装包。</p>
+<p>若包不在标准搜索位置，可以传安装前缀，或把 <code>fmt_DIR</code> 指向实际含配置文件的目录。下面两条任选一种，目录应替换成本机路径。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-43-1"><a id="__codelineno-43-1" name="__codelineno-43-1" href="#__codelineno-43-1"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-DCMAKE_PREFIX_PATH<span class="o">=</span><span class="s2">"D:/deps/fmt"</span>
+</span><span id="__span-43-2"><a id="__codelineno-43-2" name="__codelineno-43-2" href="#__codelineno-43-2"></a>cmake<span class="w"> </span>-S<span class="w"> </span>.<span class="w"> </span>-B<span class="w"> </span>build<span class="w"> </span>-Dfmt_DIR<span class="o">=</span><span class="s2">"D:/deps/fmt/lib/cmake/fmt"</span>
+</span></code></pre></div>
+<p>有些依赖通过 CMake 的查找模块提供。例如多线程项目常用下面的写法，由工具链选择合适的线程支持参数。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-44-1"><a id="__codelineno-44-1" name="__codelineno-44-1" href="#__codelineno-44-1"></a><span class="nb">find_package</span><span class="p">(</span><span class="s">Threads</span><span class="w"> </span><span class="s">REQUIRED</span><span class="p">)</span>
+</span><span id="__span-44-2"><a id="__codelineno-44-2" name="__codelineno-44-2" href="#__codelineno-44-2"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">Threads::Threads</span><span class="p">)</span>
+</span></code></pre></div>
+<h3 id="_19">只有头文件和预编译库<a class="headerlink" href="#_19" title="此章节的链接">&para;</a></h3>
+<p>假设供应方给出 <code>vendor/include</code> 和 <code>vendor/lib/libcalc.a</code>。可以用导入目标把文件位置和使用要求写在一起。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-45-1"><a id="__codelineno-45-1" name="__codelineno-45-1" href="#__codelineno-45-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">calc::calc</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
+</span><span id="__span-45-2"><a id="__codelineno-45-2" name="__codelineno-45-2" href="#__codelineno-45-2"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">calc::calc</span><span class="w"> </span><span class="s">PROPERTIES</span>
+</span><span id="__span-45-3"><a id="__codelineno-45-3" name="__codelineno-45-3" href="#__codelineno-45-3"></a><span class="w">    </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/vendor/lib/libcalc.a"</span>
+</span><span id="__span-45-4"><a id="__codelineno-45-4" name="__codelineno-45-4" href="#__codelineno-45-4"></a><span class="w">    </span><span class="s">INTERFACE_INCLUDE_DIRECTORIES</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/vendor/include"</span>
+</span><span id="__span-45-5"><a id="__codelineno-45-5" name="__codelineno-45-5" href="#__codelineno-45-5"></a><span class="p">)</span>
+</span><span id="__span-45-6"><a id="__codelineno-45-6" name="__codelineno-45-6" href="#__codelineno-45-6"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">calc::calc</span><span class="p">)</span>
+</span></code></pre></div>
+<p>导入目标描述已有产物，CMake 不负责重新编译它。要确认编译器、架构、运行库以及 Debug / Release 配置兼容。</p>
+<h3 id="windows">Windows 动态库为什么链接成功还打不开<a class="headerlink" href="#windows" title="此章节的链接">&para;</a></h3>
+<p>用 MSVC 的一套预编译动态库举例。<code>calc.lib</code> 在这里是链接时使用的<strong>导入库</strong>，<code>calc.dll</code> 才是运行时加载的文件。单看 <code>.lib</code> 后缀无法断定它是不是静态库。MinGW 的导入库常见后缀是 <code>.dll.a</code>。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-46-1"><a id="__codelineno-46-1" name="__codelineno-46-1" href="#__codelineno-46-1"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">calc::calc</span><span class="w"> </span><span class="s">SHARED</span><span class="w"> </span><span class="s">IMPORTED</span><span class="p">)</span>
+</span><span id="__span-46-2"><a id="__codelineno-46-2" name="__codelineno-46-2" href="#__codelineno-46-2"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">calc::calc</span><span class="w"> </span><span class="s">PROPERTIES</span>
+</span><span id="__span-46-3"><a id="__codelineno-46-3" name="__codelineno-46-3" href="#__codelineno-46-3"></a><span class="w">    </span><span class="s">IMPORTED_IMPLIB</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/vendor/lib/calc.lib"</span>
+</span><span id="__span-46-4"><a id="__codelineno-46-4" name="__codelineno-46-4" href="#__codelineno-46-4"></a><span class="w">    </span><span class="s">IMPORTED_LOCATION</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/vendor/bin/calc.dll"</span>
+</span><span id="__span-46-5"><a id="__codelineno-46-5" name="__codelineno-46-5" href="#__codelineno-46-5"></a><span class="w">    </span><span class="s">INTERFACE_INCLUDE_DIRECTORIES</span><span class="w"> </span><span class="s2">"${CMAKE_CURRENT_SOURCE_DIR}/vendor/include"</span>
+</span><span id="__span-46-6"><a id="__codelineno-46-6" name="__codelineno-46-6" href="#__codelineno-46-6"></a><span class="p">)</span>
+</span><span id="__span-46-7"><a id="__codelineno-46-7" name="__codelineno-46-7" href="#__codelineno-46-7"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">app</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">calc::calc</span><span class="p">)</span>
+</span><span id="__span-46-8"><a id="__codelineno-46-8" name="__codelineno-46-8" href="#__codelineno-46-8"></a>
+</span><span id="__span-46-9"><a id="__codelineno-46-9" name="__codelineno-46-9" href="#__codelineno-46-9"></a><span class="nb">add_custom_command</span><span class="p">(</span><span class="s">TARGET</span><span class="w"> </span><span class="s">app</span><span class="w"> </span><span class="s">POST_BUILD</span>
+</span><span id="__span-46-10"><a id="__codelineno-46-10" name="__codelineno-46-10" href="#__codelineno-46-10"></a><span class="w">    </span><span class="s">COMMAND</span><span class="w"> </span><span class="s2">"${CMAKE_COMMAND}"</span><span class="w"> </span><span class="s">-E</span><span class="w"> </span><span class="s">copy_if_different</span>
+</span><span id="__span-46-11"><a id="__codelineno-46-11" name="__codelineno-46-11" href="#__codelineno-46-11"></a><span class="w">            </span><span class="s2">"$&lt;TARGET_FILE:calc::calc&gt;"</span><span class="w"> </span><span class="s2">"$&lt;TARGET_FILE_DIR:app&gt;"</span>
+</span><span id="__span-46-12"><a id="__codelineno-46-12" name="__codelineno-46-12" href="#__codelineno-46-12"></a><span class="w">    </span><span class="s">VERBATIM</span>
+</span><span id="__span-46-13"><a id="__codelineno-46-13" name="__codelineno-46-13" href="#__codelineno-46-13"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>上面是静态导入示例的<strong>替代方案</strong>。假设供应方给出的库与当前配置匹配，且 <code>app</code> 在当前目录创建。链接完成后，把指定 DLL 复制到程序旁边。若该 DLL 又依赖其他 DLL，也要保证加载器能找到它们。若自己编译 Windows 动态库，还要处理导出符号。</p>
+<p>参考 <a href="https://cmake.org/cmake/help/v3.20/command/add_library.html">add_library</a>、<a href="https://cmake.org/cmake/help/v3.20/command/find_package.html">find_package</a> 与 <a href="https://cmake.org/cmake/help/v3.20/module/FindThreads.html">FindThreads</a>。</p>
+<h2 id="outputs">09　构建产物、测试和安装<a class="headerlink" href="#outputs" title="此章节的链接">&para;</a></h2>
+<h3 id="bin">想让程序统一出现在 bin 目录<a class="headerlink" href="#bin" title="此章节的链接">&para;</a></h3>
+<p>第 4 节的工程可以在根目录里的 <code>add_subdirectory(graph)</code> 和所有目标创建之前添加下面三行。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-47-1"><a id="__codelineno-47-1" name="__codelineno-47-1" href="#__codelineno-47-1"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_RUNTIME_OUTPUT_DIRECTORY</span><span class="w"> </span><span class="s2">"${CMAKE_BINARY_DIR}/bin"</span><span class="p">)</span>
+</span><span id="__span-47-2"><a id="__codelineno-47-2" name="__codelineno-47-2" href="#__codelineno-47-2"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_LIBRARY_OUTPUT_DIRECTORY</span><span class="w"> </span><span class="s2">"${CMAKE_BINARY_DIR}/lib"</span><span class="p">)</span>
+</span><span id="__span-47-3"><a id="__codelineno-47-3" name="__codelineno-47-3" href="#__codelineno-47-3"></a><span class="nb">set</span><span class="p">(</span><span class="s">CMAKE_ARCHIVE_OUTPUT_DIRECTORY</span><span class="w"> </span><span class="s2">"${CMAKE_BINARY_DIR}/lib"</span><span class="p">)</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>通常包含的文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUNTIME</code></td>
+<td>可执行程序、Windows DLL</td>
+</tr>
+<tr>
+<td><code>LIBRARY</code></td>
+<td>Linux / macOS 上常见的共享库</td>
+</tr>
+<tr>
+<td><code>ARCHIVE</code></td>
+<td>静态库、Windows 导入库</td>
+</tr>
+</tbody>
+</table>
+<p>单配置下主程序现在位于 <code>build/bin</code>，多配置生成器通常还会追加 <code>Debug</code> 等子目录。只想改一个目标时，在该目标创建后单独设置属性。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-48-1"><a id="__codelineno-48-1" name="__codelineno-48-1" href="#__codelineno-48-1"></a><span class="nb">set_target_properties</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">PROPERTIES</span>
+</span><span id="__span-48-2"><a id="__codelineno-48-2" name="__codelineno-48-2" href="#__codelineno-48-2"></a><span class="w">    </span><span class="s">OUTPUT_NAME</span><span class="w"> </span><span class="s">shortest_path</span>
+</span><span id="__span-48-3"><a id="__codelineno-48-3" name="__codelineno-48-3" href="#__codelineno-48-3"></a><span class="w">    </span><span class="s">RUNTIME_OUTPUT_DIRECTORY</span><span class="w"> </span><span class="s2">"${CMAKE_BINARY_DIR}/bin"</span>
+</span><span id="__span-48-4"><a id="__codelineno-48-4" name="__codelineno-48-4" href="#__codelineno-48-4"></a><span class="p">)</span>
+</span></code></pre></div>
+<p><code>OUTPUT_NAME</code> 改的是磁盘上的文件名。执行 <code>cmake --build build --target graph_demo</code> 时，仍然使用逻辑目标名 <code>graph_demo</code>。</p>
+<h3 id="_20">跑一个测试和跑一组测试<a class="headerlink" href="#_20" title="此章节的链接">&para;</a></h3>
+<p>在完整工程根目录执行以下命令。若之前只构建过 <code>graph_demo</code>，先构建测试程序。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-49-1"><a id="__codelineno-49-1" name="__codelineno-49-1" href="#__codelineno-49-1"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build<span class="w"> </span>--target<span class="w"> </span>graph_test
+</span><span id="__span-49-2"><a id="__codelineno-49-2" name="__codelineno-49-2" href="#__codelineno-49-2"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-N
+</span><span id="__span-49-3"><a id="__codelineno-49-3" name="__codelineno-49-3" href="#__codelineno-49-3"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-R<span class="w"> </span>graph_shortest_path<span class="w"> </span>--output-on-failure
+</span><span id="__span-49-4"><a id="__codelineno-49-4" name="__codelineno-49-4" href="#__codelineno-49-4"></a>ctest<span class="w"> </span>--test-dir<span class="w"> </span>build<span class="w"> </span>-V
+</span></code></pre></div>
+<p><code>-N</code> 只列出测试，<code>-R</code> 按测试名的正则表达式筛选，<code>-V</code> 显示正常运行时的详细输出。<code>--output-on-failure</code> 只在失败时展示相应测试的输出。多配置构建目录还要用 <code>-C Debug</code> 等参数指定已构建的配置。</p>
+<p><code>add_test(NAME graph_shortest_path COMMAND graph_test)</code> 中的 <code>graph_test</code> 是目标名，CMake 会解析到实际的程序路径。即便改了输出目录，也无须手写 <code>Debug/graph_test.exe</code>。参见 <a href="https://cmake.org/cmake/help/v3.20/module/CTest.html">CTest 模块</a>和 <a href="https://cmake.org/cmake/help/v3.20/manual/ctest.1.html">ctest 命令行</a>。</p>
+<h3 id="_21">安装到项目内的临时目录<a class="headerlink" href="#_21" title="此章节的链接">&para;</a></h3>
+<p>第 4 节已经写了 <code>install(TARGETS graph_demo RUNTIME DESTINATION bin)</code>。先构建，再从项目根目录安装。</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-50-1"><a id="__codelineno-50-1" name="__codelineno-50-1" href="#__codelineno-50-1"></a>cmake<span class="w"> </span>--build<span class="w"> </span>build
+</span><span id="__span-50-2"><a id="__codelineno-50-2" name="__codelineno-50-2" href="#__codelineno-50-2"></a>cmake<span class="w"> </span>--install<span class="w"> </span>build<span class="w"> </span>--prefix<span class="w"> </span>./stage
+</span></code></pre></div>
+<p>多配置版本使用 <code>cmake --install build-multi --config Debug --prefix ./stage</code>。在原始例子中会得到 <code>stage/bin/graph_demo</code>，Windows 下有 <code>.exe</code> 后缀。这里仅安装程序，不会自动交付整个库的开发包。</p>
+<p>构建输出目录决定编译完成后去哪里找产物。安装目录决定交付哪些文件、怎样排放。<code>cmake --install</code> 本身不会替你补做编译。参见 <a href="https://cmake.org/cmake/help/v3.20/command/install.html">install</a>。</p>
+<h2 id="debug">10　出错先看停在哪一步<a class="headerlink" href="#debug" title="此章节的链接">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>阶段</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmake</code> 找不到</td>
+<td>启动前</td>
+<td>在同一终端执行 <code>cmake --version</code>，检查 PATH</td>
+</tr>
+<tr>
+<td><code>does not appear to contain CMakeLists.txt</code></td>
+<td>配置</td>
+<td><code>-S</code> 后面是不是源码根目录，文件是否被保存成 <code>.txt.txt</code></td>
+</tr>
+<tr>
+<td><code>CMAKE_CXX_COMPILER</code> 未找到</td>
+<td>配置</td>
+<td>编译器是否安装、是否进入相应开发者终端，CMake 与 C++ 编译器需分别准备</td>
+</tr>
+<tr>
+<td><code>CMAKE_MAKE_PROGRAM</code> 未设置</td>
+<td>配置</td>
+<td>选了 Ninja 就检查 <code>ninja --version</code>，选了 MinGW Makefiles 就检查 <code>mingw32-make --version</code></td>
+</tr>
+<tr>
+<td><code>generator ... does not match</code></td>
+<td>配置</td>
+<td>旧构建目录记住了另一个生成器，换一个新的 <code>-B</code> 目录</td>
+</tr>
+<tr>
+<td><code>Could not find a package configuration file</code></td>
+<td>配置</td>
+<td>包是否安装，<code>&lt;包名&gt;_DIR</code> 是否指向配置文件所在目录</td>
+</tr>
+<tr>
+<td><code>Cannot find source file</code></td>
+<td>生成或配置</td>
+<td><code>add_executable</code> 或 <code>target_sources</code> 中的相对路径从哪里开始算</td>
+</tr>
+<tr>
+<td><code>No such file or directory</code> / <code>C1083</code></td>
+<td>编译</td>
+<td>头文件拼写、大小写、搜索目录与依赖的可见性</td>
+</tr>
+<tr>
+<td><code>undefined reference</code> / <code>LNK2019</code></td>
+<td>链接</td>
+<td>实现是否参与构建，库是否链接，声明与定义的参数和命名空间是否完全一致</td>
+</tr>
+<tr>
+<td><code>multiple definition</code> / <code>LNK2005</code></td>
+<td>链接</td>
+<td>头文件是否放了普通函数定义，是否错误地包含了 <code>.cpp</code>，是否有两个 <code>main</code></td>
+</tr>
+<tr>
+<td>找不到 DLL 或共享库</td>
+<td>运行</td>
+<td>运行环境实际能否找到动态库及其依赖</td>
+</tr>
+<tr>
+<td><code>No tests were found</code></td>
+<td>测试</td>
+<td>是否在顶层启用了测试，<code>BUILD_TESTING</code> 是否为 ON，<code>--test-dir</code> 是否正确</td>
+</tr>
+<tr>
+<td>测试已登记但找不到程序</td>
+<td>测试</td>
+<td>是否构建了测试目标，多配置时 <code>-C</code> 是否和构建配置一致</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_22">常用的三种排查动作<a class="headerlink" href="#_22" title="此章节的链接">&para;</a></h3>
+<p><strong>看变量。</strong> 在相关的 <code>CMakeLists.txt</code> 里临时加入打印，重新配置。<code>STATUS</code> 记录普通信息，<code>WARNING</code> 发出提醒，<code>FATAL_ERROR</code> 立即停止配置。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-51-1"><a id="__codelineno-51-1" name="__codelineno-51-1" href="#__codelineno-51-1"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"src = ${CMAKE_CURRENT_SOURCE_DIR}"</span><span class="p">)</span>
+</span><span id="__span-51-2"><a id="__codelineno-51-2" name="__codelineno-51-2" href="#__codelineno-51-2"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"bin = ${CMAKE_CURRENT_BINARY_DIR}"</span><span class="p">)</span>
+</span><span id="__span-51-3"><a id="__codelineno-51-3" name="__codelineno-51-3" href="#__codelineno-51-3"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"compiler = ${CMAKE_CXX_COMPILER}"</span><span class="p">)</span>
+</span><span id="__span-51-4"><a id="__codelineno-51-4" name="__codelineno-51-4" href="#__codelineno-51-4"></a><span class="nb">message</span><span class="p">(</span><span class="s">STATUS</span><span class="w"> </span><span class="s2">"generator = ${CMAKE_GENERATOR}"</span><span class="p">)</span>
+</span></code></pre></div>
+<p><strong>看真实命令。</strong> 执行 <code>cmake --build build --verbose</code>。如果没有任何需要重编译的文件，修改并保存相关源文件，或执行 <code>cmake --build build --clean-first --verbose</code>。头文件报错重点看编译命令中的 <code>-I</code> 或 <code>/I</code>，未定义引用重点看最后的链接命令。</p>
+<p><strong>看每个源文件怎样编译。</strong> 对 Ninja 或 Makefile 生成器，配置时加上 <code>-DCMAKE_EXPORT_COMPILE_COMMANDS=ON</code>，查看 <code>build/compile_commands.json</code>。里面记录的是各源文件的编译命令，排查最终链接仍要看详细构建输出。</p>
+<h3 id="_23">手动制造两个错误，记住排查方向<a class="headerlink" href="#_23" title="此章节的链接">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>在第 4 节里一次只改一处</th>
+<th>预期结果</th>
+<th>恢复方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>把 <code>target_include_directories(graph PUBLIC ...)</code> 的 <code>PUBLIC</code> 改成 <code>PRIVATE</code></td>
+<td>graph 自己能编译，graph_demo 缺少头文件搜索路径</td>
+<td>恢复 <code>PUBLIC</code></td>
+</tr>
+<tr>
+<td>保留原来的目标关系，只在 <code>shortest_path.cpp</code> 把函数定义名改为 <code>min_edges_impl</code></td>
+<td>头文件仍声明原函数，调用方能编译，最终链接找不到 <code>graph::min_edges</code></td>
+<td>把定义名改回来</td>
+</tr>
+</tbody>
+</table>
+<p>每改一次，运行 <code>cmake --build build --target graph_demo --verbose</code>。先判断失败阶段，再读第一条指向自己文件的错误。最后一行的 <code>build stopped</code> 往往只描述结果。</p>
+<h2 id="recall">11　合上笔记，能不能重新写出来<a class="headerlink" href="#recall" title="此章节的链接">&para;</a></h2>
+<p>我会先在空白文件里写出下面这份骨架。它对应第 4 节相同的文件布局，但把所有构建规则集中在根目录。<strong>这是一份替代写法</strong>，使用它时不再调用 <code>add_subdirectory(graph)</code>。</p>
+<div class="language-cmake highlight"><pre><span></span><code><span id="__span-52-1"><a id="__codelineno-52-1" name="__codelineno-52-1" href="#__codelineno-52-1"></a><span class="nb">cmake_minimum_required</span><span class="p">(</span><span class="s">VERSION</span><span class="w"> </span><span class="s">3.20</span><span class="p">)</span>
+</span><span id="__span-52-2"><a id="__codelineno-52-2" name="__codelineno-52-2" href="#__codelineno-52-2"></a><span class="nb">project</span><span class="p">(</span><span class="s">GraphDemo</span><span class="w"> </span><span class="s">LANGUAGES</span><span class="w"> </span><span class="s">CXX</span><span class="p">)</span>
+</span><span id="__span-52-3"><a id="__codelineno-52-3" name="__codelineno-52-3" href="#__codelineno-52-3"></a>
+</span><span id="__span-52-4"><a id="__codelineno-52-4" name="__codelineno-52-4" href="#__codelineno-52-4"></a><span class="nb">add_library</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">STATIC</span><span class="w"> </span><span class="s">graph/src/shortest_path.cpp</span><span class="p">)</span>
+</span><span id="__span-52-5"><a id="__codelineno-52-5" name="__codelineno-52-5" href="#__codelineno-52-5"></a><span class="nb">target_include_directories</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">graph/include</span><span class="p">)</span>
+</span><span id="__span-52-6"><a id="__codelineno-52-6" name="__codelineno-52-6" href="#__codelineno-52-6"></a><span class="nb">target_compile_features</span><span class="p">(</span><span class="s">graph</span><span class="w"> </span><span class="s">PUBLIC</span><span class="w"> </span><span class="s">cxx_std_17</span><span class="p">)</span>
+</span><span id="__span-52-7"><a id="__codelineno-52-7" name="__codelineno-52-7" href="#__codelineno-52-7"></a>
+</span><span id="__span-52-8"><a id="__codelineno-52-8" name="__codelineno-52-8" href="#__codelineno-52-8"></a><span class="nb">add_executable</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">app/main.cpp</span><span class="p">)</span>
+</span><span id="__span-52-9"><a id="__codelineno-52-9" name="__codelineno-52-9" href="#__codelineno-52-9"></a><span class="nb">target_link_libraries</span><span class="p">(</span><span class="s">graph_demo</span><span class="w"> </span><span class="s">PRIVATE</span><span class="w"> </span><span class="s">graph</span><span class="p">)</span>
+</span></code></pre></div>
+<p>改回分目录版本时，库的源码路径从 <code>graph/src/shortest_path.cpp</code> 变成 <code>src/shortest_path.cpp</code>。头文件目录从 <code>graph/include</code> 变成 <code>include</code>。这两个变化都来自同一件事，<strong>写这两条命令的位置变了</strong>。</p>
+<table>
+<thead>
+<tr>
+<th>想做的事</th>
+<th>先想到哪条命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>这个目录里还有一份构建规则</td>
+<td><code>add_subdirectory</code></td>
+</tr>
+<tr>
+<td>我想得到一个程序 / 一个库</td>
+<td><code>add_executable</code> / <code>add_library</code></td>
+</tr>
+<tr>
+<td>哪个目标多编译一个源文件</td>
+<td><code>target_sources</code></td>
+</tr>
+<tr>
+<td>编译器去哪里找头文件</td>
+<td><code>target_include_directories</code></td>
+</tr>
+<tr>
+<td>哪个目标需要什么语言标准</td>
+<td><code>target_compile_features</code></td>
+</tr>
+<tr>
+<td>哪个目标看到哪些宏或警告选项</td>
+<td><code>target_compile_definitions</code> / <code>target_compile_options</code></td>
+</tr>
+<tr>
+<td>谁使用哪个库</td>
+<td><code>target_link_libraries</code></td>
+</tr>
+<tr>
+<td>怎样让测试被 CTest 发现</td>
+<td><code>include(CTest)</code> 和 <code>add_test</code></td>
+</tr>
+<tr>
+<td>交付哪些文件</td>
+<td><code>install</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>最后一个练习</strong>　给图算法库增加一个统计连通分量的函数，放进新的 <code>components.cpp</code>。先为它写一个测试，再让程序和测试共用这个库。如果改动只涉及库的源文件列表和相应测试，两个使用者都不需要知道内部实现拆成了几个文件，这份构建规则就已经把职责分清楚了。</p>
+<p>课程与练习可对照<a href="https://www.bilibili.com/video/BV14s4y1g7Zj/">爱编程的大丙《CMake 保姆级教程》</a>和 <a href="https://cmake.org/cmake/help/latest/guide/tutorial/Getting%20Started%20with%20CMake.html">CMake 官方入门练习</a>。官方最新示例可能要求更高版本，查本机支持的参数直接用 <code>cmake --help-command 命令名</code>。</p>
+          </div>
+          <nav class="paper-post-links" aria-label="文章分类">
+            <a href="../../topics/technology/">技术实践</a>
+            
+          </nav>
+          
+          <nav class="paper-pagination" aria-label="继续阅读">
+            
+            <a href="../p43/"><span>下一篇</span>AI翻译插件配置教程</a>
+          </nav>
+          
+          
+
+
+<section class="paper-comments" id="__comments" data-paper-comments>
+  <h2>留一点想法</h2>
+  <p role="status">有问题或想法，欢迎一起交流。</p>
+  <button type="button">展开评论</button>
+  <div class="giscus"></div>
+  <p><a href="https://github.com/scandishoper/shoper-docs/discussions">在 GitHub 上交流</a></p>
+</section>
+
+        
+      </article>
+    </div>
+  
+</div>
+
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <a href="../..">首页</a>
+    <a href="../../archive/">归档</a>
+    <a href="../../topics/">专题</a>
+    <button type="button" data-paper-search>搜索</button>
+    <a href="../../link/">友链</a>
+    <a href="../../comments/">留言</a>
+    <a href="https://github.com/scandishoper">GitHub</a>
+    <a href="../../feed_rss_created.xml">RSS</a>
+    <a href="#__consent">隐私偏好</a>
+  </nav>
+</footer>
+
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+      <div class="md-consent" data-md-component="consent" id="__consent" hidden>
+        <div class="md-consent__overlay"></div>
+        <aside class="md-consent__inner">
+          <form class="md-consent__form md-grid md-typeset" name="consent">
+            
+
+
+
+<h4>关于访问统计</h4>
+<p>可选择允许匿名访问统计，帮助我了解哪些文章更有用。拒绝不会影响阅读。</p>
+<input class="md-toggle" type="checkbox" id="__settings" >
+<div class="md-consent__settings">
+  <ul class="task-list">
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="analytics" checked>
+      <span class="task-list-indicator"></span>
+      Google Analytics
+    </label>
+  </li>
+
+      
+    
+    
+      
+        
+  
+  
+    
+    
+  
+  <li class="task-list-item">
+    <label class="task-list-control">
+      <input type="checkbox" name="github" checked>
+      <span class="task-list-indicator"></span>
+      GitHub
+    </label>
+  </li>
+
+      
+    
+    
+  </ul>
+</div>
+<div class="md-consent__controls">
+  
+    
+      <button class="md-button md-button--primary">同意</button>
+    
+    
+    
+  
+    
+    
+      <button type="reset" class="md-button md-button--primary">拒绝</button>
+    
+    
+  
+    
+    
+    
+      <label class="md-button" for="__settings">管理设定</label>
+    
+  
+</div>
+          </form>
+        </aside>
+      </div>
+      <script>var consent=__md_get("__consent");if(consent)for(var input of document.forms.consent.elements)input.name&&(input.checked=consent[input.name]||!1);else"file:"!==location.protocol&&setTimeout((function(){document.querySelector("[data-md-component=consent]").hidden=!1}),250);var form=document.forms.consent;for(var action of["submit","reset"])form.addEventListener(action,(function(e){if(e.preventDefault(),"reset"===e.type)for(var n of document.forms.consent.elements)n.name&&(n.checked=!1);__md_set("__consent",Object.fromEntries(Array.from(new FormData(form).keys()).map((function(e){return[e,!0]})))),location.hash="",location.reload()}))</script>
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../assets/javascripts/mathjax.71dd5a51821e.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
+      
+    
+  </body>
+</html>
