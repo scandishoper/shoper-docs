@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.bf8ed4e944d1.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -227,19 +227,22 @@
 </form>
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
-      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
-      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <div class="md-search__suggest" data-md-component="search-suggest"></div>
-    </form>
-    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+    <dialog class="paper-search" id="paper-search" aria-label="搜索文章"
+        data-index="../../search/search_index.json" data-base="../..">
+  <form class="paper-search-form" role="search">
+    <span class="md-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span>
+    <input type="text" name="query" aria-label="搜索" aria-controls="paper-search-results"
+           placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off"
+           spellcheck="false" enterkeyhint="search" maxlength="160" autofocus>
+    <button type="reset" class="md-icon" aria-label="清空当前内容" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button>
+    <button type="button" class="md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </form>
+  <div class="paper-search-meta">
+    <span role="status" aria-live="polite" aria-atomic="true">输入关键词搜索文章</span>
+    <button type="button" data-paper-search-retry hidden>重试</button>
   </div>
-</div>
+  <ol id="paper-search-results" aria-label="搜索结果"></ol>
+</dialog>
   </div>
 </header>
     
@@ -274,32 +277,33 @@
 <p>笔者是一名计算机专业学子，以下个人观点也主要针对类似计算机的大部分工科。将以计科专业展开。</p>
 <h3 id="_2">阅读此篇文章前，希望你已经阅读过《高中思维转变》。<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
 <h2 id="_3">前言<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
-<p>前文“高中思维转变”提到，大学的课堂大部分是病态的。所谓的通识教育课程~~近代史，思政，马原，形策，军事理论等等。。。~~在大一大二占据很大部分的时间，但这些对于一名普通大学生的未来就业几乎没有任何影响。相比高中，大物和高数的难度比高中高许多，但是由于大学的评分体系以及极其规律化的期末试题。所以，你完全可以“期末速通”完成毕业要求。起码在武科大，你完全不要被学科本身难度所欺骗，只是应付合格的话，它真的不需要你每节课认真对待。。。讲到这里，你可不要以为我是在带坏你哈哈。只有有所取舍，你才能有更多自己的时间去安排其他更有价值的事情。</p>
+<p>前文“高中思维转变”提到，大学的课堂大部分是病态的。所谓的通识教育课程<del>近代史，思政，马原，形策，军事理论等等。。。</del> 在大一大二占据很大部分的时间，但这些对于一名普通大学生的未来就业几乎没有任何影响。相比高中，大物和高数的难度比高中高许多，但是由于大学的评分体系以及极其规律化的期末试题。所以，你完全可以“期末速通”完成毕业要求。起码在武科大，你完全不要被学科本身难度所欺骗，只是应付合格的话，它真的不需要你每节课认真对待。。。讲到这里，你可不要以为我是在带坏你哈哈。只有有所取舍，你才能有更多自己的时间去安排其他更有价值的事情。</p>
 <h2 id="_4">计算机专业该如何学？<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
 <h3 id="_5">上网<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
 <p>这将是你未来几年，几乎所有的知识来源。。。</p>
 <h3 id="_6">向老登取经<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h3>
-<p>如果你和我入学时一样，对计算机没有丝毫了解，并且没有长辈能给予帮助。那么这将是你目前最重要的事情之一~~起码计算机专业是这样的~~交友途径很多啦，对于 i 人来说就有点费劲。那么一个好的社团便是一个很好的平台~~广告：ACM 不错哈哈哈~~。</p>
-<p>大一的一年来，整体的学习过程，仿佛修仙小说一般。。。入学时在 ACM 群中结识了一位大四老登。非常非常幸运，这是我目前来最大的机缘，虽说目前的我还是实力平平，但很难想象如果没有他那么我现在必然没有此时的心境和视野。我在我个人博客记录下的整个大一，感兴趣的话可以点击( <a href="https://scandidreams.top/2025/02/16/大一上/">大一上总述 | scandi-blog</a> )</p>
+<p>如果你和我入学时一样，对计算机没有丝毫了解，并且没有长辈能给予帮助。那么这将是你目前最重要的事情之一<del>起码计算机专业是这样的</del>交友途径很多啦，对于 i 人来说就有点费劲。那么一个好的社团便是一个很好的平台<del>广告：ACM 不错哈哈哈</del>。</p>
+<p>大一的一年来，整体的学习过程，仿佛修仙小说一般。。。入学时在 ACM 群中结识了一位大四老登。非常非常幸运，这是我目前来最大的机缘，虽说目前的我还是实力平平，但很难想象如果没有他那么我现在必然没有此时的心境和视野。我在我个人博客记录下的整个大一，感兴趣的话可以看看<a href="../../blog/p28/">大一上总述</a>。</p>
 <h3 id="_7">上网与老登有什么关系吗？<a class="headerlink" href="#_7" title="此章节的链接">&para;</a></h3>
 <p>科普：中国对全世界的互联网是有所限制的，当然是为了防止国外的一些不法信息带来的不良影响。但信息量巨大，又该如何有效防止有害信息的流入呢？显然无法做到。。。所以索性隔绝所有未声明的国外信息。这就是“墙”</p>
-<p>但是计算机专业又是一个发展极其迅速的学科。除中国外也有无数的极其有用的~~甚至必不可少的~~信息。所以你不得不学会“科学上网”。</p>
-<p>出于法律约束，我无法对此进行进一步描述以及教学，所以老登会吗？~~自行领会。。。~~</p>
+<p>但是计算机专业又是一个发展极其迅速的学科。除中国外也有无数的极其有用的<del>甚至必不可少的</del>信息。所以你不得不学会“科学上网”。</p>
+<p>出于法律约束，我无法对此进行进一步描述以及教学，所以老登会吗？<del>自行领会。。。</del></p>
 <p>并且优秀老登也不白年长你几岁。万一他给你爆很多非常有用的“装备”呢哈哈哈。</p>
 <h3 id="_8">这里也是老登们的精华呀<a class="headerlink" href="#_8" title="此章节的链接">&para;</a></h3>
 <p>关于计算机的一些有用的好东西，后续也会慢慢与大家分享。</p>
 <h2 id="_9">老登为什么要帮助你？<a class="headerlink" href="#_9" title="此章节的链接">&para;</a></h2>
 <h3 id="_10">这也算是一种开源精神<a class="headerlink" href="#_10" title="此章节的链接">&para;</a></h3>
-<p>回到维护本站的初心 就是为了让小登们能够少走弯路，23，24 级的我们承受了许多老老登的关爱与帮助，这一种精神需要传递。但即使如此，优秀且有心的老老登毕竟是少数，他们也有自己的学业，所以有了这个“生存指北”。。。更是为了 ACM 能够越来越好~~当然即使你最终没有加入 ACM，这没关系，希望你能够带着这份对计算机的热情坚持走下去，带着我们的一点点善意传递下去。谢谢！~~</p>
+<p>回到维护本站的初心 就是为了让小登们能够少走弯路，23，24 级的我们承受了许多老老登的关爱与帮助，这一种精神需要传递。但即使如此，优秀且有心的老老登毕竟是少数，他们也有自己的学业，所以有了这个“生存指北”。。。更是为了 ACM 能够越来越好<del>当然即使你最终没有加入 ACM，这没关系，希望你能够带着这份对计算机的热情坚持走下去，带着我们的一点点善意传递下去。谢谢！</del></p>
 <h3 id="_11">学会如何提问<a class="headerlink" href="#_11" title="此章节的链接">&para;</a></h3>
 <ul>
 <li>你无法知道正在帮助你的老登有着什么样的个性。请你无论如何也要有基本的礼貌。。。</li>
 <li>每次提问请先自行尝试上网解决，你不应该问出一个可以在网上轻而易举得到的解答的问题。。。</li>
 <li>提问时请将你所面临的问题描述清楚，你在干什么？想干什么？遇到什么问题？上网搜寻过排除了哪些问题。。。并且你需要将这些逻辑表达好，最好能分段清晰些。这些都是你的工作，也是提高别人为你解答的便捷性。</li>
-<li>老登也是学生，他很忙！你的任何问题都要抱着冷场的打算去问。回复了是他乐于助人，没有回复你也不该抱怨，这不是他的义务~~我大一时与大四老登的聊天，一次提问，等来的回复可能是两个月后，毫不夸张。。。但每次我都非常有收获，这是他的个性，我很感激他~~</li>
+<li>老登也是学生，他很忙！你的任何问题都要抱着冷场的打算去问。回复了是他乐于助人，没有回复你也不该抱怨，这不是他的义务<del>我大一时与大四老登的聊天，一次提问，等来的回复可能是两个月后，毫不夸张。。。但每次我都非常有收获，这是他的个性，我很感激他</del></li>
 </ul>
-<p><strong>2025ACM 新生群</strong></p>
-<p><img alt="123" src="/assets/4.jpg" /></p>
+<blockquote>
+<p>2025 年 ACM 新生群的二维码已下线。</p>
+</blockquote>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/life/">随笔与看法</a>
@@ -345,7 +349,7 @@
     <a href="../..">首页</a>
     <a href="../../archive/">归档</a>
     <a href="../../topics/">专题</a>
-    <button type="button" data-paper-search>搜索</button>
+    <button type="button" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>搜索</button>
     <a href="../../link/">友链</a>
     <a href="../../comments/">留言</a>
     <a href="https://github.com/scandishoper">GitHub</a>
@@ -442,7 +446,7 @@
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
@@ -451,7 +455,9 @@
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
+        <script src="../../javascripts/paper.3c32c311d1ab.js"></script>
+      
+        <script src="../../javascripts/search.0b1b434088a8.js"></script>
       
     
   </body>

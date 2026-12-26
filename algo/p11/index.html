@@ -52,7 +52,7 @@
       
     
     
-      <link rel="stylesheet" href="../../stylesheets/paper.d5e5459228bd.css">
+      <link rel="stylesheet" href="../../stylesheets/paper.bf8ed4e944d1.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -261,19 +261,22 @@
 </form>
       <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
     
-    <div class="md-search" data-md-component="search" role="dialog" aria-modal="true" aria-label="搜索文章">
-  <label class="md-search__overlay" for="__search"></label>
-  <div class="md-search__inner" role="search">
-    <form class="md-search__form" name="search">
-      <input type="text" class="md-search__input" name="query" aria-label="搜索" aria-controls="paper-search-results" placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
-      <label class="md-search__icon md-icon" for="__search"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg></label>
-      <nav class="md-search__options" aria-label="查找"><button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button></nav>
-      <button type="button" class="paper-search-close md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
-      <div class="md-search__suggest" data-md-component="search-suggest"></div>
-    </form>
-    <div class="md-search__output"><div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix><div class="md-search-result" data-md-component="search-result" id="paper-search-results"><div class="md-search-result__meta">正在初始化搜索引擎</div><ol class="md-search-result__list" role="presentation"></ol></div></div></div>
+    <dialog class="paper-search" id="paper-search" aria-label="搜索文章"
+        data-index="../../search/search_index.json" data-base="../..">
+  <form class="paper-search-form" role="search">
+    <span class="md-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg></span>
+    <input type="text" name="query" aria-label="搜索" aria-controls="paper-search-results"
+           placeholder="搜索文章与内容" autocapitalize="off" autocorrect="off" autocomplete="off"
+           spellcheck="false" enterkeyhint="search" maxlength="160" autofocus>
+    <button type="reset" class="md-icon" aria-label="清空当前内容" hidden><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 15.59 17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12zM22 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7c-.69 0-1.23-.36-1.59-.89L0 12l5.41-8.12C5.77 3.35 6.31 3 7 3zm0 2H7l-4.72 7L7 19h15z"/></svg></button>
+    <button type="button" class="md-icon" aria-label="关闭搜索" data-paper-search-close><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+  </form>
+  <div class="paper-search-meta">
+    <span role="status" aria-live="polite" aria-atomic="true">输入关键词搜索文章</span>
+    <button type="button" data-paper-search-retry hidden>重试</button>
   </div>
-</div>
+  <ol id="paper-search-results" aria-label="搜索结果"></ol>
+</dialog>
   </div>
 </header>
     
@@ -307,73 +310,72 @@
             
 <h2 id="_2">曼哈顿距离<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h2>
 <h3 id="_3">定义<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h3>
-<p>平面内两点坐标分别为（x1，y1），（x2，y2）</p>
+<p>平面内两点坐标分别为<span class="arithmatex">\((x_1,y_1)\)</span>、<span class="arithmatex">\((x_2,y_2)\)</span></p>
 <p>则</p>
 <div class="arithmatex">\[
  dis = |x_1 - x_2| + |y_1 - y_2|
 \]</div>
 <h2 id="_4">切比雪夫距离<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
 <h3 id="_5">定义<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
-<p>平面内两点坐标分别为（x1，y1），（x2，y2）</p>
+<p>平面内两点坐标分别为<span class="arithmatex">\((x_1,y_1)\)</span>、<span class="arithmatex">\((x_2,y_2)\)</span></p>
 <p>则</p>
 <div class="arithmatex">\[
-dis = \max(|x1 - x2|, |y1 - y2|)
+dis = \max(|x_1 - x_2|, |y_1 - y_2|)
 \]</div>
 <h2 id="_6">两者的关系<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h2>
 <h3 id="_7">第一组<a class="headerlink" href="#_7" title="此章节的链接">&para;</a></h3>
-<p>将一个点 <span class="arithmatex">\((x, y)\)</span> 的坐标变为 <span class="arithmatex">\((x + y, x - y)\)</span> 后，原坐标系中的曼哈顿距离 <span class="arithmatex">\(=\)</span> 新坐标系中的切比雪夫距离 。</p>
+<p>将一个点 <span class="arithmatex">\((x, y)\)</span> 的坐标变为 <span class="arithmatex">\((x + y, x - y)\)</span> 后，原坐标系中的曼哈顿距离等于新坐标系中的切比雪夫距离。</p>
 <p>当然有时候为了防止数组越界，在处理 x - y 的时候，可以全部加上一个定值常数，即转换为 <span class="arithmatex">\((x + y, x - y + C)\)</span></p>
 <h3 id="_8">第二组<a class="headerlink" href="#_8" title="此章节的链接">&para;</a></h3>
 <p>将一个点 <span class="arithmatex">\((x, y)\)</span> 的坐标变为</p>
 <div class="arithmatex">\[
 \left( \frac{x+y}{2},\ \frac{x-y}{2} \right)
 \]</div>
-<p>后，原坐标系中的切比雪夫距离 <span class="arithmatex">\(=\)</span> 新坐标系中的曼哈顿距离</p>
+<p>后，原坐标系中的切比雪夫距离等于新坐标系中的曼哈顿距离</p>
 <h3 id="1">1. 第一组变换证明<a class="headerlink" href="#1" title="此章节的链接">&para;</a></h3>
-<p>设原两点 <span class="arithmatex">\( A(x_1,y_1) \)</span>、<span class="arithmatex">\( B(x_2,y_2) \)</span>，变换后新坐标：</p>
-<div class="arithmatex">\[ A'(x_1+y_1,\ x_1-y_1),\quad B'(x_2+y_2,\ x_2-y_2) \]</div>
-<ul>
-<li>
-<p>原曼哈顿距离：</p>
-</li>
-<li>
-<div class="arithmatex">\[ d\_{\text{Manhattan}} = |x_1-x_2| + |y_1-y_2| \]</div>
-</li>
-<li>
-<p>新切比雪夫距离：</p>
-</li>
-<li>
-<div class="arithmatex">\[ d\_{\text{Chebyshev}}' = \max\left(\,|(x_1+y_1)-(x_2+y_2)|\,,\ |(x_1-y_1)-(x_2-y_2)|\,\right) \]</div>
-</li>
-<li>
-<p>化简后可证</p>
-</li>
-</ul>
+<p>设原来的两点为 <span class="arithmatex">\(A(x_1,y_1)\)</span>、<span class="arithmatex">\(B(x_2,y_2)\)</span>，记 <span class="arithmatex">\(\Delta x = x_1 - x_2\)</span>、<span class="arithmatex">\(\Delta y = y_1 - y_2\)</span>。变换后的坐标为</p>
 <div class="arithmatex">\[
- ( d_{\text{Manhattan}} = d_{\text{Chebyshev}}' )
+\begin{aligned}
+A' &amp;= (x_1+y_1,\ x_1-y_1) \\
+B' &amp;= (x_2+y_2,\ x_2-y_2)
+\end{aligned}
+\]</div>
+<p>原曼哈顿距离为</p>
+<div class="arithmatex">\[
+d_{\text{Manhattan}} = |\Delta x| + |\Delta y|
+\]</div>
+<p>新切比雪夫距离为</p>
+<div class="arithmatex">\[
+\begin{aligned}
+d'_{\text{Chebyshev}}
+&amp;= \max\bigl(|\Delta x+\Delta y|, \\
+&amp;\qquad\quad |\Delta x-\Delta y|\bigr) \\
+&amp;= |\Delta x|+|\Delta y| \\
+&amp;= d_{\text{Manhattan}}
+\end{aligned}
 \]</div>
 <h3 id="2">2. 第二组变换证明<a class="headerlink" href="#2" title="此章节的链接">&para;</a></h3>
-<p>变换后新坐标： $$ A'\left(\frac{x_1+y_1}{2},\ \frac{x_1-y_1}{2}\right),\quad B'\left(\frac{x_2+y_2}{2},\ \frac{x_2-y_2}{2}\right) $$</p>
-<ul>
-<li>
-<p>原切比雪夫距离：</p>
-</li>
-<li>
-<div class="arithmatex">\[ d\_{\text{Chebyshev}} = \max\left(\,|x_1-x_2|,\ |y_1-y_2|\,\right) \]</div>
-</li>
-<li>
-<p>新曼哈顿距离：</p>
-</li>
-<li>
-<div class="arithmatex">\[ d\_{\text{Manhattan}}' = \left|\frac{x_1+y_1}{2} - \frac{x_2+y_2}{2}\right| + \left|\frac{x_1-y_1}{2} - \frac{x_2-y_2}{2}\right| \]</div>
-</li>
-<li>
-<p>化简后可证
-  $$
-  ( d_{\text{Chebyshev}} = d_{\text{Manhattan}}' )
-  $$</p>
-</li>
-</ul>
+<p>变换后的坐标为</p>
+<div class="arithmatex">\[
+\begin{aligned}
+A' &amp;= \left(\frac{x_1+y_1}{2},\ \frac{x_1-y_1}{2}\right) \\[6pt]
+B' &amp;= \left(\frac{x_2+y_2}{2},\ \frac{x_2-y_2}{2}\right)
+\end{aligned}
+\]</div>
+<p>原切比雪夫距离为</p>
+<div class="arithmatex">\[
+d_{\text{Chebyshev}} = \max(|\Delta x|,\ |\Delta y|)
+\]</div>
+<p>新曼哈顿距离为</p>
+<div class="arithmatex">\[
+\begin{aligned}
+d'_{\text{Manhattan}}
+&amp;= \frac{|\Delta x+\Delta y|}{2} \\
+&amp;\quad + \frac{|\Delta x-\Delta y|}{2} \\
+&amp;= \max(|\Delta x|,\ |\Delta y|) \\
+&amp;= d_{\text{Chebyshev}}
+\end{aligned}
+\]</div>
 <h3 id="_9">应用意义<a class="headerlink" href="#_9" title="此章节的链接">&para;</a></h3>
 <p>这些变换可将两种距离问题<strong>相互转换</strong>，利用不同距离在算法中的优势（如曼哈顿距离计算简单、切比雪夫距离在网格问题中直观 ），简化解题。</p>
 <h3 id="c-_-2025">例题 ( <a href="https://ac.nowcoder.com/acm/contest/112692/C">C-总辖之愿_金山杯 2025 年武汉理工大学程序设计竞赛</a> )<a class="headerlink" href="#c-_-2025" title="此章节的链接">&para;</a></h3>
@@ -422,7 +424,7 @@ dis = \max(|x1 - x2|, |y1 - y2|)
     <a href="../..">首页</a>
     <a href="../../archive/">归档</a>
     <a href="../../topics/">专题</a>
-    <button type="button" data-paper-search>搜索</button>
+    <button type="button" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>搜索</button>
     <a href="../../link/">友链</a>
     <a href="../../comments/">留言</a>
     <a href="https://github.com/scandishoper">GitHub</a>
@@ -519,7 +521,7 @@ dis = \max(|x1 - x2|, |y1 - y2|)
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["search.suggest", "search.highlight", "content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.top"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
     
     
       <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
@@ -528,7 +530,9 @@ dis = \max(|x1 - x2|, |y1 - y2|)
       
         <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
       
-        <script src="../../javascripts/paper.5a846cb1b1c1.js"></script>
+        <script src="../../javascripts/paper.3c32c311d1ab.js"></script>
+      
+        <script src="../../javascripts/search.0b1b434088a8.js"></script>
       
     
   </body>

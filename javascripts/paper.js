@@ -1,37 +1,5 @@
 /* Small enhancements; article lists and navigation work without JavaScript. */
 (() => {
-  const searchToggle = document.getElementById("__search");
-  const searchButton = document.querySelector("[data-paper-search]");
-  if (searchToggle && searchButton) {
-    const query = document.querySelector('[data-md-component="search-query"]');
-    const close = () => {
-      searchToggle.checked = false;
-      searchToggle.dispatchEvent(new Event("change", { bubbles: true }));
-      searchButton.focus({ preventScroll: true });
-    };
-    searchButton.addEventListener("click", () => {
-      searchToggle.checked = true;
-      searchToggle.dispatchEvent(new Event("change", { bubbles: true }));
-      query?.focus();
-    });
-    // Material watches keyup; also support pasted text and IME input events.
-    query?.addEventListener("input", () => query.dispatchEvent(new Event("keyup", { bubbles: true })));
-    document.querySelector("[data-paper-search-close]")?.addEventListener("click", close);
-    const dialog = document.querySelector('[data-md-component="search"]');
-    dialog?.addEventListener("keydown", event => {
-      if (event.key !== "Tab" || !searchToggle.checked) return;
-      const controls = Array.from(dialog.querySelectorAll('input, button, a[href], [tabindex]')).filter(element => element.tabIndex >= 0 && element.getClientRects().length);
-      const first = controls[0], last = controls[controls.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && searchToggle.checked) {
-        close();
-      }
-    });
-  }
-
   // Add a language caption outside <code>, so copied source remains unchanged.
   document.querySelectorAll(".paper-body .highlight").forEach(block => {
     const language = Array.from(block.classList).find(name => name.startsWith("language-"))?.slice(9);

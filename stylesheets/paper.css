@@ -102,25 +102,85 @@ body[data-md-color-scheme] {
   text-underline-offset: .25em;
 }
 
-/* Material search */
-.paper-header .md-search { position: fixed; inset: 0; z-index: 210; width: 100%; height: 100%; padding: 100px 24px 24px; visibility: hidden; opacity: 0; pointer-events: none; }
-[data-md-toggle="search"]:checked ~ .paper-header .md-search { visibility: visible; opacity: 1; pointer-events: auto; }
-.paper-header .md-search__overlay { position: absolute; inset: 0; width: 100%; height: 100%; background: #17171660; opacity: 1; }
-.paper-header .md-search__inner { position: relative; float: none; width: min(680px, 100%); margin: 0 auto; transform: none; }
-.paper-header .md-search__form { background: var(--code-paper); color: var(--ink); height: 60px; border-radius: 4px 4px 0 0; }
-.paper-header .md-search__input { color: var(--ink); font-size: 17px; }
-.paper-header .md-search__input::placeholder { color: var(--muted-ink); }
-.paper-header .md-search__icon { color: var(--muted-ink); top: 18px; }
-.paper-header .md-search__options { z-index: 3; right: 56px; top: 0; height: 60px; }
-.paper-header .md-search__options .md-search__icon { position: relative; top: 0; margin: 0; height: 60px; width: 44px; display: grid; place-items: center; }
-.paper-header .md-search__input { padding-right: 112px; }
-/* Material's full-width search input uses z-index: 2; keep the close control above it. */
-.paper-search-close { position: absolute; z-index: 3; right: 8px; top: 8px; width: 44px; height: 44px; display: grid; place-items: center; color: var(--muted-ink); cursor: pointer; }
-.paper-search-close svg { width: 20px; height: 20px; }
-.paper-header .md-search__output { background: var(--paper); color: var(--ink); box-shadow: 0 12px 48px #0002; }
-.paper-header .md-search__scrollwrap { max-height: calc(100dvh - 220px); }
-.paper-header .md-search-result__meta { background: var(--paper); color: var(--muted-ink); }
-.paper-header .md-search-result__article { color: var(--ink); }
+/* Search uses one normal-flow toolbar, a live status line and a scrolling list. */
+html:has(.paper-search[open]) { overflow: hidden; }
+.paper-search {
+  position: fixed;
+  inset: 0;
+  margin: min(11dvh, 100px) auto auto;
+  padding: 0;
+  width: min(680px, calc(100% - 32px));
+  max-width: none;
+  max-height: 84dvh;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0 12px 48px #0002;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 var(--paper-sans);
+}
+.paper-search[open] { display: flex; flex-direction: column; }
+.paper-search::backdrop { background: #17171660; }
+.paper-search [hidden] { display: none; }
+.paper-search-form {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 10px 8px 18px;
+  color: var(--muted-ink);
+  background: var(--code-paper);
+}
+.paper-search-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 8px;
+  font: 17px/1.5 var(--paper-sans);
+  color: var(--ink);
+  background: transparent;
+}
+.paper-search-form input::placeholder { color: var(--muted-ink); }
+.paper-search-form input:focus-visible { outline: none; }
+.paper-search-form:focus-within { box-shadow: inset 0 -2px var(--muted-ink); }
+.paper-search-form button { flex: 0 0 44px; height: 44px; display: grid; place-items: center; }
+.paper-search button { color: inherit; }
+.paper-search button:hover { color: var(--ink); }
+.paper-search .md-icon svg { width: 21px; height: 21px; fill: currentColor; }
+.paper-search-meta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 20px;
+  color: var(--muted-ink);
+  font-size: 14px;
+}
+.paper-search-meta button { text-decoration: underline; padding: 6px; }
+.paper-search ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.paper-search li { border-top: 1px solid var(--rule); }
+.paper-search li a { display: block; padding: 15px 20px; color: inherit; }
+.paper-search li a:hover, .paper-search summary:hover { background: var(--code-paper); }
+.paper-search :is(a, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.paper-search li strong { font: 600 18px/1.55 var(--paper-serif); }
+.paper-search li small { display: block; margin-top: 4px; color: var(--muted-ink); font-size: 13px; }
+.paper-search li p { margin: 6px 0 0; font-size: 14px; }
+.paper-search summary { padding: 8px 20px 12px; font-size: 14px; color: var(--muted-ink); }
+.paper-search details a { padding-block: 10px; font-size: 14px; }
+.paper-search mark, .paper-body mark.paper-hit { color: inherit; background: color-mix(in srgb, var(--latest) 22%, transparent); }
+@media (max-width: 600px), (max-height: 500px) {
+  .paper-search { margin-top: 16px; max-height: calc(100dvh - 32px); }
+  .paper-search-form { padding: 6px 6px 6px 12px; gap: 0; }
+  .paper-search-meta, .paper-search li a, .paper-search summary { padding-inline: 16px; }
+  .paper-search li strong { font-size: 17px; }
+}
+
 /* The home index and the full archive share the same year and date grid. */
 .paper-index { max-width: var(--paper-index-width); margin-inline: auto; padding: 74px 0 64px; }
 .paper-home { padding-top: 19px; }
@@ -318,6 +378,44 @@ body[data-md-color-scheme] {
 /* Inline equations can also exceed a phone's width; scroll the formula itself. */
 .paper-body span.arithmatex { display: inline-block; vertical-align: middle; }
 .paper-body .md-typeset__scrollwrap { margin-inline: 0; }
+/* Imported study logs have five columns, including dates shared across rows. */
+.paper-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.2em 0;
+  overscroll-behavior-inline: contain;
+}
+.paper-body .paper-study-log {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font: 14px/1.7 var(--paper-sans);
+  color: var(--ink);
+}
+.paper-study-log :is(th, td) {
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+.paper-study-log th { color: var(--ink); background: var(--code-paper); white-space: nowrap; }
+.paper-study-log th:nth-child(1) { width: 110px; }
+.paper-study-log th:nth-child(2) { width: 134px; }
+.paper-study-log th:nth-child(3) { width: 88px; }
+.paper-study-log th:nth-child(4) { width: 96px; }
+.paper-study-log tbody tr:hover { background: var(--code-paper); }
+@media (max-width: 688px) {
+  .paper-table-scroll::before {
+    content: "左右滑动查看完整题单";
+    position: sticky;
+    left: 0;
+    display: block;
+    margin-bottom: 8px;
+    font: 13px/1.6 var(--paper-sans);
+    color: var(--muted-ink);
+  }
+}
 .paper-body .md-typeset__table { padding-inline: 0; max-width: 100%; }
 .paper-body table:not([class]) { font-size: 14px; line-height: 1.7; border-color: var(--rule); border-radius: 0; }
 .paper-body table:not([class]) th { background: var(--code-paper); min-width: 0; }
@@ -368,6 +466,7 @@ body[data-md-color-scheme] {
   font-size: 13px;
 }
 .paper-footer nav { gap: 0 22px; }
+.paper-footer button { min-height: 44px; }
 .paper-footer button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 /* Consent stays within the document at first visit. Its footer link opens the controls. */
 .md-consent:not(:target) { position: static; height: auto; z-index: auto; background: var(--paper); }
@@ -390,8 +489,6 @@ body[data-md-color-scheme] {
   .paper-nav { font-size: 13.5px; }
   .paper-nav > a { padding-inline: 9px; }
   .paper-search-button svg, .paper-header .md-header__button svg { width: 18px; height: 18px; }
-  .paper-header .md-search { padding: 24px 16px; }
-  .paper-header .md-search__scrollwrap { max-height: calc(100dvh - 128px); }
   .paper-index { padding-block: 48px; }
   .paper-home { padding-top: 22px; }
   .paper-intro { margin-bottom: 44px; }
