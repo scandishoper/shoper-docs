@@ -2,7 +2,7 @@
 <ul class="{% if replies %}paper-legacy-replies{% else %}paper-legacy-list{% endif %}" role="list">
   {% for comment in comments %}
   <li>
-    {% if page.meta.get('legacy_archive', false) and not replies %}<p class="paper-legacy-source">来自 {{ comment.source_title | e }}</p>{% endif %}
+    {% if page.meta.get('legacy_archive', false) and not replies %}<p class="paper-legacy-source">{{ comment.source_title | e }}<span>原文已下线</span></p>{% endif %}
     <article class="paper-legacy-comment" id="legacy-comment-{{ comment.id | e }}">
       <header class="paper-legacy-meta">
         <strong>{{ comment.author | e }}</strong>
@@ -17,9 +17,20 @@
 </ul>
 {% endmacro %}
 {% if legacy_comment_count %}
-<section class="paper-legacy-comments" id="legacy-comments" aria-labelledby="legacy-comments-title">
-  <h2 id="legacy-comments-title">过往留言</h2>
-  <p class="paper-legacy-note">旧站存档 · {{ legacy_comment_count }} 条 · 时间为北京时间</p>
-  {{ comment_list(legacy_comments) }}
-</section>
+  {% if page.meta.get('legacy_archive') %}
+    <section class="paper-legacy-comments paper-legacy-archive" id="legacy-comments" aria-labelledby="legacy-comments-title">
+      <h2 id="legacy-comments-title">旧站留言 · {{ legacy_comment_count }} 条</h2>
+      <p class="paper-legacy-note">仅供查阅，时间为北京时间。</p>
+      {{ comment_list(legacy_comments) }}
+    </section>
+  {% else %}
+    <details class="paper-legacy-comments" id="legacy-comments">
+      <summary id="legacy-comments-title">
+        <span>旧站{{ '留言' if page.meta.guestbook or page.meta.friends else '评论' }}存档</span>
+        <span>{{ legacy_comment_count }} 条</span>
+      </summary>
+      <p class="paper-legacy-note">旧站记录单独计数，不能直接回复。时间为北京时间。</p>
+      {{ comment_list(legacy_comments) }}
+    </details>
+  {% endif %}
 {% endif %}

@@ -1,0 +1,18 @@
+<ul class="paper-friends" id="_2" aria-label="朋友们的博客">
+  {% for friend in friends %}
+  <li>
+    {% if friend.paused %}<div>{% else %}<a href="{{ friend.url | e }}">{% endif %}
+      <div class="paper-friend-title">
+        <h2 id="{{ friend.id | e }}">{{ friend.name | e }}</h2>
+        {% if friend.paused %}<span>链接暂时停用</span>{% else %}
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3 13 13 3M4 3h9v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        {% endif %}
+        <small>{{ friend.domain | e }}</small>
+      </div>
+      <span>{{ friend.description | e }}</span>
+    {% if friend.paused %}</div>{% else %}</a>{% endif %}
+  </li>
+  {% endfor %}
+</ul>

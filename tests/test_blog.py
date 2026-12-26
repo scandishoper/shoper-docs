@@ -111,7 +111,7 @@ class AutomaticPublishingTests(unittest.TestCase):
         path.write_text(content, encoding="utf-8")
         return path
 
-    def build(self):
+    def build(self, expected_error=None):
         result = subprocess.run(
             [sys.executable, "-m", "mkdocs", "build", "--strict",
              "--config-file", str(self.config_path)],
@@ -122,7 +122,11 @@ class AutomaticPublishingTests(unittest.TestCase):
             env={**os.environ, "CI": "false", "PYTHONUTF8": "1"},
             timeout=90,
         )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        if expected_error:
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(expected_error, result.stdout + result.stderr)
+        else:
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
 
     def html(self, url: str) -> str:
         return (self.site / url / "index.html").read_text(encoding="utf-8")
@@ -189,6 +193,136 @@ class AutomaticPublishingTests(unittest.TestCase):
         for path in ("", "csdiy/net/"):
             self.assertIn('id="paper-search"', self.html(path))
             self.assertIn('aria-controls="paper-search"', self.html(path))
+
+    def test_history_note_and_update_preserve_publication_order(self):
+        self.write(
+            "technology/older.md",
+            "---\ntitle: Older\ndate: 2025-01-01\nupdated: 2026-04-08\n"
+            "notice:\n  label: 旧版配置\n  text: 'Use <new> & check.'\n"
+            "  url: https://example.org/current/\n  link: 当前说明\n---\n原文。\n",
+        )
+        self.write("technology/newer.md", "---\ndate: 2025-03-01\n---\n# Newer\n")
+        self.build()
+        post = self.html("technology/older/")
+        self.assertIn('<time datetime="2025-01-01">', post)
+        self.assertIn('更新于 <time datetime="2026-04-08">', post)
+        self.assertIn("旧版配置</strong>Use &lt;new&gt; &amp; check.", post)
+        self.assertIn('href="https://example.org/current/">当前说明</a>', post)
+        self.assertLess(post.index("paper-notice"), post.index("原文。"))
+        self.assertNotIn("paper-notice", self.html("technology/newer/"))
+        self.assertEqual(self.links("archive/"), ["technology/newer/", "technology/older/"])
+
+    def test_invalid_update_is_not_published(self):
+        for updated in ("2025-02-30", "2024-12-31"):
+            with self.subTest(updated=updated):
+                self.write(
+                    "blog/entry.md",
+                    f"---\ndate: 2025-01-01\nupdated: '{updated}'\n---\n# Entry\n",
+                )
+                self.build(expected_error="blog/entry.md: updated must be a date")
+
+    def test_friend_links_keep_bookmarks_and_searchable_names(self):
+        self.write(
+            "link/index.md",
+            "---\ncomments: true\nfriends:\n"
+            "  - {id: old, name: 'A & B', url: 'https://example.org/blog/', description: 'C++'}\n"
+            "  - {id: paused, name: Archived, url: 'https://old.example.org/', "
+            "description: '旧友', paused: true}\n---\n# 友链\n",
+        )
+        self.build()
+        page = self.html("link/")
+        self.assertEqual(page.count('href="https://example.org/blog/"'), 1)
+        self.assertIn('id="old">A &amp; B</h2>', page)
+        self.assertIn("<small>example.org</small>", page)
+        self.assertIn('id="paused">Archived</h2>', page)
+        self.assertNotIn('href="https://old.example.org/', page)
+        self.assertLess(page.index("paper-friends"), page.index("交换友链"))
+        docs = json.loads((self.site / "search/search_index.json").read_text("utf-8"))["docs"]
+        indexed = {item["location"] for item in docs}
+        self.assertTrue({"link/#old", "link/#paused"} <= indexed)
+
+    def test_discussion_precedes_read_only_archive_and_preserves_replies(self):
+        shutil.copy2(ROOT / "hooks/comments.py", self.project / "hooks/comments.py")
+        config = yaml.safe_load(self.config_path.read_text(encoding="utf-8"))
+        config["hooks"].append("hooks/comments.py")
+        self.config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        self.write("comments.md", "---\ncomments: true\nguestbook: true\n---\n# 留言板\n")
+        self.write("legacy-comments.md", "---\ncomments: false\nlegacy_archive: true\n---\n# 存档\n")
+        self.write("blog/closed.md", "---\ncomments: false\n---\n# Closed\n")
+        data = self.project / "data"
+        data.mkdir()
+        item = {
+            "source": "comments.md", "original_path": "/comments/", "author": "<reader>",
+            "body": "Archived fixture only", "created_at": "2025-03-12T01:20:00Z",
+        }
+        comments = [
+            dict(item, id="first"),
+            dict(item, id="reply", parent_id="first"),
+            dict(item, id="lost", source="legacy-comments.md", original_path="/2025/08/01/p0/"),
+            dict(item, id="closed", source="blog/closed.md", original_path="/2025/03/12/closed/"),
+        ]
+        (data / "legacy-comments.json").write_text(
+            json.dumps({"version": 1, "comments": comments}), encoding="utf-8"
+        )
+        self.build()
+        board = self.html("comments/")
+        self.assertLess(board.index("GitHub 账号"), board.index("data-load-discussion"))
+        self.assertLess(board.index('id="current-discussion"'), board.index('id="legacy-comments"'))
+        self.assertIn('href="#legacy-comments">另有 2 条旧站留言', board)
+        self.assertIn('<details class="paper-legacy-comments" id="legacy-comments">', board)
+        self.assertIn("回复 &lt;reader&gt;", board)
+        self.assertEqual(board.count('id="legacy-comment-reply"'), 1)
+        self.assertNotIn("giscus.app/client.js", board)
+        archive = self.html("legacy-comments/")
+        self.assertIn("原文已下线", archive)
+        self.assertIn('id="legacy-comment-lost"', archive)
+        self.assertNotIn("标题待确认", archive)
+        self.assertNotIn("data-load-discussion", archive)
+        closed = self.html("blog/closed/")
+        self.assertNotIn("data-load-discussion", closed)
+        self.assertIn('id="legacy-comment-closed"', closed)
+        index = (self.site / "search/search_index.json").read_text(encoding="utf-8")
+        self.assertNotIn("Archived fixture only", index)
+
+    def test_404_only_suggests_mapped_public_articles(self):
+        self.write("blog/active.md", "# Active post\n")
+        self.write("blog/draft.md", "---\ndraft: true\n---\n# Private\n")
+        self.write("legacy-comments.md", "# Old comments\n")
+        data = self.project / "data"
+        data.mkdir()
+        paths = {
+            "/2025/旧文/": "blog/active.md", "/draft/": "blog/draft.md",
+            "/removed/": "blog/missing.md", "/offline/": "legacy-comments.md",
+        }
+        (data / "legacy-comment-paths.json").write_text(json.dumps(paths), encoding="utf-8")
+        self.build()
+        page = (self.site / "404.html").read_text(encoding="utf-8")
+        self.assertIn("paper-recovery-search", page)
+        self.assertEqual(page.count("data-old-path="), 1)
+        self.assertIn('href="/blog/active/" data-old-path="/2025/旧文/"', page)
+        for url in ("/archive/", "/topics/"):
+            self.assertIn(f'href="{url}"', page)
+        self.assertNotIn("data-old-path=", self.html("blog/active/"))
+
+    def test_footer_has_one_opt_in_and_no_automatic_analytics_loader(self):
+        config = yaml.safe_load(self.config_path.read_text(encoding="utf-8"))
+        config["extra"] = {"analytics": {"provider": "google", "property": "G-TEST"}}
+        self.config_path.write_text(yaml.safe_dump(config), encoding="utf-8")
+        self.build()
+        for path in ("", "archive/", "topics/"):
+            page = self.html(path)
+            self.assertEqual(page.count('id="__consent"'), 1)
+            self.assertIn('<dialog id="__consent"', page)
+            self.assertIn('data-analytics-choice="no"', page)
+            self.assertIn('data-analytics-choice="yes"', page)
+            self.assertNotIn('name="github"', page)
+            # Material hides its own consent banner on unrelated hash changes.
+            self.assertNotIn('data-md-component="consent"', page)
+            self.assertEqual(page.count('id="__settings"'), 1)
+            self.assertIn('data-property="G-TEST"', page)
+            self.assertEqual(page.count("__md_analytics()"), 1)  # provider definition
+            self.assertIn('aria-label="站内导航"', page)
+            self.assertIn('aria-label="交流与订阅"', page)
 
     def test_skip_link_targets_the_visible_category_heading(self):
         self.write("csdiy/index.md", "# Old heading\n")

@@ -1,10 +1,21 @@
-{% include "partials/legacy-comments.html" %}
 {% if page.meta.get('comments', true) %}
-<section class="paper-comments" id="__comments" data-paper-comments>
-  <h2>留一点想法</h2>
-  <p role="status">有问题或想法，欢迎一起交流。</p>
-  <button type="button">展开评论</button>
-  <div class="giscus"></div>
-  <p><a href="https://github.com/scandishoper/shoper-docs/discussions">在 GitHub 上交流</a></p>
-</section>
+  {% set board = page.meta.guestbook %}
+  <section class="paper-comments" id="__comments" data-paper-comments aria-labelledby="discussion-title">
+    <h2 id="discussion-title">{{ '当前留言' if board else ('交换友链' if page.meta.friends else '参与讨论') }}</h2>
+    {% if page.meta.friends %}<p>想交换友链，欢迎留下博客名称、网址和一句简介。也可以附上头像链接。</p>{% endif %}
+    <p class="paper-discussion-note">阅读无需登录，{{ '留言' if board or page.meta.friends else '评论' }}和回复需使用 GitHub 账号。</p>
+    <div class="paper-discussion-actions">
+      <button type="button" data-load-discussion aria-expanded="false" aria-controls="current-discussion" hidden>{{ '查看并留言' if board else ('申请友链' if page.meta.friends else '展开评论') }}</button>
+      <a href="https://github.com/scandishoper/shoper-docs/discussions">前往 GitHub 讨论区<span aria-hidden="true"> ↗</span></a>
+    </div>
+    <p role="status" class="paper-discussion-status"></p>
+    {% if legacy_comment_count %}
+      <a class="paper-archive-jump" href="#legacy-comments">另有 {{ legacy_comment_count }} 条旧站{{ '留言' if board or page.meta.friends else '评论' }}，单独存档<span aria-hidden="true"> ↓</span></a>
+    {% endif %}
+    <div class="giscus" id="current-discussion"></div>
+  </section>
+{% endif %}
+{% include "partials/legacy-comments.html" %}
+{% if page.meta.guestbook %}
+  <a class="paper-archive-link" href="{{ 'legacy-comments/' | url }}">查看已下线文章的留言<span aria-hidden="true"> →</span></a>
 {% endif %}

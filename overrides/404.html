@@ -1,7 +1,29 @@
 {% extends "main.html" %}
+{% block htmltitle %}<title>404 · 页面未找到 · {{ config.site_name | e }}</title>{% endblock %}
 {% block paper_content %}
-<div class="paper-index" id="paper-content">
-  <header class="paper-page-heading"><h1>404</h1><p>这一页暂时找不到。</p></header>
-  <a href="{{ '' | url }}">返回首页 →</a>
+<div class="paper-index paper-missing" id="paper-content">
+  <header class="paper-page-heading">
+    <h1>404 · 页面未找到</h1>
+    <p>博客搬过家，一些旧地址已经失效。记得标题里的几个字，就可以试着搜一下。</p>
+  </header>
+  {% if legacy_destinations %}
+  <div class="paper-recovered" data-site-root="{{ '' | url }}" hidden>
+    <span>这篇文章已迁到新地址</span>
+    {% for path, post in legacy_destinations.items() %}
+      <a href="{{ post.url | url }}" data-old-path="{{ path | e }}" hidden>{{ post.list_title | e }} <span aria-hidden="true">→</span></a>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% if 'material/search' in config.plugins %}
+    <form class="paper-recovery-search" role="search" aria-label="查找文章" action="{{ '' | url }}" method="get" hidden>
+      <input type="search" name="q" aria-label="文章关键词" placeholder="文章标题或关键词" maxlength="160" enterkeyhint="search">
+      <button type="submit">搜索文章</button>
+    </form>
+  {% endif %}
+  <nav aria-label="找回内容">
+    <a href="{{ 'archive/' | url }}">按日期查归档</a>
+    <a href="{{ 'topics/' | url }}">浏览专题</a>
+    <a href="{{ '' | url }}">返回首页</a>
+  </nav>
 </div>
 {% endblock %}

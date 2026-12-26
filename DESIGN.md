@@ -29,6 +29,14 @@
 - 视觉规范集中在 `docs/stylesheets/paper.css`。`docs/javascripts/reader.js` 处理目录、代码、表格和阅读偏好，只在文章或含代码块的页面引入。`docs/javascripts/paper.js` 保留公共交互及 Material 复制目标的修正。
 - 搜索弹窗在 `overrides/partials/search.html`，交互与匹配逻辑在 `docs/javascripts/search.js`。使用 MkDocs 生成的公开索引，`hooks/blog.py` 为每篇已收录的文章补充日期、专题、系列和代码语言。中文按完整词组搜索，课程编号允许省略空格。
 
+## 历史内容与站点入口
+
+- `overrides/main.html` 在文章日期下方显示可选的 `updated` 和 `notice`。`hooks/blog.py` 只接受明确填写的修订日期，排版和迁移不更新此日期。
+- `overrides/partials/friends.html` 在生成正文时渲染友链，便于 Material 同时索引旧锚点、名称、域名和简介。暂停的链接仍显示为文字。
+- `overrides/partials/comments.html` 提供当前讨论入口。`docs/javascripts/paper.js` 等待 Giscus 内嵌页面回复后才切换为已加载，失败时保留重试和 GitHub 入口。`overrides/partials/legacy-comments.html` 保留静态回复树。带旧评论锚点的地址会自动展开对应存档。
+- `overrides/partials/paper-footer.html` 将页脚分成站内导航、交流与订阅两组，窄屏每组各占一行。`docs/javascripts/privacy.js` 沿用 Material 的 `__consent` 存储键，单独控制访问统计。原生对话框可用 Esc 关闭。
+- `overrides/404.html` 引用与全站相同的搜索入口和公开索引。`data/legacy-comment-paths.json` 中仍能对应到公开文章的地址会显示新链接。没有脚本时，首页、专题和归档仍可访问。
+
 ## 发布与缓存
 
 `hooks/assets.py` 为本地 CSS 和 JavaScript 生成带内容哈希的文件名，避免 CDN 返回上个版本的资源。MkDocs 与 Material 版本由 `requirements.txt` 固定。

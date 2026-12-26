@@ -1,0 +1,50 @@
+<footer class="paper-footer">
+  <nav aria-label="页脚">
+    <div role="group" aria-label="站内导航">
+      <a href="{{ '' | url }}">首页</a>
+      <a href="{{ 'topics/' | url }}">专题</a>
+      <a href="{{ 'archive/' | url }}">归档</a>
+      <a href="{{ 'about/' | url }}">关于</a>
+      {% if 'material/search' in config.plugins %}<button type="button" aria-haspopup="dialog" aria-controls="paper-search" hidden data-paper-search>搜索</button>{% endif %}
+    </div>
+    <div role="group" aria-label="交流与订阅">
+      <a href="{{ 'link/' | url }}">友链</a>
+      <a href="{{ 'comments/' | url }}">留言</a>
+      <a href="https://github.com/scandishoper">GitHub</a>
+      {% if 'rss' in config.plugins and config.plugins['rss'].config.enabled %}<a href="{{ 'feed_rss_created.xml' | url }}">RSS</a>{% endif %}
+      {% if config.extra.analytics %}<button type="button" aria-haspopup="dialog" aria-controls="__consent" data-paper-privacy hidden>隐私偏好</button>{% endif %}
+    </div>
+  </nav>
+  {% if config.extra.analytics %}
+    <div class="paper-consent-prompt" hidden>
+      <span>允许用 Google Analytics 统计访问量吗？</span>
+      <div>
+        <button type="button" data-analytics-choice="no">拒绝</button>
+        <button type="button" data-analytics-choice="yes">允许</button>
+      </div>
+    </div>
+    <p class="paper-privacy-result" role="status"></p>
+    <noscript>浏览器关闭了脚本，本站不会加载访问统计。</noscript>
+  {% endif %}
+</footer>
+{% if config.extra.analytics %}
+  <dialog id="__consent" class="paper-privacy" aria-labelledby="privacy-title" data-property="{{ config.extra.analytics.property | e }}">
+    <form>
+      <div class="paper-privacy-heading">
+        <h2 id="privacy-title">隐私偏好</h2>
+        <button type="button" aria-label="关闭隐私偏好" data-privacy-close autofocus>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 4l12 12M4 16 16 4" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+      </div>
+      <label><input type="checkbox" id="__settings" name="analytics" aria-describedby="analytics-help">允许访问统计</label>
+      <p id="analytics-help">允许后，我会用 Google Analytics 了解哪些文章有人读。拒绝不影响阅读和留言。</p>
+      <h3>GitHub 讨论区</h3>
+      <p>展开评论时才会通过 Giscus 加载 GitHub 讨论。发表和回复需登录 GitHub，与访问统计无关。</p>
+      <p>选择保存在此浏览器，可随时修改。</p>
+      <div class="paper-privacy-actions">
+        <button type="button" data-analytics-choice="no">拒绝统计</button>
+        <button type="submit">保存偏好</button>
+      </div>
+    </form>
+  </dialog>
+{% endif %}

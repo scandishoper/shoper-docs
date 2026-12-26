@@ -7,18 +7,19 @@
 {%- endmacro %}
 {% block htmltitle %}{% if page and page.is_homepage %}<title>{{ config.site_name | e }} · 随笔与笔记</title>{% elif blog_post %}<title>{{ blog_post.list_title | e }} · {{ config.site_name | e }}</title>{% else %}{{ super() }}{% endif %}{% endblock %}
 {% block analytics %}
-  {# Material reads storage before mounting controls. Denying storage must
-     not disable code copying or imply consent to analytics. #}
-  {% if blog_post %}
-    <script>
-      try { window.localStorage.getItem("paper:size"); }
-      catch {
-        window.__md_get = () => null;
-        window.__md_set = () => {};
-      }
-    </script>
+  {# Material's default parameters access storage before its error handler.
+     Denying local storage must not break reading, copying or preferences. #}
+  <script>
+    try { window.localStorage.getItem("paper:size"); }
+    catch {
+      window.__md_get = () => null;
+      window.__md_set = () => {};
+    }
+  </script>
+  {# Define the provider only. The opt-in handler is its sole caller. #}
+  {% if config.extra.analytics and config.extra.analytics.provider == "google" %}
+    {% include "partials/integrations/analytics/google.html" %}
   {% endif %}
-  {{ super() }}
 {% endblock %}
 {% block tabs %}{% endblock %}
 {% block site_nav %}{% endblock %}
@@ -59,6 +60,15 @@
                 <span>约 {{ blog_post.reading_minutes }} 分钟</span>
               {% endif %}
             </div>
+            {% if blog_post.updated or page.meta.notice %}
+              <aside class="paper-notice" aria-label="阅读提示">
+                {% if blog_post.updated %}<span>更新于 <time datetime="{{ blog_post.updated }}">{{ blog_post.updated.replace('-', '.') }}</time></span>{% endif %}
+                {% if page.meta.notice %}
+                  {% set note = page.meta.notice %}
+                  <p><strong>{{ note.label | e }}</strong>{{ note.text | e }}{% if note.url %}<a href="{{ note.url | url | e }}">{{ note.link | e }}</a>{% endif %}</p>
+                {% endif %}
+              </aside>
+            {% endif %}
             {% if blog_post.editions %}
               <nav class="paper-versions" aria-label="文章版本">
                 {% for edition in blog_post.editions %}
@@ -97,19 +107,7 @@
 </div>
 {% endblock %}
 {% block footer %}
-<footer class="paper-footer">
-  <nav aria-label="页脚">
-    <a href="{{ '' | url }}">首页</a>
-    <a href="{{ 'archive/' | url }}">归档</a>
-    <a href="{{ 'topics/' | url }}">专题</a>
-    {% if blog_post and 'material/search' in config.plugins %}<button type="button" aria-haspopup="dialog" aria-controls="paper-search" data-paper-search>搜索</button>{% endif %}
-    <a href="{{ 'link/' | url }}">友链</a>
-    <a href="{{ 'comments/' | url }}">留言</a>
-    <a href="https://github.com/scandishoper">GitHub</a>
-    {% if 'rss' in config.plugins and config.plugins['rss'].config.enabled %}<a href="{{ 'feed_rss_created.xml' | url }}">RSS</a>{% endif %}
-    {% if config.extra.consent %}<a href="#__consent">隐私偏好</a>{% endif %}
-  </nav>
-</footer>
+{% include "partials/paper-footer.html" %}
 {% endblock %}
 {% block scripts %}
   {{ super() }}

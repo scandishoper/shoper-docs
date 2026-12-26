@@ -85,6 +85,7 @@ markdown_extensions:
 extra_css:
   - stylesheets/paper.css
 extra_javascript:
+  - javascripts/privacy.js
   - assets/javascripts/mathjax.js
   - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
   - javascripts/paper.js
@@ -93,13 +94,6 @@ extra_javascript:
 extra:
   reader_script: javascripts/reader.js
   generator: false
-  consent:
-    title: 关于访问统计
-    description: 可选择允许匿名访问统计，帮助我了解哪些文章更有用。拒绝不会影响阅读。
-    actions:
-      - accept
-      - reject
-      - manage
   analytics:
     provider: google
     property: G-8JQ8PJF435

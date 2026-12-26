@@ -17,7 +17,7 @@ from pathlib import Path, PurePosixPath
 import re
 import subprocess
 from typing import Any
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 from mkdocs.plugins import event_priority
 from mkdocs.structure.files import File, Files, InclusionLevel
@@ -329,6 +329,11 @@ def on_files(files: Files, *, config) -> Files:
         category_title, topic_id = category_definitions[category_id]
         topic_title, _ = topic_definitions[topic_id]
         published = _post_date(metadata, file, docs_dir)
+        # Only an explicit editorial date counts. A migration or style edit
+        # changes Git timestamps without refreshing the article's advice.
+        updated = parse_date(metadata.get("updated"))
+        if "updated" in metadata and (not updated or updated < published):
+            raise ValueError(f"{file.src_uri}: updated must be a date on or after publication")
         series, order = _series_info(metadata, file.src_uri)
         title = str(metadata.get("title") or "").strip() or _first_heading(markdown) or path.stem
         text = re.sub(r"```.*?```|~~~.*?~~~", "", markdown, flags=re.S)
@@ -345,6 +350,7 @@ def on_files(files: Files, *, config) -> Files:
             "url": file.url,
             "source": file.src_uri,
             "date": published.isoformat(),
+            "updated": updated.isoformat() if updated else None,
             "date_display": f"{published.year}年{published.month}月{published.day}日",
             "date_short": published.strftime("%m.%d"),
             "year": published.year,
@@ -458,7 +464,30 @@ def on_page_markdown(markdown: str, *, page, config, files) -> str:
     return markdown
 
 
+def on_page_content(html: str, *, page, config, files) -> str:
+    """Keep the visible friend list and its searchable headings in sync."""
+    if not page.meta.get("friends"):
+        return html
+    friends = []
+    for item in page.meta["friends"]:
+        url = urlsplit(item["url"])
+        if url.scheme not in ("https", "http") or not url.hostname:
+            raise ValueError(f"{page.file.src_uri}: expected an absolute friend URL")
+        friends.append({**item, "domain": url.hostname})
+    template = config.theme.get_env().get_template("partials/friends.html")
+    return html + template.render(friends=friends)
+
+
 def on_template_context(context: dict, *, template_name, config):
+    if template_name == "404.html":
+        # Only offer known, still published destinations on the current site.
+        mapping = Path(config["docs_dir"]).parent / "data/legacy-comment-paths.json"
+        if mapping.is_file():
+            paths = json.loads(mapping.read_text(encoding="utf-8"))
+            context["legacy_destinations"] = {
+                path: _post_by_source[source] for path, source in paths.items()
+                if source in _post_by_source
+            }
     if template_name == "sitemap.xml":
         context["pages"] = [
             file for file in context["pages"]
