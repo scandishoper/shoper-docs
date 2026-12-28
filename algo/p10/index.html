@@ -399,9 +399,9 @@
           </header>
           <div class="paper-body">
             <h2 id="_1">素数<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>1.随着数字增大，素数的出现概率变小，越来越稀疏
-2.素数的数量约等于 logn
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1.随着数字增大，素数的出现概率变小，越来越稀疏
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2.素数的数量约等于 logn
+</span></code></pre></div>
 <h3 id="_2">素数筛 （欧拉筛）<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstring&gt;</span>
@@ -434,24 +434,24 @@
 <h2 id="_3">最大公约数与最小公倍数<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
 <p>gcd(a, b) * lcm(a, b) = a * b;</p>
 <h2 id="n">欧拉函数 Φ(n)<a class="headerlink" href="#n" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>Φ(n) : 表示从 1 到 n 与 n 互质的数的个数
-
-Φ(n) = n * (1 - 1 / p1) * (1 - 1 / p2)........(1 - 1 / pn)
-
-当 a 和 b 互质时 Φ(a * b) = Φ(a) * Φ(b);
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>Φ(n) : 表示从 1 到 n 与 n 互质的数的个数
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>Φ(n) = n * (1 - 1 / p1) * (1 - 1 / p2)........(1 - 1 / pn)
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>当 a 和 b 互质时 Φ(a * b) = Φ(a) * Φ(b);
+</span></code></pre></div>
 <h2 id="_4">费马小定理<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>当 p 为质数，a 不为 0 时有 a^（p-1）≡ 1（mod p）
-
-可以用来求逆元
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>当 p 为质数，a 不为 0 时有 a^（p-1）≡ 1（mod p）
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>可以用来求逆元
+</span></code></pre></div>
 <h2 id="_5">欧拉定理<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> 如果 p 和 a 互质有 a ^ Φ(p) ≡ 1 (mod p)
-
- 推论：如果 p 和 a 互质有 a ^ b ≡ a ^ (b mod Φ(p)) (mod p)
-
- 当用费马小定理直接求逆元超限了，可以先用欧拉定理简化
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> 如果 p 和 a 互质有 a ^ Φ(p) ≡ 1 (mod p)
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> 推论：如果 p 和 a 互质有 a ^ b ≡ a ^ (b mod Φ(p)) (mod p)
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> 当用费马小定理直接求逆元超限了，可以先用欧拉定理简化
+</span></code></pre></div>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>

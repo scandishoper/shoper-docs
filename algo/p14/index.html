@@ -416,14 +416,14 @@
 <h2 id="_3"><a href="https://ac.nowcoder.com/acm/contest/20960/1028">例题</a><a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
 <h3 id="n-c-d">题目大意：n 个活动，每个活动有 需要时长 C 和 截止时长 D 两个量，同一时间只能完成一个活动，对于每个活动最后完成时，超出它的截止时长的部分，加入总扣分，问使得总扣分最少的情况是多少？<a class="headerlink" href="#n-c-d" title="此章节的链接">&para;</a></h3>
 <h2 id="_4">分析：<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>1.假设最优策略中 a，b 活动相邻。即。。。ab。。。。
-2.发现a和b交换顺序后，对前面和后面的所有任务的完成情况没有影响，只有影响a和b自己---&gt;“局部”
-3.设ab前面所花时间为 t
-4.交换ab前，a的扣分a1：(t + Ca - Da) b的扣分b1：(t + Ca + Cb - Db)
-5.交换ab为ba后，a的扣分a2：(t + Ca + Cb - Da) b的扣分b2：(t + Cb - Db)
-6.显然a1 &lt; a2, b1 &gt; b2
-7.因为交换前是最优策略，所以必须有a2 &gt; b1 得 Da &lt; Db ------&gt;“交叉”
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>1.假设最优策略中 a，b 活动相邻。即。。。ab。。。。
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>2.发现a和b交换顺序后，对前面和后面的所有任务的完成情况没有影响，只有影响a和b自己---&gt;“局部”
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>3.设ab前面所花时间为 t
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>4.交换ab前，a的扣分a1：(t + Ca - Da) b的扣分b1：(t + Ca + Cb - Db)
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>5.交换ab为ba后，a的扣分a2：(t + Ca + Cb - Da) b的扣分b2：(t + Cb - Db)
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>6.显然a1 &lt; a2, b1 &gt; b2
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>7.因为交换前是最优策略，所以必须有a2 &gt; b1 得 Da &lt; Db ------&gt;“交叉”
+</span></code></pre></div>
 <h3 id="c">所以本题的最优策略应该按照 需要时间 C 来排顺序！这就简单啦~<a class="headerlink" href="#c" title="此章节的链接">&para;</a></h3>
 <h3 id="ac">ac 代码如下：<a class="headerlink" href="#ac" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>

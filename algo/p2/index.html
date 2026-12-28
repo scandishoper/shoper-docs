@@ -445,11 +445,11 @@
 </span></code></pre></div>
 <h3 id="_2">简单记忆区分两种情况在于先判断哪种情况<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
 <h2 id="stl">二分(STL)<a class="headerlink" href="#stl" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>binary_search 返回 bool 值， 是否存在
-lower_bound 返回第一个大于等于 x 元素的地址
-upper_bound 返回第一个大于 x 的元素的地址
-这三个的参数(a, a + n, x)
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>binary_search 返回 bool 值， 是否存在
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>lower_bound 返回第一个大于等于 x 元素的地址
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>upper_bound 返回第一个大于 x 的元素的地址
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>这三个的参数(a, a + n, x)
+</span></code></pre></div>
 <h2 id="_3">答案检验法<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
 <p>一种使用二分思想的方法，给出答案可能的最小值 z ，最大值 y，然后对答案进行二分，假设每次二分的结果就是最后的正确答案，然后循环内部进行 judge 函数判断是否满足，从而进行不同的左右区间缩减。最终找到真正的正确答案。</p>
 <h3 id="01">01 分数规划 的解法就是使用答案检验法<a class="headerlink" href="#01" title="此章节的链接">&para;</a></h3>

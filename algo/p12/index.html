@@ -417,13 +417,13 @@
           </header>
           <div class="paper-body">
             <h2 id="_1">栈<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> 代码          含义
- s.push(ele)   元素ele入栈增加元素
- s.pop()       弹出栈顶元素
- s.top()       s.top() == 栈顶元素
- s.empty()     判断栈内是否为空，空为真
- s.size()      返回栈内元素的个数
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a> 代码          含义
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a> s.push(ele)   元素ele入栈增加元素
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a> s.pop()       弹出栈顶元素
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a> s.top()       s.top() == 栈顶元素
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a> s.empty()     判断栈内是否为空，空为真
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a> s.size()      返回栈内元素的个数
+</span></code></pre></div>
 <h3 id="_2">数组模拟栈的遍历<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">// 栈 从左至右为栈底到栈顶</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kt">int</span><span class="w"> </span><span class="n">s</span><span class="p">[</span><span class="mi">100</span><span class="p">];</span>
@@ -458,14 +458,14 @@
 <h3 id="1-2"><a href="https://ac.nowcoder.com/acm/problem/24840">例题 1</a> <a href="https://ac.nowcoder.com/acm/contest/22669/O">例题 2</a><a class="headerlink" href="#1-2" title="此章节的链接">&para;</a></h3>
 <p>-</p>
 <h2 id="_4">队列<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> 代码          含义
- q.push(ele)   队列尾部进入元素ele
- q.pop()       弹出队首元素
- q.front()     q.front() == 队首元素
- q.back()      q.back() == 队尾元素
- q.empty()     判断队列是否为空，空为真
- q.size()      返回队列元素的个数
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a> 代码          含义
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a> q.push(ele)   队列尾部进入元素ele
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a> q.pop()       弹出队首元素
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a> q.front()     q.front() == 队首元素
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a> q.back()      q.back() == 队尾元素
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a> q.empty()     判断队列是否为空，空为真
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a> q.size()      返回队列元素的个数
+</span></code></pre></div>
 <h3 id="_5">队列应用<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
 <p>问题大意：生长问题 或者 保质期问题 这类问题难点在于随着时间推移，队列所维护的所有元素会发生题目规律变化（可能是多久后过期，多久后长度增加量）</p>
 <h4 id="_6">思路一:<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h4>
@@ -475,16 +475,16 @@
 <h3 id="_8"><a href="https://ac.nowcoder.com/acm/contest/22669/J">例题</a><a class="headerlink" href="#_8" title="此章节的链接">&para;</a></h3>
 <p>-</p>
 <h2 id="_9">双端队列<a class="headerlink" href="#_9" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> 代码                               含义
- push_back(ele) / push_front(ele)   把ele插入队尾 / 队首
- back() / front()                   == 队尾 / 队首元素
- pop_back() / pop_front()           删除队尾 / 队首元素
- erase(iterator it)                 删除迭代器所指的元素
- erase(ita, itb)                    删除迭代器a，b范围内元素（左闭右开
- empty()
- size()
- clear()                            清空deque
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a> 代码                               含义
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a> push_back(ele) / push_front(ele)   把ele插入队尾 / 队首
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a> back() / front()                   == 队尾 / 队首元素
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> pop_back() / pop_front()           删除队尾 / 队首元素
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a> erase(iterator it)                 删除迭代器所指的元素
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a> erase(ita, itb)                    删除迭代器a，b范围内元素（左闭右开
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a> empty()
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a> size()
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a> clear()                            清空deque
+</span></code></pre></div>
           </div>
           <nav class="paper-post-links" aria-label="文章分类">
             <a href="../../topics/algorithms/">算法与题解</a>

@@ -413,14 +413,14 @@
           </header>
           <div class="paper-body">
             <h2 id="_1">优先队列<a class="headerlink" href="#_1" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> #include &lt;queue&gt;
- 代码          含义
- q.push(ele)   元素ele入栈增加元素 (logN)
- q.pop()       弹出队首元素 (logN)
- q.top()       q.top() == 队首元素
- q.empty()     判断栈内是否为空，空为真
- q.size()      返回栈内元素的个数
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a> #include &lt;queue&gt;
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a> 代码          含义
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a> q.push(ele)   元素ele入栈增加元素 (logN)
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a> q.pop()       弹出队首元素 (logN)
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a> q.top()       q.top() == 队首元素
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a> q.empty()     判断栈内是否为空，空为真
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a> q.size()      返回栈内元素的个数
+</span></code></pre></div>
 <h3 id="clear">没有 clear！！！<a class="headerlink" href="#clear" title="此章节的链接">&para;</a></h3>
 <h3 id="_2">设置优先级<a class="headerlink" href="#_2" title="此章节的链接">&para;</a></h3>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="c1">//默认大根堆，每次取出最大元素</span>
@@ -454,10 +454,10 @@
 </span><span id="__span-1-19"><a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a><span class="p">}</span>
 </span></code></pre></div>
 <h2 id="map-multimap">map / multimap<a class="headerlink" href="#map-multimap" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code> 1.  map 和 multimap 的内置排序都是根据 key 排序，与 value 无关。
- 2.map 元素的 key 不可以出现相同的，multimap 可以
- 3.multimap 排序时，当 key 相等时，不会比较 value，排序与 value 无关！
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a> 1.  map 和 multimap 的内置排序都是根据 key 排序，与 value 无关。
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a> 2.map 元素的 key 不可以出现相同的，multimap 可以
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a> 3.multimap 排序时，当 key 相等时，不会比较 value，排序与 value 无关！
+</span></code></pre></div>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">//map的赋值</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="n">map</span><span class="o">&lt;</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="n">a</span><span class="p">[</span><span class="s">"scandi"</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">666</span><span class="p">;</span>
@@ -468,49 +468,49 @@
 </span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="n">a</span><span class="p">.</span><span class="n">insert</span><span class="p">({</span><span class="s">"scandi"</span><span class="p">,</span><span class="w"> </span><span class="mi">666</span><span class="p">});</span>
 </span></code></pre></div>
 <h3 id="_3">函数方法<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code>  mp.find(key)
-  mp.erase(it)
-  mp.erase(key)
-  mp.erase(first, last)
-  mp.size()
-  mp.clear()
-  mp.insert()
-  mp.empty()
-  mp.begin()
-  mp.end()
-  mp.rbegin()
-  mp.rend()
-  mp.count(key)
-  mp.lower_bound(k)   返回第一个大于等于k的元素的迭代器
-  mp.upper_bound(k)   返回第一个大于k的元素的迭代器
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>  mp.find(key)
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>  mp.erase(it)
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>  mp.erase(key)
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>  mp.erase(first, last)
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>  mp.size()
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>  mp.clear()
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>  mp.insert()
+</span><span id="__span-7-8"><a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a>  mp.empty()
+</span><span id="__span-7-9"><a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a>  mp.begin()
+</span><span id="__span-7-10"><a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a>  mp.end()
+</span><span id="__span-7-11"><a id="__codelineno-7-11" name="__codelineno-7-11" href="#__codelineno-7-11"></a>  mp.rbegin()
+</span><span id="__span-7-12"><a id="__codelineno-7-12" name="__codelineno-7-12" href="#__codelineno-7-12"></a>  mp.rend()
+</span><span id="__span-7-13"><a id="__codelineno-7-13" name="__codelineno-7-13" href="#__codelineno-7-13"></a>  mp.count(key)
+</span><span id="__span-7-14"><a id="__codelineno-7-14" name="__codelineno-7-14" href="#__codelineno-7-14"></a>  mp.lower_bound(k)   返回第一个大于等于k的元素的迭代器
+</span><span id="__span-7-15"><a id="__codelineno-7-15" name="__codelineno-7-15" href="#__codelineno-7-15"></a>  mp.upper_bound(k)   返回第一个大于k的元素的迭代器
+</span></code></pre></div>
 <h2 id="set-multiset">set / multiset<a class="headerlink" href="#set-multiset" title="此章节的链接">&para;</a></h2>
-<div class="language-text highlight"><pre><span></span><code>  1.两者都会对所有元素排序，先主first排，相等再主second排！
-  2.set元素唯一性，multiset可以不唯一
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>  1.两者都会对所有元素排序，先主first排，相等再主second排！
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>  2.set元素唯一性，multiset可以不唯一
+</span></code></pre></div>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1">//头文件</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="cp">#include</span><span class="cpf">&lt;set&gt;</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="c1">//初始化定义</span>
 </span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="n">set</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">s</span><span class="p">;</span>
 </span></code></pre></div>
 <h3 id="_4">函数方法<a class="headerlink" href="#_4" title="此章节的链接">&para;</a></h3>
-<div class="language-text highlight"><pre><span></span><code>  st.begin()
-  st.end()
-  st.rbegin()
-  st.rend()
-  st.clear()
-  st.empty()
-  st.insert(ele)
-  st.size()
-  st.erase(it)
-  st.erase(first, second)
-  st.erase(value)
-
-  st.find(ele)
-  st.count(ele)
-  st.lower_bound(k)
-  st.upper_bound(k)
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>  st.begin()
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>  st.end()
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>  st.rbegin()
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  st.rend()
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  st.clear()
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>  st.empty()
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>  st.insert(ele)
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>  st.size()
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  st.erase(it)
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  st.erase(first, second)
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>  st.erase(value)
+</span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>  st.find(ele)
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>  st.count(ele)
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>  st.lower_bound(k)
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>  st.upper_bound(k)
+</span></code></pre></div>
 <h2 id="_5">自定义比较器<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h2>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="c1">//1.函数形式  sort中使用</span>
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kt">bool</span><span class="w"> </span><span class="nf">cmp</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">b</span><span class="p">)</span>

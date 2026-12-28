@@ -407,20 +407,20 @@
 </span></code></pre></div>
 <p>这样子显然没问题，因为数据很小，语言处理得过来，但是！我们知道 int 类型最大值为 2147483647，而 long long 类型最大值为 9223372036854775807‌，当变量的值超过了最大值，就会出现错误！</p>
 <p>开始思考：回想起小学就会滴算术式，9223372036854775807‌ + 9223372036854775807‌ = ？</p>
-<div class="language-text highlight"><pre><span></span><code>  9223372036854775807‌
-+ 9223372036854775807‌
-----------------------
- 18446744073709551614
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>  9223372036854775807‌
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>+ 9223372036854775807‌
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>----------------------
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a> 18446744073709551614
+</span></code></pre></div>
 <p>列出上面这样的算术式，从末位开始相加，如果和大于 10 的就进位到前一位去求和，以此类推。于是我们想到是否可以用语言去模拟这个计算过程呢？整个过程就是多次计算最多 3 个小数字的和，通过处理多个小数字和，然后求出大数据的和，这就是高精度加法。那么接下来，开始快乐模拟！</p>
 <h2 id="_3">高精度加法<a class="headerlink" href="#_3" title="此章节的链接">&para;</a></h2>
 <p>整体过程：输入两个要求和的字符串，最后输出一个字符串为结果</p>
-<div class="language-text highlight"><pre><span></span><code>重要步骤：1.将输入的两个字符串倒序转换为整数型数组。
-
-         2.两个数组的各位数组分别求和，并存入一个新数组.
-
-         3.处理新数组，模拟实现进位，然后输出结果。
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>重要步骤：1.将输入的两个字符串倒序转换为整数型数组。
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>         2.两个数组的各位数组分别求和，并存入一个新数组.
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>         3.处理新数组，模拟实现进位，然后输出结果。
+</span></code></pre></div>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
@@ -469,12 +469,12 @@
 <p>在计算乘法高精度时，我分成两类学习，第一：大数字乘小数字（大数字指的是用字符串存的数字，小数字是可以之间用数据类型表示的数字）第二：大数字乘大数字</p>
 <h3 id="_5">第一类<a class="headerlink" href="#_5" title="此章节的链接">&para;</a></h3>
 <p>此类的重要步骤与加法的相似</p>
-<div class="language-text highlight"><pre><span></span><code>重要步骤： 1.将输入的大数字的字符串倒序转换为整数型数组。
-
-          2.让数组的各位数字分别与小数字求积。
-
-          3.处理数组，模拟实现进位，然后输出结果。
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>重要步骤： 1.将输入的大数字的字符串倒序转换为整数型数组。
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a>          2.让数组的各位数字分别与小数字求积。
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>          3.处理数组，模拟实现进位，然后输出结果。
+</span></code></pre></div>
 <div class="language-c++ highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
 </span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span>
@@ -523,10 +523,10 @@
 <h3 id="_6">第二类<a class="headerlink" href="#_6" title="此章节的链接">&para;</a></h3>
 <p>大数字乘大数字（此类是高精度乘积的通法，第一类也可以用这个解决，只是我更喜欢区分开，因为个人认为法一更好写）</p>
 <p>我们不妨从较小数字相乘来找规律，243 * 512 = 124416</p>
-<div class="language-text highlight"><pre><span></span><code>首先 243 = （2*100）+（4*10）+3
-
-     512 = （5*100）+（1*10）+2
-</code></pre></div>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>首先 243 = （2*100）+（4*10）+3
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>     512 = （5*100）+（1*10）+2
+</span></code></pre></div>
 <p>由乘法分配律得知，两数相乘，就是将上下 3 者分别相乘再相加</p>
 <p>于是我们进一步思考，两数的个位 2,3 相乘其实就是结果积的个位，而 512 的个位 2 与 243 的十位 4 相乘其实是 2*40，它对结果的影响一定从十位开始（不可能影响个位），再然后 512 的个位 2 与 243 的百位 2 相乘 其实是 2*200,它对结果的影响一定从百位开始（不可能影响个位和十位）</p>
 <p>于是！我们找到规律！我们可以认为两个乘数的个位相乘的积，加为结果的个位上；一个个位一个十位的积，加为结果的十位，一个个位一个百位或者两个十位的积，加为结果的百位.........以此类推！</p>
